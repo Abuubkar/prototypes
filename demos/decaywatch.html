@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Decaywatch</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{--accent:#276382;--accent-ink:#19465D;--accent-soft:#E4F0F6;--bg:#F3F5F7;--surface:#FFFFFF;--surface-2:#F9FAFB;--ink:#161E22;--muted:#5B6A71;--line:#DBE2E6;--line-strong:#B3C0C7;--on-accent:#FFFFFF;--good:#146B4F;--good-soft:#DCEEE7;--warn:#8A5A00;--warn-soft:#FAEED2;--bad:#A6412C;--bad-soft:#F5E3DE;--info:#2B5390;--info-soft:#E0E8F5;--bar-accent:#7ABBDC;--shadow:0 1px 2px rgba(18,20,24,.05),0 14px 40px rgba(18,20,24,.08);--r:12px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#7ABBDC;--accent-ink:#ADD6EB;--accent-soft:#223944;--bg:#0D1316;--surface:#161E22;--surface-2:#1D262B;--ink:#E7ECEE;--muted:#98A7AE;--line:#2A363C;--line-strong:#42535C;--on-accent:#0D1316;--good:#5FC9A6;--good-soft:#0E2E25;--warn:#E3B24C;--warn-soft:#33280D;--bad:#EE9481;--bad-soft:#33170F;--info:#8AA6F0;--info-soft:#18233A;--bar-accent:#276382;--shadow:0 1px 2px rgba(0,0,0,.5),0 14px 40px rgba(0,0,0,.5);--r:12px}}
+:root[data-theme="dark"]{--accent:#7ABBDC;--accent-ink:#ADD6EB;--accent-soft:#223944;--bg:#0D1316;--surface:#161E22;--surface-2:#1D262B;--ink:#E7ECEE;--muted:#98A7AE;--line:#2A363C;--line-strong:#42535C;--on-accent:#0D1316;--good:#5FC9A6;--good-soft:#0E2E25;--warn:#E3B24C;--warn-soft:#33280D;--bad:#EE9481;--bad-soft:#33170F;--info:#8AA6F0;--info-soft:#18233A;--bar-accent:#276382;--shadow:0 1px 2px rgba(0,0,0,.5),0 14px 40px rgba(0,0,0,.5);--r:12px}
+
+*{box-sizing:border-box}html{font-size:15px;scrollbar-gutter:stable;overflow-y:scroll}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;letter-spacing:-.015em;margin:0}
+.mono{font-family:"IBM Plex Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+.demoBar{background:var(--ink);color:var(--bg);font-size:12.5px;padding:7px 16px;text-align:center}
+.demoBar b{color:var(--bar-accent)}
+.app{display:grid;grid-template-columns:238px 1fr;min-height:100vh}
+aside{background:var(--surface);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:9px;padding:6px 8px 18px;font-family:"Fraunces",Georgia,serif;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.brand i{width:11px;height:11px;border-radius:50%;background:var(--accent);flex:none}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 10px;border:0;background:none;border-radius:8px;cursor:pointer;color:var(--muted);font-weight:500}
+.nav button:hover{background:var(--surface-2);color:var(--ink)}
+.nav button.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.nav button .n{margin-left:auto;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px}
+.sideFoot{margin-top:auto;font-size:12px;color:var(--muted);padding:8px;border-top:1px solid var(--line)}
+.sideFoot b{display:block;color:var(--ink);font-size:13px}
+main{padding:22px 28px 64px;min-width:0}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{font-size:23px}.top .sub{color:var(--muted);font-size:13px;margin-top:3px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:7px 12px;cursor:pointer;font-weight:600;font-size:13px;color:var(--muted)}
+.seg button.on{background:var(--accent);color:var(--on-accent)}
+.btn{border:1px solid var(--line-strong);background:var(--surface);border-radius:8px;padding:8px 13px;cursor:pointer;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.sm{padding:5px 10px;font-size:12px;white-space:nowrap}
+.btn.ghost{border-color:transparent;background:none;color:var(--accent-ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.nav button:focus-visible,.seg button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin-bottom:16px;box-shadow:var(--shadow)}
+.big{font-family:"Fraunces",Georgia,serif;font-size:58px;font-weight:700;line-height:.9;letter-spacing:-.03em;white-space:nowrap}
+.big.up{color:var(--good)}.big.down{color:var(--bad)}
+.big small{display:block;font-family:"IBM Plex Sans",sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.verdict{font-size:17px;color:var(--ink2);max-width:60ch}.verdict b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.stat .k{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:600}
+.stat .v{font-size:25px;font-weight:700;margin-top:4px;letter-spacing:-.01em}
+.stat .d{font-size:12px;color:var(--muted);margin-top:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.panelHead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.panelHead h3{font-family:"IBM Plex Sans",sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.panelHead .hint{font-size:12.5px;color:var(--muted);font-weight:400}
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:13px 16px;border-bottom:1px solid var(--line);width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0}
+.row:last-child{border-bottom:0}
+button.row{cursor:pointer}button.row:hover{background:var(--surface-2)}
+.row .mark{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none;background:var(--accent-soft);color:var(--accent-ink)}
+.row .mark.g{background:var(--good-soft);color:var(--good)}
+.row .mark.r{background:var(--bad-soft);color:var(--bad)}
+.row .t{display:block;font-weight:600;font-size:14.5px;line-height:1.35}
+.row .s{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.row .amt{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14px;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+.pill.a{background:var(--accent-soft);color:var(--accent-ink)}
+.pill.g{background:var(--good-soft);color:var(--good)}
+.pill.w{background:var(--warn-soft);color:var(--warn)}
+.pill.r{background:var(--bad-soft);color:var(--bad)}
+.pill.m{background:var(--surface-2);color:var(--muted)}
+.scroll{overflow-x:auto}
+.mtx{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
+.mtx th,.mtx td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center}
+.mtx th:first-child,.mtx td:first-child{text-align:left;font-weight:600}
+.mtx thead th{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700}
+.mtx thead th.you{color:var(--bad)}
+.mtx tbody tr:last-child td{border-bottom:0}
+.yes{color:var(--good);font-weight:700}.no{color:var(--bad);font-weight:700}
+.note{background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:11px 13px;font-size:13px;color:var(--muted)}
+.note b{color:var(--ink)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.card h3{font-size:16px;margin-bottom:8px}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.field label{font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select,.field textarea{padding:10px 12px;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface-2);font-size:14.5px}
+.field textarea{min-height:120px;resize:vertical;line-height:1.5}
+.code{background:var(--ink);color:var(--bg);border-radius:9px;padding:12px 14px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;overflow:auto;white-space:pre}
+.msg{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.6;white-space:pre-wrap}
+.msg .sub{font-weight:600;color:var(--ink);display:block;margin-bottom:8px}
+.prog{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.prog .t{width:120px;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog .t i{display:block;height:100%;background:var(--accent)}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;font-size:14px}
+.bar .lab{display:block;font-weight:600}
+.bar .track{display:block;height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:5px}
+.bar .track i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.bar .val{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);white-space:nowrap}
+.over{position:fixed;inset:0;background:rgba(12,14,12,.45);display:none;z-index:40}.over.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--surface);box-shadow:var(--shadow);transform:translateX(100%);transition:transform .22s ease;z-index:50;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+@media (prefers-reduced-motion:reduce){.drawer{transition:none}*{animation-duration:.001ms!important}}
+.dh{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dh h2{font-size:18px;line-height:1.3}.dh .sub{color:var(--muted);font-size:12.5px;margin-top:4px}
+.x{border:0;background:none;font-size:22px;cursor:pointer;color:var(--muted);line-height:1;padding:0}
+.db{padding:18px 22px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:16px}
+.sec h4{font-family:"IBM Plex Sans",sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 9px;font-weight:700}
+.kv{display:grid;grid-template-columns:1fr auto;gap:7px 14px;font-size:14px}
+.kv span:nth-child(odd){color:var(--muted)}.kv span:nth-child(even){text-align:right;font-weight:500}
+.kv .tot{border-top:1px solid var(--line);padding-top:9px;margin-top:4px;font-weight:700}
+.tl{list-style:none;margin:0;padding:0;font-size:13.5px}
+.tl li{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.tl li:last-child{border:0}.tl time{color:var(--muted);min-width:92px}
+.df{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:.2s;z-index:80;pointer-events:none;box-shadow:var(--shadow)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.demo{position:fixed;inset:0;background:var(--bg);z-index:90;display:none;overflow:auto}.demo.on{display:block}
+.demo .in{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.dhead{display:flex;align-items:center;gap:16px;margin-bottom:26px}
+.steps{display:flex;gap:6px;flex:1}.steps span{flex:1;height:5px;border-radius:3px;background:var(--line)}.steps span.on{background:var(--accent)}
+.demo .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--accent-ink);font-weight:700}
+.demo h2{font-size:31px;margin:7px 0 13px;text-wrap:balance}
+.demo p{font-size:16px;max-width:62ch}.demo p.m{color:var(--muted)}
+.demo .say{border-left:3px solid var(--accent);padding:6px 14px;margin:14px 0;color:var(--muted);font-style:italic;max-width:62ch}
+.demo .num3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.demo .num3 div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+.demo .num3 b{display:block;font-size:23px;font-family:"Fraunces",serif}
+.demo .num3 small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.demo .act{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap}
+.assume{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--warn-soft);color:var(--warn);border-radius:4px;padding:2px 6px}
+@media(max-width:960px){.two{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;gap:14px}}
+@media(max-width:860px){.app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ aside{position:static;height:auto;flex-direction:row;align-items:center;gap:10px;padding:10px 12px;overflow-x:auto}
+ .brand{padding:0 8px 0 0;white-space:nowrap}.nav{flex-direction:row}.nav button{white-space:nowrap;font-weight:600}.sideFoot{display:none}
+ main{padding:16px 14px 60px}.demo .num3{grid-template-columns:1fr}}
+@media(max-width:640px){aside{flex-direction:column;align-items:stretch;overflow-x:visible;gap:8px;padding:10px 12px 12px}
+ .brand{padding:2px 2px 0;font-size:18px}
+ .nav{flex-wrap:wrap;gap:6px}
+ .nav button{width:auto;flex:0 0 auto;padding:7px 11px;font-size:13.5px;background:var(--surface-2)}
+ .nav button .n{margin-left:2px}
+ .top h1{font-size:21px}}
+
+
+.stats{grid-template-columns:repeat(5,1fr)}
+@media(max-width:1120px){.stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+.filters{display:flex;gap:6px;flex-wrap:wrap;padding:11px 16px;border-bottom:1px solid var(--line)}
+.fbtn{border:1px solid var(--line-strong);background:var(--surface);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer}
+.fbtn:hover{border-color:var(--accent)}
+.fbtn.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.mtx tbody tr[data-p]{cursor:pointer}
+.mtx tbody tr[data-p]:hover{background:var(--surface-2)}
+.mtx td .u{display:block;font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--muted);font-weight:400;margin-top:2px}
+.dn{color:var(--bad);font-weight:600}.up{color:var(--good);font-weight:600}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:start}
+@media(max-width:1120px){.board{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.board{grid-template-columns:1fr}}
+.col{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:11px}
+.col .ch{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:2px 4px 10px}
+.col .ch b{background:var(--surface-2);border-radius:999px;padding:1px 8px;color:var(--ink)}
+.qc{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin-bottom:9px}
+.qc:last-child{margin-bottom:0}
+.qc .nm{display:block;font-weight:600;font-size:14px;line-height:1.3}
+.qc .pth{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);margin-top:3px;word-break:break-all}
+.qc .mt{display:block;font-size:12px;color:var(--muted);margin-top:7px;line-height:1.4}
+.qc .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.qc .tag{margin-top:8px;display:block}
+.colEmpty{font-size:12.5px;color:var(--muted);padding:8px 4px;border:1px dashed var(--line-strong);border-radius:9px;text-align:center}
+.empty{background:var(--surface);border:1px dashed var(--line-strong);border-radius:var(--r);padding:40px 24px;text-align:center}
+.empty h3{font-size:18px;margin-bottom:8px}
+.empty p{color:var(--muted);font-size:14px;max-width:46ch;margin:0 auto 16px}
+.ev{padding:14px 16px;border-bottom:1px solid var(--line)}
+.ev:last-child{border-bottom:0}
+.ev .hd{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.ev p{margin:9px 0 0;font-size:14px;line-height:1.5}
+.ev .src{display:block;font-size:12.5px;color:var(--muted);margin-top:6px}
+.sigdef{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:14px 16px;border-bottom:1px solid var(--line)}
+.sigdef:last-child{border-bottom:0}
+.sigdef p{margin:0;font-size:14px;line-height:1.5}
+.sigdef .rule{display:block;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);margin-top:6px}
+.qtab{width:100%;border-collapse:collapse;font-size:13.5px}
+.qtab td{padding:7px 0;border-bottom:1px dashed var(--line)}
+.qtab tr:last-child td{border-bottom:0}
+.qtab td:nth-child(2),.qtab td:nth-child(3){text-align:right;font-family:"IBM Plex Mono",monospace;white-space:nowrap;padding-left:12px}
+
+</style>
+<div class="app">
+ <aside>
+  <div class="brand"><i></i>Decaywatch</div>
+  <nav class="nav"><button class="on" data-v="overview">Overview</button><button data-v="pages">Pages<span class="n" id="nPages"></span></button><button data-v="queue">Refresh queue<span class="n" id="nQueue"></span></button><button data-v="method">Method</button></nav>
+  <div class="sideFoot"><b id="sfName"></b><span id="sfMeta"></span></div>
+ </aside>
+ <main>
+  <div class="top">
+   <div><h1 id="title"></h1><div class="sub" id="sub"></div></div>
+   <div class="tools"><div class="seg" role="group" aria-label="Example"><button class="on" data-m="0">Saltmarsh Recipes</button><button data-m="1">Hartley Home Interiors</button></div>
+    <button class="btn" id="btnDemo">&#9654; Run sales demo</button></div>
+  </div>
+
+  <section id="v-overview">
+   <div class="hero"><div class="big down" id="bigNum"></div><div class="verdict" id="verdict"></div></div>
+   <div class="stats" id="stats"></div>
+   <div class="two">
+    <div class="panel"><div class="panelHead"><h3>Needs attention this week</h3><span class="hint" id="attnHint"></span></div><div id="attn"></div></div>
+    <div class="panel"><div class="panelHead"><h3>Refresh queue</h3><span class="hint" id="qHint"></span></div><div id="qMini"></div></div>
+   </div>
+   <div class="note" style="margin-top:14px">Every page is measured against <b>its own twelve-week baseline</b>, never against another site. Nothing is flagged until it has been under that line for four weeks running.</div>
+  </section>
+
+  <section id="v-pages" hidden>
+   <div class="panel">
+    <div class="panelHead"><h3>Watched pages</h3><span class="hint" id="pgHint"></span></div>
+    <div class="filters" id="filters">
+     <button class="fbtn on" data-f="all">All</button>
+     <button class="fbtn" data-f="decay">Decaying</button>
+     <button class="fbtn" data-f="ai">AI-absorbed</button>
+     <button class="fbtn" data-f="cann">Cannibalised</button>
+     <button class="fbtn" data-f="healthy">Healthy</button>
+     <button class="fbtn" data-f="recover">Recovering</button>
+    </div>
+    <div class="scroll"><table class="mtx">
+     <thead><tr><th>Page</th><th>Clicks 28d</th><th>Baseline</th><th>vs baseline</th><th>AI impressions</th><th>Position</th><th>Signal</th></tr></thead>
+     <tbody id="pgBody"></tbody></table></div>
+   </div>
+   <div class="note" style="margin-top:14px">AI impressions is the page's share of impressions in the Search Console <b>Generative AI</b> report. That report carries impressions only, so a high share plus falling clicks is a signal, not a measurement of clicks lost to it.</div>
+  </section>
+
+  <section id="v-queue" hidden>
+   <div class="panel" style="margin-bottom:14px"><div class="panelHead"><h3>Where each page is</h3>
+    <span class="tools"><span class="hint" id="qHead"></span><button class="btn sm" id="clearQ">Clear the queue</button></span></div></div>
+   <div id="board"></div>
+   <div class="note" style="margin-top:14px">A page only leaves the queue when it is published, and then it is watched against its baseline for 28 days. That last stage is the one most tools do not have.</div>
+  </section>
+
+  <section id="v-method" hidden>
+   <div class="two">
+    <div class="card"><h3>The baseline</h3>
+     <p style="font-size:14.5px;margin:0 0 10px">We read the last <b>twelve weeks</b> of a page's own weekly clicks from Search Console, drop its best week and its worst week, and average the rest. That average is the page's baseline.</p>
+     <p style="font-size:14.5px;margin:0 0 10px;color:var(--muted)">A page is only ever compared with itself. A small site is never punished for being small, and a seasonal page is judged on its own shape rather than the site total.</p>
+     <div class="code" id="baseCode"></div></div>
+    <div class="card"><h3>When we say a page is dropping</h3>
+     <p style="font-size:14.5px;margin:0 0 10px">Two conditions, both required. <b>Four consecutive weeks</b> below 80% of the baseline, and at least <b>40 clicks</b> lost across the 28-day window.</p>
+     <p style="font-size:14.5px;margin:0 0 10px;color:var(--muted)">Below that we say nothing at all. Most week-to-week movement on a small page is noise, and a tool that flags noise gets ignored within a month.</p>
+     <div class="note">A page can also be above its baseline. Those show as Healthy or, after a refresh, Recovering.</div></div>
+   </div>
+   <div class="panel" style="margin-top:16px"><div class="panelHead"><h3>The three signals</h3><span class="hint">What separates them is impressions, not clicks</span></div>
+    <div id="sigDefs"></div></div>
+   <div class="panel" style="margin-top:16px"><div class="panelHead"><h3>The evidence</h3><span class="hint">Every item is dated.</span></div>
+    <div id="evidence"></div></div>
+   <div class="note" style="margin-top:16px"><b>What this cannot tell you.</b> A page can drop for reasons Search Console cannot see: a competitor rewrote theirs, a link pointing at it was lost, the site was redesigned, the subject simply went out of season, or the query itself changed shape. Search Console shows which pages moved and in which direction. It does not show why. We will tell you what moved and what the impressions did around it, and we will not invent the cause.</div>
+   <div class="card" style="margin-top:16px"><h3>Price</h3>
+    <p style="font-size:14.5px;margin:0 0 10px" id="priceLine"></p>
+    <p style="font-size:13.5px;color:var(--muted);margin:0">Read-only Search Console access. No write scope is requested, and the connection can be revoked from your Google account at any time.</p></div>
+  </section>
+ </main>
+</div>
+<div class="over" id="over"></div>
+<aside class="drawer" id="drawer" aria-label="Detail">
+ <div class="dh"><div><h2 id="dTitle"></h2><div class="sub" id="dSub"></div></div><button class="x" id="dX" aria-label="Close">&times;</button></div>
+ <div class="db" id="dBody"></div>
+ <div class="df" id="dFoot"></div>
+</aside>
+<div class="toast" id="toast"></div>
+<div class="demo" id="demo"><div class="in">
+ <div class="dhead"><div class="steps"><span></span><span></span><span></span><span></span></div>
+  <div class="seg" role="group" aria-label="Example"><button class="on" data-m="0">Saltmarsh Recipes</button><button data-m="1">Hartley Home Interiors</button></div></div>
+ <div id="demoBody"></div>
+ <div class="act"><button class="btn" id="dPrev">&larr; Back</button><button class="btn pri" id="dNext">Next &rarr;</button><button class="btn ghost" id="dExit">Exit demo</button></div>
+</div></div>
+<script>
+const DATA=[{"store": "Saltmarsh Recipes", "site": "saltmarshrecipes.com", "kind": "Food and recipes, Portland ME", "cur": "$", "today": "Sep 10, 2026", "win": "Aug 14 &ndash; Sep 10, 2026", "bwin": "twelve weeks to Aug 13, 2026", "lost": "&minus;6,410", "watched": "412", "decaying": "26", "absorbed": "19", "refreshed": "9", "recoveredN": "5", "published": "46 new recipes", "lostQ": "19,400 clicks", "price": "$19 a month", "dSEJ": "Aug 31, 2026", "dAhrefs": "Jun 17, 2025", "dPrice": "Sep 10, 2026", "cannLab": "Cannibalized", "sig": {"decay": "Decaying", "ai": "AI-absorbed", "cann": "Cannibalized", "healthy": "Healthy", "recover": "Recovering"}, "rPages": "9", "rClicks": "+2,340", "rRecov": "5 of 9", "verdict": "<b>saltmarshrecipes.com</b> published all quarter and still lost <b>6,410 clicks</b> in the last 28 days. Of <b>412 pages watched</b>, <b>26 are decaying</b> against their own twelve-week baseline and <b>19 are being absorbed</b> &mdash; impressions holding, clicks falling away. Nine were refreshed; five are back above the line.", "ev": [["Search Engine Journal", "Aug 31, 2026", "Google finished rolling out the Search Console <b>Generative AI performance report</b> worldwide. It reports <b>impressions only</b>. Click data is not included yet.", "So the one report that shows AI surfaces cannot, on its own, tell you what a page lost. Pairing it with the ordinary performance report is the whole trick."], ["Ahrefs, &ldquo;The Great Decoupling&rdquo;", "Jun 17, 2025", "Pages with an AI Overview present saw about a <b>34.5% reduction in click-through rate</b>. Impressions and clicks came apart.", "This is why a falling click count on its own is not evidence of a ranking loss."], ["Priced comparables", "Sep 10, 2026", "SEOTesting at <b>$50 a month</b> for one site. SEO Gets at <b>$49 a month</b>. Slate from <b>$199 a month</b>. Nothing else is Search Console-native and decay-focused under $29.", "Prices in US dollars as listed on that date."], ["Vendor complaint", "2026", "Pages get flagged as decaying and then <b>never refreshed</b>, because nothing carries a page from the dashboard to a brief, to a draft, to published.", "Reported by users of decay-flagging tools. This is the gap the refresh queue is built for."]], "pages": [["No-knead sourdough", "/recipes/no-knead-sourdough", "1,840", "-38%", "61%", "6.4", "ai", [["no knead sourdough recipe", "612", "-41%"], ["sourdough without a starter", "388", "-52%"], ["how long to bulk ferment no knead dough", "206", "-63%"]], "Impressions on this page went <b>up 9%</b> while clicks fell 38%, and 61% of its impressions now come from the Generative AI report. The demand has not gone anywhere. The answer is being given above your link. Pages that hold up here are the ones carrying something an answer cannot finish: your timings by kitchen temperature, and the photograph of what the dough looks like at each stage.", "2,970", "Aug 21, 2026"], ["Sheet-pan salmon with fennel", "/recipes/sheet-pan-salmon", "1,210", "-27%", "24%", "8.1", "decay", [["sheet pan salmon", "402", "-31%"], ["salmon and fennel traybake", "188", "-24%"], ["what temperature to bake salmon", "160", "-38%"]], "Clicks and impressions fell together and the average position slid from 5.6 to 8.1 over four weeks. The AI impression share is low, so this is not absorption. Something moved past you on these queries.", "1,660", "Aug 14, 2026"], ["How to salt-brine a turkey", "/guides/how-to-salt-brine-turkey", "960", "-44%", "68%", "4.9", "ai", [["how long to dry brine a turkey", "341", "-49%"], ["salt per pound turkey brine", "232", "-58%"], ["dry brine or wet brine", "144", "-33%"]], "A ratio-and-timing question, which is exactly the shape of thing an answer can finish on the results page. You still rank 4.9 and impressions are <b>up 14%</b>, while clicks are down 44%.", "1,710", "Aug 21, 2026"], ["Brown butter chocolate chip cookies", "/recipes/brown-butter-chocolate-chip-cookies", "2,430", "-12%", "19%", "5.2", "decay", [["brown butter chocolate chip cookies", "980", "-14%"], ["how to brown butter for cookies", "421", "-9%"], ["why chill cookie dough", "266", "-21%"]], "A shallow drop, but four weeks running and on your largest page, so 12% is 330 clicks. It clears the threshold on size alone. Cheaper to refresh now than after it becomes a real slide.", "2,760", "Aug 28, 2026"], ["Oven temperature conversion chart", "/guides/oven-temperature-conversion", "540", "-71%", "74%", "11.3", "ai", [["350f to celsius", "244", "-76%"], ["gas mark 4 in fahrenheit", "131", "-69%"], ["oven conversion chart", "98", "-64%"]], "The worst on the site. A conversion table is a single fact, and the answer now carries it. Position has also fallen to 11.3. The honest read: this page may not come back as traffic at all, and is better used to carry people into the recipes than refreshed on its own.", "1,860", "Jul 31, 2026"], ["Weeknight white bean stew", "/recipes/weeknight-white-bean-stew", "780", "+9%", "12%", "7.6", "healthy", [["white bean stew", "288", "+12%"], ["tuscan bean stew easy", "141", "+7%"], ["what to serve with bean stew", "88", "+3%"]], "Above its baseline four weeks running. Nothing to do here.", "715", "&mdash;"], ["Cast-iron cornbread", "/recipes/cast-iron-cornbread", "690", "-33%", "21%", "9.4", "cann", [["cast iron cornbread", "266", "-36%"], ["skillet cornbread recipe", "171", "-28%"], ["cornbread without buttermilk", "94", "-30%"]], "You have two pages on the same queries. On <b>cast iron cornbread</b> this page and <b>/guides/cornbread-tips</b> swapped position eleven times in 28 days and neither held the top spot. That is your own two pages taking turns, not a competitor.", "1,030", "Aug 14, 2026"], ["Cornbread tips and mistakes", "/guides/cornbread-tips", "210", "-19%", "18%", "14.2", "cann", [["cornbread mistakes", "82", "-24%"], ["why is my cornbread dry", "61", "-17%"], ["cast iron cornbread", "44", "-12%"]], "The smaller half of the cornbread pair. Folding it into the recipe page and redirecting is usually cheaper than refreshing both and hoping one wins.", "260", "Aug 14, 2026"], ["Samphire butter", "/recipes/marsh-samphire-butter", "320", "+22%", "9%", "6.8", "recover", [["samphire butter", "122", "+31%"], ["what to do with samphire", "78", "+18%"], ["compound butter for fish", "54", "+11%"]], "Refreshed and republished on <b>Aug 20, 2026</b>. Back above baseline from day 9 and holding at day 21. Still being watched.", "262", "&mdash;"], ["Slow-roast lamb shoulder", "/recipes/slow-roast-lamb-shoulder", "1,050", "-21%", "31%", "7.2", "decay", [["slow roast lamb shoulder", "410", "-23%"], ["lamb shoulder cooking time", "232", "-29%"], ["lamb shoulder oven temperature", "148", "-18%"]], "Clicks and impressions both down, position off by 1.8. The timing queries are drifting toward absorption but the share is not high enough to call it yet. Treat as a straight refresh.", "1,330", "Aug 21, 2026"], ["How long to rest a steak", "/guides/how-long-to-rest-steak", "430", "-58%", "79%", "5.6", "ai", [["how long to rest steak", "198", "-62%"], ["do you cover steak while resting", "96", "-55%"], ["resting time by thickness", "64", "-48%"]], "The highest AI impression share on the site. Impressions are flat, clicks have more than halved, and you still rank 5.6. Republished on <b>Aug 29, 2026</b> with a resting table by thickness. No movement yet, day 12.", "1,020", "Jul 24, 2026"], ["Lemon olive oil cake", "/recipes/lemon-olive-oil-cake", "1,320", "-8%", "14%", "4.4", "healthy", [["lemon olive oil cake", "520", "-6%"], ["olive oil cake recipe", "288", "-11%"], ["can you use olive oil in cake", "161", "-4%"]], "Down 8%, which sits inside the normal week-to-week movement for this page. Below the threshold, so we say nothing.", "1,435", "&mdash;"], ["Smoked paprika chicken thighs", "/recipes/smoked-paprika-chicken-thighs", "610", "-35%", "26%", "10.1", "decay", [["smoked paprika chicken thighs", "221", "-38%"], ["crispy chicken thighs oven", "152", "-33%"], ["paprika chicken marinade", "88", "-27%"]], "Position dropped from 6.9 to 10.1 across four weeks, and impressions fell with the clicks. This looks like other pages moving up rather than answers taking the click.", "940", "Aug 28, 2026"], ["Freezing fresh herbs", "/guides/freezing-fresh-herbs", "250", "-47%", "66%", "8.8", "ai", [["can you freeze fresh herbs", "111", "-51%"], ["freezing herbs in oil", "66", "-44%"], ["how long do frozen herbs last", "41", "-39%"]], "A short how-to made of facts an answer can hold in three lines. Impressions steady, clicks halved, two thirds of impressions now from the Generative AI report.", "470", "Aug 7, 2026"]], "queue": [{"p": 4, "t": "Oven temperature conversion chart", "u": "/guides/oven-temperature-conversion", "sig": "ai", "st": 0, "note": "Added Sep 8, 2026 &middot; 1,320 clicks below baseline", "v": null}, {"p": 1, "t": "Sheet-pan salmon with fennel", "u": "/recipes/sheet-pan-salmon", "sig": "decay", "st": 1, "note": "Brief written Sep 7, 2026 &middot; 4 queries to cover, 2 photos to reshoot", "v": null}, {"p": 9, "t": "Slow-roast lamb shoulder", "u": "/recipes/slow-roast-lamb-shoulder", "sig": "decay", "st": 2, "note": "In draft since Sep 5, 2026 &middot; Maya", "v": null}, {"p": 8, "t": "Samphire butter", "u": "/recipes/marsh-samphire-butter", "sig": "recover", "st": 3, "note": "Published Aug 20, 2026 &middot; watched for 21 days", "v": ["g", "Recovered. +22% against baseline"]}, {"p": 10, "t": "How long to rest a steak", "u": "/guides/how-long-to-rest-steak", "sig": "ai", "st": 3, "note": "Published Aug 29, 2026 &middot; resting table by thickness added", "v": ["m", "No change yet, day 12"]}]}, {"store": "Hartley Home Interiors", "site": "hartleyhome.co.uk", "kind": "Interiors journal and studio, Leeds", "cur": "\u00a3", "today": "10 Sep 2026", "win": "14 Aug &ndash; 10 Sep 2026", "bwin": "twelve weeks to 13 Aug 2026", "lost": "&minus;4,720", "watched": "168", "decaying": "14", "absorbed": "11", "refreshed": "6", "recoveredN": "3", "published": "31 new journal posts", "lostQ": "11,900 clicks", "price": "\u00a315 a month", "dSEJ": "31 Aug 2026", "dAhrefs": "17 Jun 2025", "dPrice": "10 Sep 2026", "cannLab": "Cannibalised", "sig": {"decay": "Decaying", "ai": "AI-absorbed", "cann": "Cannibalised", "healthy": "Healthy", "recover": "Recovering"}, "rPages": "6", "rClicks": "+1,180", "rRecov": "3 of 6", "verdict": "<b>hartleyhome.co.uk</b> published all quarter and still lost <b>4,720 clicks</b> in the last 28 days. Of <b>168 pages watched</b>, <b>14 are decaying</b> against their own twelve-week baseline and <b>11 are being absorbed</b> &mdash; impressions holding, clicks falling away. Six were refreshed; three are back above the line.", "ev": [["Search Engine Journal", "31 Aug 2026", "Google finished rolling out the Search Console <b>Generative AI performance report</b> worldwide. It reports <b>impressions only</b>. Click data is not included yet.", "So the one report that shows AI surfaces cannot, on its own, tell you what a page lost. Pairing it with the ordinary performance report is the whole trick."], ["Ahrefs, &ldquo;The Great Decoupling&rdquo;", "17 Jun 2025", "Pages with an AI Overview present saw about a <b>34.5% reduction in click-through rate</b>. Impressions and clicks came apart.", "This is why a falling click count on its own is not evidence of a ranking loss."], ["Priced comparables", "10 Sep 2026", "SEOTesting at <b>$50 a month</b> for one site. SEO Gets at <b>$49 a month</b>. Slate from <b>$199 a month</b>. Nothing else is Search Console-native and decay-focused under $29.", "Prices in US dollars as listed on that date, not converted."], ["Vendor complaint", "2026", "Pages get flagged as decaying and then <b>never refreshed</b>, because nothing carries a page from the dashboard to a brief, to a draft, to published.", "Reported by users of decay-flagging tools. This is the gap the refresh queue is built for."]], "pages": [["Small hallway ideas", "/journal/small-hallway-ideas", "1,120", "-36%", "58%", "7.1", "ai", [["small hallway ideas", "388", "-39%"], ["narrow hallway colour ideas", "204", "-47%"], ["what to put in a small hallway", "131", "-42%"]], "Impressions <b>up 6%</b> while clicks fell 36%, with 58% of impressions now coming from the Generative AI report. The question is still being asked. The list of ideas is being written above your link. What survives here is the part an answer cannot carry: your own photographs and the measurements of the actual hallways.", "1,750", "21 Aug 2026"], ["How to measure for curtains", "/guides/how-to-measure-for-curtains", "880", "-49%", "71%", "4.6", "ai", [["how to measure for curtains", "344", "-54%"], ["curtain width rule of thumb", "176", "-61%"], ["how far above window to hang curtain pole", "122", "-44%"]], "A measuring rule is a single sentence, and the answer now gives it. You still rank 4.6 and impressions are flat while clicks have almost halved.", "1,725", "24 Jul 2026"], ["Warm neutral colour schemes", "/journal/warm-neutral-colour-schemes", "1,460", "-14%", "22%", "6.3", "decay", [["warm neutral colour scheme", "548", "-16%"], ["warm white paint colours", "301", "-12%"], ["neutral living room colours", "188", "-19%"]], "A shallow drop, but four weeks running and on your largest post, so 14% is 240 clicks. The AI share is low. Something is outranking you rather than answering over you.", "1,700", "28 Aug 2026"], ["Victorian terrace kitchen extension", "/journal/victorian-terrace-kitchen-extension", "740", "-29%", "19%", "9.8", "decay", [["victorian terrace kitchen extension", "282", "-31%"], ["side return extension ideas", "161", "-26%"], ["terrace kitchen extension cost", "104", "-33%"]], "Position slid from 6.4 to 9.8 across the window and impressions fell with the clicks. This reads as a straight ranking loss, not absorption.", "1,040", "14 Aug 2026"], ["Standard radiator sizes", "/guides/standard-radiator-sizes", "410", "-66%", "76%", "10.4", "ai", [["standard radiator sizes uk", "188", "-71%"], ["radiator height and width chart", "98", "-64%"], ["what size radiator for a room", "71", "-58%"]], "The worst on the site. A size chart is one table of facts, and the answer now carries the table. Position has fallen too. Honest read: this page may never return to what it was, and is better used to carry people into the room posts.", "1,205", "31 Jul 2026"], ["Small bedroom storage", "/journal/small-bedroom-storage", "620", "+7%", "13%", "8.2", "healthy", [["small bedroom storage ideas", "241", "+9%"], ["storage for a box room", "122", "+6%"], ["under bed storage ideas", "84", "+2%"]], "Above its baseline four weeks running. Nothing to do here.", "580", "&mdash;"], ["Wallpapering a chimney breast", "/guides/wallpapering-a-chimney-breast", "560", "-31%", "24%", "9.1", "cann", [["wallpaper a chimney breast", "214", "-34%"], ["how much wallpaper for a chimney breast", "131", "-28%"], ["chimney breast feature wall", "88", "-26%"]], "You have two pages on the same queries. On <b>chimney breast feature wall</b> this guide and <b>/journal/chimney-breast-ideas</b> swapped position nine times in 28 days, and neither held the top spot. Your own two pages are taking turns.", "810", "14 Aug 2026"], ["Chimney breast ideas", "/journal/chimney-breast-ideas", "190", "-22%", "20%", "13.7", "cann", [["chimney breast ideas", "74", "-25%"], ["alcove shelving ideas", "54", "-18%"], ["chimney breast feature wall", "41", "-21%"]], "The smaller half of the chimney breast pair. Folding it into the guide and redirecting is usually cheaper than refreshing both and hoping one wins.", "244", "14 Aug 2026"], ["Dark green kitchen cabinets", "/journal/dark-green-kitchen-cabinets", "340", "+26%", "11%", "6.9", "recover", [["dark green kitchen cabinets", "141", "+34%"], ["green kitchen colour schemes", "98", "+21%"], ["what worktop with green cabinets", "62", "+14%"]], "Refreshed and republished on <b>20 Aug 2026</b>. Back above baseline from day 11 and still climbing at day 21. Still being watched.", "270", "&mdash;"], ["Choosing a hallway runner", "/guides/choosing-a-hallway-runner", "480", "-24%", "29%", "7.8", "decay", [["hallway runner size guide", "182", "-27%"], ["how wide should a hall runner be", "111", "-31%"], ["best material for a hall runner", "74", "-16%"]], "Clicks and impressions falling together, position off by 1.6. The sizing queries are drifting toward absorption but the share is not high enough to call it. Treat as a straight refresh.", "632", "21 Aug 2026"], ["What height to hang art", "/guides/what-height-to-hang-art", "360", "-61%", "81%", "5.2", "ai", [["what height to hang art", "164", "-66%"], ["gallery wall spacing", "89", "-57%"], ["how high to hang art above a sofa", "62", "-52%"]], "The highest AI impression share on the site. One number answers the question, and the answer gives the number. Republished on <b>29 Aug 2026</b> with a height table by ceiling height. No movement yet, day 12.", "923", "24 Jul 2026"], ["Reeded glass in period homes", "/journal/reeded-glass-period-homes", "1,010", "-9%", "15%", "4.9", "healthy", [["reeded glass doors", "402", "-7%"], ["fluted glass interior door", "241", "-12%"], ["reeded glass victorian house", "144", "-5%"]], "Down 9%, which sits inside the normal week-to-week movement for this post. Below the threshold, so we say nothing.", "1,110", "&mdash;"], ["Painting a stairwell without a tower", "/guides/painting-a-stairwell", "390", "-33%", "27%", "10.6", "decay", [["how to paint a stairwell", "148", "-36%"], ["painting high stairs safely", "91", "-29%"], ["stairwell painting equipment", "58", "-24%"]], "Position dropped from 7.2 to 10.6 across four weeks with impressions falling alongside. Other pages moving up, rather than answers taking the click.", "582", "28 Aug 2026"], ["Caring for a wool rug", "/guides/caring-for-a-wool-rug", "230", "-45%", "64%", "8.4", "ai", [["how to clean a wool rug", "102", "-49%"], ["can you hoover a wool rug", "61", "-41%"], ["wool rug shedding normal", "44", "-38%"]], "A short care guide made of facts an answer can hold in three lines. Impressions steady, clicks nearly halved, and two thirds of impressions now come from the Generative AI report.", "418", "7 Aug 2026"]], "queue": [{"p": 4, "t": "Standard radiator sizes", "u": "/guides/standard-radiator-sizes", "sig": "ai", "st": 0, "note": "Added 8 Sep 2026 &middot; 795 clicks below baseline", "v": null}, {"p": 1, "t": "How to measure for curtains", "u": "/guides/how-to-measure-for-curtains", "sig": "ai", "st": 1, "note": "Brief written 7 Sep 2026 &middot; 4 queries to cover, measuring diagram to redraw", "v": null}, {"p": 3, "t": "Victorian terrace kitchen extension", "u": "/journal/victorian-terrace-kitchen-extension", "sig": "decay", "st": 2, "note": "In draft since 5 Sep 2026 &middot; Priya", "v": null}, {"p": 8, "t": "Dark green kitchen cabinets", "u": "/journal/dark-green-kitchen-cabinets", "sig": "recover", "st": 3, "note": "Published 20 Aug 2026 &middot; watched for 21 days", "v": ["g", "Recovered. +26% against baseline"]}, {"p": 10, "t": "What height to hang art", "u": "/guides/what-height-to-hang-art", "sig": "ai", "st": 3, "note": "Published 29 Aug 2026 &middot; height table by ceiling height added", "v": ["m", "No change yet, day 12"]}]}], TITLES={"overview": ["Overview", "What this site lost in the last 28 days, and which pages lost it."], "pages": ["Pages", "Every watched page against its own twelve-week baseline. Click a row to see why it was flagged."], "queue": ["Refresh queue", "Four stages, ending in a published update that gets watched."], "method": ["Method", "How the baseline and the three signals are defined, and what this cannot tell you."]}, STEPS=[{"e": "Before", "h": "They published all quarter and still lost clicks.", "b": "<p><span data-m=\"store\"></span> published <span data-m=\"published\"></span> in the last quarter and finished it <span data-m=\"lostQ\"></span> down in Search Console. Output is up. Traffic is down.</p><p class=\"m\">Ask them which pages lost it. Almost everyone answers with the site total, because the site total is what Search Console puts on the front page. The page-level numbers are in there, but nobody sits and diffs four hundred rows against last quarter every month.</p>"}, {"e": "Problem", "h": "The drop is real, the cause is hidden, and the fix never gets made.", "b": "<div class=\"say\">Observed &mdash; Ahrefs, &ldquo;The Great Decoupling&rdquo;, <span data-m=\"dAhrefs\"></span>: pages with an AI Overview present saw about a <b>34.5% reduction in click-through rate</b>, and impressions and clicks came apart.</div><div class=\"say\">Observed &mdash; Search Engine Journal, <span data-m=\"dSEJ\"></span>: Google finished rolling out the Search Console <b>Generative AI</b> performance report worldwide. It reports <b>impressions only</b>. Click data is not included yet.</div><p>So a page can be seen more and clicked less, and the one report built to show that surface cannot tell you what it cost you.</p><div class=\"say\">Observed complaint about the tools that do flag decay, 2026: pages get flagged and then <b>never refreshed</b>, because nothing carries a page from the dashboard to a brief, to a draft, to published.</div><p class=\"m\">Two gaps, then. Nobody can name the pages, and naming them changes nothing on its own.</p>"}, {"e": "Product", "h": "A baseline for every page, three signals, and a queue that ends in a published update.", "b": "<p>Connect Search Console read-only. Every page gets a <b>twelve-week baseline</b> of its own weekly clicks. A page is only ever compared with itself.</p><p>Three signals separate the cases. <b>Decaying</b>: clicks and impressions falling together, so something outranked you. <b>AI-absorbed</b>: impressions holding while clicks fall, with a high share of Generative AI impressions, so the answer is being given above your link. <b><span data-m=\"cannLab\"></span></b>: two of your own pages trading places on the same queries.</p><p>Then the part the others stop at. Every flagged page can be pushed into a <b>refresh queue</b> with four stages &mdash; queued, brief ready, in draft, published and watching &mdash; and the page is measured against its baseline after it goes live, so you find out whether the refresh worked.</p><p class=\"m\">Show it live: open <b>Pages</b>, filter to <b>AI-absorbed</b> and open the top row.</p>"}, {"e": "Result", "h": "Illustrative first month for this site.", "b": "<div class=\"num3\"><div><b data-m=\"rPages\"></b><small>pages refreshed <span class=\"assume\">illustrative</span></small></div><div><b data-m=\"rClicks\"></b><small>clicks back within 28 days <span class=\"assume\">illustrative</span></small></div><div><b data-m=\"rRecov\"></b><small>refreshed pages back above baseline <span class=\"assume\">illustrative</span></small></div></div><p>These are planning figures, not a customer result. The narrower honest claim: the pages were named, and each one ended in a published update rather than a note in a dashboard.</p><p class=\"m\">Price to quote: <span data-m=\"price\"></span>. That is an <b>assumed</b> price, anchored to comparables observed on <span data-m=\"dPrice\"></span> &mdash; SEOTesting at $50 a month for one site, SEO Gets at $49 a month, Slate from $199 a month, and nothing Search Console-native and decay-focused under $29.</p>"}];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let mi=0; const M=()=>DATA[mi];
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)}
+function closeDrawer(){$('#over').classList.remove('on');$('#drawer').classList.remove('on')}
+function openDrawer(title,sub,body,foot){$('#dTitle').textContent=title;$('#dSub').textContent=sub;$('#dBody').innerHTML=body;$('#dFoot').innerHTML=foot||'';$('#over').classList.add('on');$('#drawer').classList.add('on')}
+$('#dX').onclick=$('#over').onclick=closeDrawer;
+$$('.nav button').forEach(b=>b.onclick=()=>{$$('.nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ $$('main section').forEach(s=>s.hidden=true);$('#v-'+b.dataset.v).hidden=false;window.scrollTo(0,0);
+ const t=TITLES[b.dataset.v];$('#title').textContent=t[0];$('#sub').textContent=t[1]});
+function setMode(n){mi=n;$$('.seg button').forEach(x=>x.classList.toggle('on',+x.dataset.m===n));render();closeDrawer();if($('#demo').classList.contains('on'))drawDemo()}
+$$('.seg button').forEach(b=>b.onclick=()=>setMode(+b.dataset.m));
+let step=0;
+function drawDemo(){const s=STEPS[step];$$('.demo .steps span').forEach((x,i)=>x.classList.toggle('on',i<=step));
+ $('#demoBody').innerHTML='<div class="eyebrow">'+(step+1)+' of 4 &middot; '+s.e+'</div><h2>'+s.h+'</h2>'+s.b;
+ $$('#demoBody [data-m]').forEach(e=>{const v=M()[e.dataset.m];e.textContent=(v===undefined?'':v)});
+ $$('.demo .seg button').forEach(x=>x.classList.toggle('on',+x.dataset.m===mi));
+ $('#dPrev').disabled=step===0;$('#dNext').textContent=step===3?'Finish':'Next →'}
+$('#btnDemo').onclick=()=>{step=0;drawDemo();$('#demo').classList.add('on')};
+$('#dExit').onclick=()=>$('#demo').classList.remove('on');
+$('#dPrev').onclick=()=>{if(step>0){step--;drawDemo()}};
+$('#dNext').onclick=()=>{if(step<3){step++;drawDemo()}else $('#demo').classList.remove('on')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();$('#demo').classList.remove('on')}});
+(function(){const b=$('.nav button.on')||$('.nav button');if(!b)return;const t=TITLES[b.dataset.v];if(t){$('#title').textContent=t[0];$('#sub').textContent=t[1]}})();
+
+const STAGES=['Queued','Brief ready','In draft','Published and watching'];
+const NEXTBTN=['Write the brief','Start the draft','Mark published'];
+const PCLS={decay:'r',ai:'w',cann:'a',healthy:'m',recover:'g'};
+const Q0=DATA.map(d=>JSON.parse(JSON.stringify(d.queue)));
+let filt='all';
+const lab=s=>M().sig[s];
+const chg=v=>'<span class="'+(v.charAt(0)==='-'?'dn':'up')+'">'+esc(v)+'</span>';
+const pill=s=>'<span class="pill '+PCLS[s]+'">'+esc(lab(s))+'</span>';
+
+function pgRow(p,i){
+ return '<tr data-p="'+i+'"><td>'+esc(p[0])+'<span class="u">'+esc(p[1])+'</span></td>'+
+  '<td class="mono">'+esc(p[2])+'</td><td class="mono" style="color:var(--muted)">'+esc(p[9])+'</td>'+
+  '<td class="mono">'+chg(p[3])+'</td><td class="mono">'+esc(p[4])+'</td><td class="mono">'+esc(p[5])+'</td>'+
+  '<td>'+pill(p[6])+'</td></tr>';
+}
+function attnRow(p,i){
+ return '<button class="row" data-p="'+i+'"><span class="mark '+(p[6]==='ai'?'':'r')+'">'+(p[6]==='ai'?'&#9670;':'&darr;')+'</span>'+
+  '<span><span class="t">'+esc(p[0])+'</span><span class="s">'+esc(p[1])+' &middot; '+esc(p[2])+' clicks, baseline '+esc(p[9])+'</span></span>'+
+  '<span style="text-align:right"><span class="amt">'+chg(p[3])+'</span><br>'+pill(p[6])+'</span></button>';
+}
+function qCard(q,i){
+ const acts = q.st<3
+   ? '<button class="btn sm pri" data-adv="'+i+'">'+NEXTBTN[q.st]+'</button><button class="btn sm" data-rm="'+i+'">Remove</button>'
+   : '<button class="btn sm" data-open="'+q.p+'">See the page</button><button class="btn sm" data-rm="'+i+'">Stop watching</button>';
+ const v = q.v ? '<span class="tag"><span class="pill '+q.v[0]+'">'+esc(q.v[1])+'</span></span>' : '';
+ return '<div class="qc"><span class="nm">'+esc(q.t)+'</span><span class="pth">'+esc(q.u)+'</span>'+
+  '<span class="tag">'+pill(q.sig)+'</span>'+v+'<span class="mt">'+q.note+'</span>'+
+  '<span class="acts">'+acts+'</span></div>';
+}
+function board(){
+ const m=M();
+ if(!m.queue.length) return '<div class="empty"><h3>The queue is clear</h3>'+
+  '<p>Nothing is waiting to be refreshed. Open <b>Pages</b>, pick a flagged page and add it here to start the next one.</p>'+
+  '<button class="btn" id="restoreQ">Put the sample queue back</button></div>';
+ return '<div class="board">'+STAGES.map((s,st)=>{
+  const items=m.queue.map((q,i)=>[q,i]).filter(x=>x[0].st===st);
+  return '<div class="col"><div class="ch"><span>'+esc(s)+'</span><b>'+items.length+'</b></div>'+
+   (items.length?items.map(x=>qCard(x[0],x[1])).join(''):'<div class="colEmpty">Nothing here</div>')+'</div>';
+ }).join('')+'</div>';
+}
+function sigDefs(){
+ const m=M();
+ return [
+  ['decay','Clicks and impressions are falling together and the average position has slipped. The page is being outranked, or the query has moved on.','4 weeks under 80% of baseline &middot; AI impression share under 35%'],
+  ['ai','Impressions are holding or rising while clicks fall, and a large share of the impressions come from the Generative AI report. The demand is unchanged; the answer is being given above the link.','impressions flat or up &middot; clicks under 80% of baseline &middot; AI impression share over 50%'],
+  ['cann','Two of your own pages appear on the same queries and swap positions week to week. Neither holds the top spot.','2+ pages, 3+ shared queries, position swapping in the same week'],
+  ['healthy','At or above baseline, or below it by less than the threshold. We say nothing.','no flag raised'],
+  ['recover','Refreshed and republished, and back above baseline since the update. Watched for 28 days from publication.','post-refresh, above baseline']
+ ].map(([s,t,r])=>'<div class="sigdef">'+pill(s)+'<div><p>'+t+'</p><span class="rule">'+r+'</span></div></div>').join('');
+}
+function openPage(i){
+ const m=M(),p=m.pages[i],inQ=m.queue.some(q=>q.p===i);
+ const qrows=p[7].map(q=>'<tr><td>'+esc(q[0])+'</td><td>'+esc(q[1])+'</td><td>'+chg(q[2])+'</td></tr>').join('');
+ const body=
+  '<div class="sec"><h4>Against its own baseline</h4><div class="kv">'+
+   '<span>Clicks, '+m.win+'</span><span class="mono">'+esc(p[2])+'</span>'+
+   '<span>Baseline, '+m.bwin+'</span><span class="mono">'+esc(p[9])+'</span>'+
+   '<span>AI impression share</span><span class="mono">'+esc(p[4])+'</span>'+
+   '<span>Average position</span><span class="mono">'+esc(p[5])+'</span>'+
+   '<span>First flagged</span><span class="mono">'+p[10]+'</span>'+
+   '<span class="tot">Change against baseline</span><span class="tot mono">'+chg(p[3])+'</span>'+
+  '</div></div>'+
+  '<div class="sec"><h4>Top queries for this page, 28 days</h4><table class="qtab"><tbody>'+qrows+'</tbody></table></div>'+
+  '<div class="sec"><h4>Why it was flagged as '+esc(lab(p[6]))+'</h4><div class="note">'+p[8]+'</div></div>'+
+  (inQ?'':'<div class="note" style="background:var(--surface);border-style:dashed">Adding it here does not touch the site. It puts the page in the queue as <b>Queued</b>, ready for a brief.</div>');
+ const foot = inQ
+  ? '<button class="btn" disabled>Already in the refresh queue</button><button class="btn ghost" id="goQ">Show me the queue</button>'
+  : '<button class="btn pri" id="addQ">Add to refresh queue</button><button class="btn ghost" id="skipQ">Not this week</button>';
+ openDrawer(p[0], p[1]+' \u00b7 '+lab(p[6]), body, foot);
+ const a=$('#addQ'); if(a) a.onclick=()=>{
+   M().queue.unshift({p:i,t:p[0],u:p[1],sig:p[6],st:0,note:'Added '+M().today+' by you',v:null});
+   render(); closeDrawer(); toast('Added to the refresh queue, first in Queued.');
+ };
+ const s=$('#skipQ'); if(s) s.onclick=()=>{closeDrawer();toast('Left alone. We keep watching it against its baseline.')};
+ const g=$('#goQ'); if(g) g.onclick=()=>{closeDrawer();$$('.nav button').forEach(b=>{if(b.dataset.v==='queue')b.click()})};
+}
+function render(){
+ const m=M();
+ $('#sfName').textContent=m.store;
+ $('#sfMeta').textContent=m.site+' \u00b7 Search Console, read-only';
+ $('#bigNum').innerHTML=m.lost+'<small>clicks lost vs baseline &middot; 28 days</small>';
+ $('#verdict').innerHTML=m.verdict;
+ $('#stats').innerHTML=[
+   ['Pages watched',m.watched,'connected properties'],
+   ['Decaying',m.decaying,'under baseline 4 weeks'],
+   ['AI-absorbed',m.absorbed,'impressions held, clicks fell'],
+   ['Refreshed',m.refreshed,'published this quarter'],
+   ['Recovered',m.recoveredN,'back above baseline']
+  ].map(([k,v,d])=>'<div class="stat"><div class="k">'+esc(k)+'</div><div class="v">'+esc(v)+'</div><div class="d">'+esc(d)+'</div></div>').join('');
+
+ const flagged=m.pages.map((p,i)=>[p,i]).filter(x=>['decay','ai','cann'].indexOf(x[0][6])>=0);
+ const worst=flagged.slice().sort((a,b)=>parseFloat(a[0][3])-parseFloat(b[0][3])).slice(0,6);
+ $('#attn').innerHTML=worst.map(x=>attnRow(x[0],x[1])).join('');
+ $('#attnHint').textContent=flagged.length+' flagged in this sample \u00b7 worst six shown';
+ $('#pgHint').textContent=m.pages.length+' of '+m.watched+' pages \u00b7 '+m.win.replace('&ndash;','\u2013');
+
+ $('#pgBody').innerHTML=m.pages.map((p,i)=>[p,i]).filter(x=>filt==='all'||x[0][6]===filt)
+   .map(x=>pgRow(x[0],x[1])).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:26px">No pages carry that signal on this site.</td></tr>';
+ $$('#filters .fbtn').forEach(b=>{if(b.dataset.f!=='all')b.textContent=lab(b.dataset.f);b.classList.toggle('on',b.dataset.f===filt)});
+
+ $('#board').innerHTML=board();
+ const active=m.queue.filter(q=>q.st<3).length;
+ $('#qHead').textContent=m.queue.length+' in the queue \u00b7 '+active+' still to work on';
+ $('#qHint').textContent=active+' to work on';
+ $('#qMini').innerHTML = m.queue.length
+   ? m.queue.slice().sort((a,b)=>b.st-a.st).map(q=>'<div class="row"><span class="mark'+(q.st===3?' g':'')+'">'+(q.st===3?'&#10003;':(q.st+1))+'</span>'+
+     '<span><span class="t">'+esc(q.t)+'</span><span class="s">'+q.note+'</span></span>'+
+     '<span class="pill '+(q.st===3?(q.v&&q.v[0]==='g'?'g':'m'):'a')+'">'+esc(STAGES[q.st])+'</span></div>').join('')
+   : '<div style="padding:26px 16px;text-align:center;color:var(--muted);font-size:13.5px">Queue is clear. Add a page from <b>Pages</b>.</div>';
+
+ $('#sigDefs').innerHTML=sigDefs();
+ $('#evidence').innerHTML=m.ev.map(([src,date,txt,note])=>'<div class="ev"><div class="hd">'+
+   '<span class="pill m">'+esc(date)+'</span><span style="font-weight:600;font-size:13.5px">'+src+'</span></div>'+
+   '<p>'+txt+'</p><span class="src">'+note+'</span></div>').join('');
+ $('#baseCode').textContent='baseline = mean(weekly clicks, last 12 weeks, best and worst week dropped)\nflag if 4 consecutive weeks < 0.80 x baseline AND 28-day loss >= 40 clicks';
+ $('#priceLine').innerHTML='Decaywatch is <b>'+m.price+'</b> for one property, against the prices listed above as of '+m.dPrice+'.';
+
+ $('#nPages').textContent=flagged.length;
+ $('#nQueue').textContent=active;
+ $('#nQueue').hidden=active===0;
+
+ $$('[data-p]').forEach(b=>b.onclick=()=>openPage(+b.dataset.p));
+ $$('[data-open]').forEach(b=>b.onclick=()=>openPage(+b.dataset.open));
+ $$('[data-adv]').forEach(b=>b.onclick=()=>{
+   const q=M().queue[+b.dataset.adv];
+   q.st++;
+   if(q.st===3){q.note='Published '+M().today+' by you \u00b7 watching from today';q.v=['m','Watching. First read on day 14'];toast('Published. Decaywatch now watches it against its baseline for 28 days.')}
+   else{q.note=(q.st===1?'Brief written ':'Draft started ')+M().today+' by you';toast('Moved to '+STAGES[q.st]+'.')}
+   render();
+ });
+ $$('[data-rm]').forEach(b=>b.onclick=()=>{M().queue.splice(+b.dataset.rm,1);render();toast('Removed from the queue.')});
+ const r=$('#restoreQ'); if(r) r.onclick=()=>{M().queue=JSON.parse(JSON.stringify(Q0[mi]));render();toast('Sample queue restored.')};
+}
+$$('#filters .fbtn').forEach(b=>b.onclick=()=>{filt=b.dataset.f;render()});
+$('#clearQ').onclick=()=>{M().queue=[];render();toast('Queue cleared. Nothing is waiting.')};
+
+render();
+</script>

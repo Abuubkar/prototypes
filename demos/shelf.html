@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shelf Visibility Desk</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{--accent:#822739;--accent-ink:#5D1926;--accent-soft:#F6E4E8;--bg:#F7F3F4;--surface:#FFFFFF;--surface-2:#FBF9F9;--ink:#221618;--muted:#715B5F;--line:#E6DBDD;--line-strong:#C7B3B7;--on-accent:#FFFFFF;--good:#146B4F;--good-soft:#DCEEE7;--warn:#8A5A00;--warn-soft:#FAEED2;--bad:#A6412C;--bad-soft:#F5E3DE;--info:#2B5390;--info-soft:#E0E8F5;--bar-accent:#DC7A8E;--shadow:0 1px 2px rgba(18,20,24,.05),0 14px 40px rgba(18,20,24,.08);--r:12px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#DC7A8E;--accent-ink:#EBADBA;--accent-soft:#442229;--bg:#160D0F;--surface:#221618;--surface-2:#2B1D1F;--ink:#EEE7E8;--muted:#AE989D;--line:#3C2A2D;--line-strong:#5C4247;--on-accent:#160D0F;--good:#5FC9A6;--good-soft:#0E2E25;--warn:#E3B24C;--warn-soft:#33280D;--bad:#EE9481;--bad-soft:#33170F;--info:#8AA6F0;--info-soft:#18233A;--bar-accent:#822739;--shadow:0 1px 2px rgba(0,0,0,.5),0 14px 40px rgba(0,0,0,.5);--r:12px}}
+:root[data-theme="dark"]{--accent:#DC7A8E;--accent-ink:#EBADBA;--accent-soft:#442229;--bg:#160D0F;--surface:#221618;--surface-2:#2B1D1F;--ink:#EEE7E8;--muted:#AE989D;--line:#3C2A2D;--line-strong:#5C4247;--on-accent:#160D0F;--good:#5FC9A6;--good-soft:#0E2E25;--warn:#E3B24C;--warn-soft:#33280D;--bad:#EE9481;--bad-soft:#33170F;--info:#8AA6F0;--info-soft:#18233A;--bar-accent:#822739;--shadow:0 1px 2px rgba(0,0,0,.5),0 14px 40px rgba(0,0,0,.5);--r:12px}
+
+*{box-sizing:border-box}html{font-size:15px;scrollbar-gutter:stable;overflow-y:scroll}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;letter-spacing:-.015em;margin:0}
+.mono{font-family:"IBM Plex Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+.demoBar{background:var(--ink);color:var(--bg);font-size:12.5px;padding:7px 16px;text-align:center}
+.demoBar b{color:var(--bar-accent)}
+.app{display:grid;grid-template-columns:238px 1fr;min-height:100vh}
+aside{background:var(--surface);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:9px;padding:6px 8px 18px;font-family:"Fraunces",Georgia,serif;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.brand i{width:11px;height:11px;border-radius:50%;background:var(--accent);flex:none}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 10px;border:0;background:none;border-radius:8px;cursor:pointer;color:var(--muted);font-weight:500}
+.nav button:hover{background:var(--surface-2);color:var(--ink)}
+.nav button.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.nav button .n{margin-left:auto;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px}
+.sideFoot{margin-top:auto;font-size:12px;color:var(--muted);padding:8px;border-top:1px solid var(--line)}
+.sideFoot b{display:block;color:var(--ink);font-size:13px}
+main{padding:22px 28px 64px;min-width:0}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{font-size:23px}.top .sub{color:var(--muted);font-size:13px;margin-top:3px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:7px 12px;cursor:pointer;font-weight:600;font-size:13px;color:var(--muted)}
+.seg button.on{background:var(--accent);color:var(--on-accent)}
+.btn{border:1px solid var(--line-strong);background:var(--surface);border-radius:8px;padding:8px 13px;cursor:pointer;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.sm{padding:5px 10px;font-size:12px;white-space:nowrap}
+.btn.ghost{border-color:transparent;background:none;color:var(--accent-ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.nav button:focus-visible,.seg button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin-bottom:16px;box-shadow:var(--shadow)}
+.big{font-family:"Fraunces",Georgia,serif;font-size:58px;font-weight:700;line-height:.9;letter-spacing:-.03em;white-space:nowrap}
+.big.up{color:var(--good)}.big.down{color:var(--bad)}
+.big small{display:block;font-family:"IBM Plex Sans",sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.verdict{font-size:17px;color:var(--ink2);max-width:60ch}.verdict b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.stat .k{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:600}
+.stat .v{font-size:25px;font-weight:700;margin-top:4px;letter-spacing:-.01em}
+.stat .d{font-size:12px;color:var(--muted);margin-top:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.panelHead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.panelHead h3{font-family:"IBM Plex Sans",sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.panelHead .hint{font-size:12.5px;color:var(--muted);font-weight:400}
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:13px 16px;border-bottom:1px solid var(--line);width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0}
+.row:last-child{border-bottom:0}
+button.row{cursor:pointer}button.row:hover{background:var(--surface-2)}
+.row .mark{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none;background:var(--accent-soft);color:var(--accent-ink)}
+.row .mark.g{background:var(--good-soft);color:var(--good)}
+.row .mark.r{background:var(--bad-soft);color:var(--bad)}
+.row .t{display:block;font-weight:600;font-size:14.5px;line-height:1.35}
+.row .s{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.row .amt{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14px;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+.pill.a{background:var(--accent-soft);color:var(--accent-ink)}
+.pill.g{background:var(--good-soft);color:var(--good)}
+.pill.w{background:var(--warn-soft);color:var(--warn)}
+.pill.r{background:var(--bad-soft);color:var(--bad)}
+.pill.m{background:var(--surface-2);color:var(--muted)}
+.scroll{overflow-x:auto}
+.mtx{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
+.mtx th,.mtx td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center}
+.mtx th:first-child,.mtx td:first-child{text-align:left;font-weight:600}
+.mtx thead th{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700}
+.mtx thead th.you{color:var(--bad)}
+.mtx tbody tr:last-child td{border-bottom:0}
+.yes{color:var(--good);font-weight:700}.no{color:var(--bad);font-weight:700}
+.note{background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:11px 13px;font-size:13px;color:var(--muted)}
+.note b{color:var(--ink)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.card h3{font-size:16px;margin-bottom:8px}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.field label{font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select,.field textarea{padding:10px 12px;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface-2);font-size:14.5px}
+.field textarea{min-height:120px;resize:vertical;line-height:1.5}
+.code{background:var(--ink);color:var(--bg);border-radius:9px;padding:12px 14px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;overflow:auto;white-space:pre}
+.msg{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.6;white-space:pre-wrap}
+.msg .sub{font-weight:600;color:var(--ink);display:block;margin-bottom:8px}
+.prog{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.prog .t{width:120px;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog .t i{display:block;height:100%;background:var(--accent)}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;font-size:14px}
+.bar .lab{display:block;font-weight:600}
+.bar .track{display:block;height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:5px}
+.bar .track i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.bar .val{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);white-space:nowrap}
+.over{position:fixed;inset:0;background:rgba(12,14,12,.45);display:none;z-index:40}.over.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--surface);box-shadow:var(--shadow);transform:translateX(100%);transition:transform .22s ease;z-index:50;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+@media (prefers-reduced-motion:reduce){.drawer{transition:none}*{animation-duration:.001ms!important}}
+.dh{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dh h2{font-size:18px;line-height:1.3}.dh .sub{color:var(--muted);font-size:12.5px;margin-top:4px}
+.x{border:0;background:none;font-size:22px;cursor:pointer;color:var(--muted);line-height:1;padding:0}
+.db{padding:18px 22px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:16px}
+.sec h4{font-family:"IBM Plex Sans",sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 9px;font-weight:700}
+.kv{display:grid;grid-template-columns:1fr auto;gap:7px 14px;font-size:14px}
+.kv span:nth-child(odd){color:var(--muted)}.kv span:nth-child(even){text-align:right;font-weight:500}
+.kv .tot{border-top:1px solid var(--line);padding-top:9px;margin-top:4px;font-weight:700}
+.tl{list-style:none;margin:0;padding:0;font-size:13.5px}
+.tl li{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.tl li:last-child{border:0}.tl time{color:var(--muted);min-width:92px}
+.df{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:.2s;z-index:80;pointer-events:none;box-shadow:var(--shadow)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.demo{position:fixed;inset:0;background:var(--bg);z-index:90;display:none;overflow:auto}.demo.on{display:block}
+.demo .in{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.dhead{display:flex;align-items:center;gap:16px;margin-bottom:26px}
+.steps{display:flex;gap:6px;flex:1}.steps span{flex:1;height:5px;border-radius:3px;background:var(--line)}.steps span.on{background:var(--accent)}
+.demo .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--accent-ink);font-weight:700}
+.demo h2{font-size:31px;margin:7px 0 13px;text-wrap:balance}
+.demo p{font-size:16px;max-width:62ch}.demo p.m{color:var(--muted)}
+.demo .say{border-left:3px solid var(--accent);padding:6px 14px;margin:14px 0;color:var(--muted);font-style:italic;max-width:62ch}
+.demo .num3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.demo .num3 div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+.demo .num3 b{display:block;font-size:23px;font-family:"Fraunces",serif}
+.demo .num3 small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.demo .act{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap}
+.assume{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--warn-soft);color:var(--warn);border-radius:4px;padding:2px 6px}
+@media(max-width:960px){.two{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;gap:14px}}
+@media(max-width:860px){.app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ aside{position:static;height:auto;flex-direction:row;align-items:center;gap:10px;padding:10px 12px;overflow-x:auto}
+ .brand{padding:0 8px 0 0;white-space:nowrap}.nav{flex-direction:row}.nav button{white-space:nowrap;font-weight:600}.sideFoot{display:none}
+ main{padding:16px 14px 60px}.demo .num3{grid-template-columns:1fr}}
+@media(max-width:640px){aside{flex-direction:column;align-items:stretch;overflow-x:visible;gap:8px;padding:10px 12px 12px}
+ .brand{padding:2px 2px 0;font-size:18px}
+ .nav{flex-wrap:wrap;gap:6px}
+ .nav button{width:auto;flex:0 0 auto;padding:7px 11px;font-size:13.5px;background:var(--surface-2)}
+ .nav button .n{margin-left:2px}
+ .top h1{font-size:21px}}
+
+
+.prod{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.prod:last-child{border-bottom:0}
+.prod .thumb{width:52px;height:52px;border-radius:9px;background:var(--surface-2);border:1px solid var(--line);display:grid;place-items:center;font-size:20px;flex:none}
+.prod .nm{display:block;font-weight:600;font-size:15px;line-height:1.3}
+.prod .gap{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.fix{display:grid;grid-template-columns:auto 1fr auto;gap:13px;align-items:start;padding:15px 16px;border-bottom:1px solid var(--line)}
+.fix:last-child{border-bottom:0}
+.fix.done{background:var(--good-soft)}
+.box{width:20px;height:20px;border-radius:6px;border:1.6px solid var(--line-strong);background:var(--surface);display:grid;place-items:center;cursor:pointer;flex:none;margin-top:2px;color:var(--on-accent);font-size:12px;font-weight:700;padding:0}
+.fix.done .box{background:var(--accent);border-color:var(--accent)}
+.fix .t{display:block;font-weight:600;font-size:14.5px;line-height:1.35}
+.fix .why{display:block;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.45}
+.fix .why b{color:var(--ink2)}
+.fix .snip{display:block;margin-top:9px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:9px 11px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink2);white-space:pre-wrap}
+
+</style>
+<div class="app">
+ <aside>
+  <div class="brand"><i></i>Shelf</div>
+  <nav class="nav"><button class="on" data-v="overview">Overview</button><button data-v="questions">Shopper questions<span class="n" id="nQ"></span></button><button data-v="products">Products</button><button data-v="fixes">Fix list<span class="n" id="nF"></span></button></nav>
+  <div class="sideFoot"><b id="sfName"></b><span id="sfMeta"></span></div>
+ </aside>
+ <main>
+  <div class="top">
+   <div><h1 id="title"></h1><div class="sub" id="sub"></div></div>
+   <div class="tools"><div class="seg" role="group" aria-label="Example"><button class="on" data-m="0">TBCo</button><button data-m="1">Rumpl</button></div>
+    <button class="btn" id="btnDemo">&#9654; Run sales demo</button></div>
+  </div>
+
+  <section id="v-overview">
+   <div class="hero"><div class="big" id="bigNum"></div><div class="verdict" id="verdict"></div></div>
+   <div class="stats" id="stats"></div>
+   <div class="two">
+    <div class="panel"><div class="panelHead"><h3>The five questions</h3><span class="hint">Click one to read the answer</span></div><div id="qlist"></div></div>
+    <div class="panel"><div class="panelHead"><h3>Start here</h3><span class="hint" id="ptxt"></span></div>
+     <div style="height:4px;background:var(--surface-2)"><div id="pbar" style="height:4px;background:var(--accent);width:0"></div></div>
+     <div id="top3"></div></div>
+   </div>
+   <div class="note" style="margin-top:14px">Questions were put to live answer engines and the replies recorded as written. Answers move between engines and between runs, so a single scan is a sample, not a score.</div>
+  </section>
+  <section id="v-questions" hidden>
+   <div class="panel"><div class="panelHead"><h3>Every question we asked</h3><span class="hint">Worded the way a shopper would</span></div><div id="qfull"></div></div>
+   <div class="note" style="margin-top:14px">Run on Perplexity and Google AI Mode, 10 September 2026. Named means the store or its product appears by name in the written answer, not in a link list.</div>
+  </section>
+  <section id="v-products" hidden>
+   <div class="panel"><div class="panelHead"><h3>Your products</h3><span class="hint">Green means the page states enough to be quoted</span></div><div id="prods"></div></div>
+   <div class="note" style="margin-top:14px">Read directly from each live product page, including text inside collapsed panels.</div>
+  </section>
+  <section id="v-fixes" hidden>
+   <div class="panel"><div class="panelHead"><h3>What to add to your product pages</h3><span class="hint" id="ptxt2"></span></div>
+    <div style="height:4px;background:var(--surface-2)"><div id="pbar2" style="height:4px;background:var(--accent);width:0"></div></div>
+    <div id="fixes"></div></div>
+   <div class="note" style="margin-top:14px">Each line names the rival already stating it. Whether publishing these gets you named is untested &mdash; no before-and-after has been run.</div>
+  </section>
+ </main>
+</div>
+<div class="over" id="over"></div>
+<aside class="drawer" id="drawer" aria-label="Detail">
+ <div class="dh"><div><h2 id="dTitle"></h2><div class="sub" id="dSub"></div></div><button class="x" id="dX" aria-label="Close">&times;</button></div>
+ <div class="db" id="dBody"></div>
+ <div class="df" id="dFoot"></div>
+</aside>
+<div class="toast" id="toast"></div>
+<div class="demo" id="demo"><div class="in">
+ <div class="dhead"><div class="steps"><span></span><span></span><span></span><span></span></div>
+  <div class="seg" role="group" aria-label="Example"><button class="on" data-m="0">TBCo</button><button data-m="1">Rumpl</button></div></div>
+ <div id="demoBody"></div>
+ <div class="act"><button class="btn" id="dPrev">&larr; Back</button><button class="btn pri" id="dNext">Next &rarr;</button><button class="btn ghost" id="dExit">Exit demo</button></div>
+</div></div>
+<script>
+const DATA=[{"store": "TBCo", "kind": "Wool blankets, Edinburgh", "cur": "\u00a3", "zeroSpend": "\u00a30", "named": 1, "qs_n": 5, "rivals": "21", "verdict": "You were named in <b>one</b> of five real buying questions. In the one you lost worst, your blanket was <b>inside the budget and larger than the winner</b> &mdash; and the answer never mentioned it. Twenty-one other brands and retailers were named instead.", "qs": [["best wool throw blanket for a cold flat under \u00a3150", false, "For a genuinely cold flat, buy a large, dense 100% merino lambswool throw:", [["Scooms Merino Lambswool Throw &mdash; \u00a3125", "Page states \"100% merino lambswool\", 140 x 185cm, 800g, made in the UK"], ["LinenMe extra-fine merino throw", "From \u00a383.99. States 100% extra-fine merino"], ["Bronte by Moon herringbone throw", "States 100% merino lambswool, 55 x 72 in including fringe"], ["Ring of Kerry Crafts merino blanket", "States 150 x 200 cm, 100% pure new merino lambswool"]], "Your Mulberry blanket is <b>\u00a3149</b> and <b>150cm x 200cm</b> &mdash; inside the budget, and larger than the \u00a3125 winner. The answer stated its own rule: <i>\"Choose 100% wool, ideally merino lambswool.\"</i> Every product it named has the phrase <b>\"100%\"</b> and the word <b>\"merino\"</b> on the page. Yours says <b>\"Pure Lambswool\"</b> and has neither. Scooms also states a weight, 800g. You state none."], ["recycled wool picnic blanket with waterproof backing UK", true, "Strong UK options for a recycled-wool picnic blanket with a waterproof or water-resistant backing:", [["English Heritage Waterproof Picnic Blanket", "85% recycled wool, waterproof, 120 x 150 cm, made in England"], ["TBCo Honey Meadow Check", "70% recycled wool, 30% mixed recycled fibres, water-resistant lining"], ["Wild Wool recycled picnic blankets", "Waxed-cotton waterproof underside, \u00a365, made in the UK"], ["Solway Blankets recycled-wool rug", "100% recycled wool, waterproof, made in Wales"]], "You were named, and named for exactly the right reason: your page states the composition as <b>70% recycled wool and 30% mixed recycled fibres</b>, and the engine quoted it back accurately. You lost the recommendation on one word. The answer separated <b>waterproof</b> from <b>water-resistant</b> and put English Heritage top. Your backing is water-resistant polyester, so this one is a product fact, not a copy problem."], ["what size wool blanket do I need for a king size bed", false, "For a standard U.S. king-size bed, choose a blanket about 108 x 90-100 inches:", [["Purple", "US mattress publisher. Supplied the sizing chart"], ["DreamCloud", "Warns a \"king throw\" at 72 x 80 in is too small"], ["Sleep Foundation", "California king guidance"], ["No retailer named", "Not one shop of any nationality appears"]], "Nobody owns this question. The whole answer came from <b>US mattress publishers</b> and handed a UK shopper <b>US king sizing</b>. Your blankets are <b>150cm x 200cm</b>, which is the UK king size, and you are nowhere in it. This is the cheapest of the five to win, because there is no incumbent to displace &mdash; only an empty space."], ["personalised wool blanket UK wedding gift with embroidery", false, "UK options for personalised wool blankets with embroidery suitable as a wedding gift:", [["Weave &amp; Whisper", "Bespoke monogram embroidery service"], ["Stabo", "Wool throw personalised with a message, UK-made"], ["Thread the Word", "Custom embroidered blankets, UK shipping"], ["Amy&rsquo;s Gifts", "Personalised embroidered blankets, UK-based"]], "You sell this. <b>Add Embroidery</b> is a control on the blanket page itself, and you run a full gift-box range. But the offer exists as a <b>button, not a sentence</b>. Nowhere does a line of text say you embroider wool blankets for weddings, so there was nothing on the page to quote."], ["machine washable wool blanket UK", false, "Machine-washable wool blankets are available in the UK, but check 100% wool against a blend:", [["Yorkshire Blankets", "80% wool / 20% mixed, machine washable at 30\u00b0C on a wool cycle"], ["Tom Lane", "100% pure new wool, hand or machine washable, cold gentle"], ["Tweedmill", "Most 100% pure-new-wool pieces can be cold machine-washed"], ["Pendleton", "Washable-wool collection, washer and dryer"]], "You have this product. Your recycled wool blankets state <b>Machine wash on wool cycle</b>, at \u00a379 and \u00a389, and you were still not named. The tell: one of the engine's own suggested follow-ups was, word for word, <b>\"Are TBCo recycled wool blankets machine washable\"</b>. It reached for you, could not resolve the fact, and moved on. Your page never uses the shopper's phrase &mdash; \"machine washable\" &mdash; and what it does say sits inside a closed accordion."]], "prods": [["Lambswool Blanket, Mulberry &mdash; \u00a3149", "&#129525;", false, "States 150cm x 200cm and handwash. No weight, and never the words 100% or merino"], ["Lambswool Blanket, Almond Folk Frame &mdash; \u00a3199", "&#129525;", false, "Same spec block, same two missing words"], ["Cashmere Blanket, Camel &mdash; \u00a3575", "&#10052;", false, "\"Fibre | Pure Cashmere\". No percentage, no weight"], ["Recycled Wool Blanket, Berry Frame Check &mdash; \u00a389", "&#9851;", true, "States 70/30 composition and machine wash on wool cycle"], ["Recycled Wool Picnic Blanket &mdash; \u00a379", "&#127857;", true, "States 70/30, water-resistant polyester, 140cm x 190cm. The one that got named"]], "fixes": [["Write \"100% lambswool\" instead of \"Pure Lambswool\"", "The answer said it was choosing on <b>\"100% wool, ideally merino lambswool\"</b>. <b>Scooms</b>, <b>LinenMe</b>, <b>Bronte by Moon</b> and <b>Ring of Kerry</b> all carry that phrasing. Yours carries neither word.", "Fibre | 100% lambswool. Not a blend."], ["Put a weight on every blanket page", "Scooms states <b>800g</b> and won. You state a size but no weight, so you cannot be compared on density &mdash; which is what a \"cold flat\" question is really asking about.", "Weight | 1,100g. Size | 150cm x 200cm including fringing."], ["Say \"machine washable\" in the shopper's words", "The engine literally asked <b>\"Are TBCo recycled wool blankets machine washable\"</b> and could not answer it. Your page says \"Machine wash on wool cycle\", inside a closed accordion.", "Machine washable. Wash on a wool cycle at 30\u00b0C and lay flat to dry."], ["Write the UK bed-size guide", "The king-size answer came entirely from <b>US mattress publishers</b> and returned US inches. No UK retailer was named at all. Your blankets are already the UK king size.", "UK bed sizes: a UK king mattress is 150 x 200cm. Our blankets are 150cm x 200cm, so they cover it fully without overhang."], ["Turn \"Add Embroidery\" into a sentence", "<b>Weave &amp; Whisper</b>, <b>Stabo</b> and <b>Thread the Word</b> won the wedding-gift question with written copy. You have the button but not the line.", "We embroider names, dates and initials onto any wool blanket &mdash; a common wedding and anniversary gift."], ["State what water-resistant does handle", "You were named on this question and lost the top spot to <b>English Heritage</b> because the answer split <b>waterproof</b> from <b>water-resistant</b>. Do not claim waterproof. Say what yours actually does.", "Water-resistant polyester backing: sheds damp grass and light rain. Not rated for sitting on saturated ground."], ["Lift the spec block out of the accordion", "Every fact you state sits inside a collapsed DESCRIPTION &amp; DETAILS panel. It is in the page source, but nothing you publish leads with it.", "Move Fibre, Size, Weight and Care above the fold, as plain text under the price."]]}, {"store": "Rumpl", "kind": "Outdoor blankets, Portland OR", "cur": "$", "zeroSpend": "$0", "named": 5, "qs_n": 5, "rivals": "12", "verdict": "You were named in <b>all five</b>. This is what good looks like. The problem is different: in four of the five, the assistant described you from <b>somebody else's article</b> &mdash; and twice it stated a fact about your product that your own pages do not contain.", "qs": [["best packable camping blanket for cold weather", true, "Rumpl Down Puffy Blanket is a strong warm, packable option for cold weather:", [["Rumpl Down Puffy Blanket", "Named first &mdash; sourced from Popular Mechanics"], ["Kelty Bestie Blanket", "Budget-friendly, packable &mdash; from Field &amp; Stream"], ["Kelty Biggie", "High warmth in a compact pack"], ["Kammok Firebelly", "Down-filled, from OutdoorGearLab"]], "You were named first, which is the best outcome on the page. But the citation is <b>Popular Mechanics</b>, not rumpl.com. The assistant is recommending you on a magazine's authority. That works until the magazine updates its list without you in it."], ["camping blanket that packs down small \u2014 weight and packed size", true, "Options with stated packed dimensions and weights:", [["Qucover Camping Blanket", "55\" x 79\", 2.1 lbs, packs to 14.6\" x 6.7\" &mdash; from Amazon"], ["Therm-a-Rest Juno", "~13.5 oz, packed ~9.5\" x 11\" &mdash; from Switchback Travel"], ["Rumpl Travel or similar", "\"small-pack blankets ... under 1 lb in some models\" &mdash; from OutdoorGearLab"]], "This is the costly one. You publish <b>better numbers than either competitor</b> &mdash; packed <b>7 x 16 in</b>, weight <b>2.2 lbs</b> &mdash; on your own page. The answer used Amazon's numbers and Switchback's numbers, described you vaguely, and attributed <b>\"under 1 lb\"</b>, which matches no spec you publish. Your figures sit inside a collapsed Sizing &amp; Specs panel. Qucover's sit in the body of an Amazon listing."], ["machine washable outdoor blanket for dogs and the beach", true, "You need waterproofing, sand-resistance and fur-repelling fabric:", [["Yeti Lowlands Blanket", "Top pick. Washer AND dryer safe &mdash; from The New York Times"], ["Rumpl Everywhere Mat", "Recycled ripstop, \"Machine Wash / Line Dry\", sand shakes off"], ["Wilderdog Waterproof Blanket", "Reversible sherpa, hidden waterproof core"], ["Tarpestry Outdoor Dog Mat", "Heavy-duty polyester, machine wash or hose down"]], "Two things happened. You lost the top spot to <b>Yeti</b> on a stated fact &mdash; Yeti is washer <b>and dryer</b> safe, you are line-dry. And the assistant confidently listed the Everywhere Mat as <b>\"Machine Wash / Line Dry\"</b> when that product page <b>states no wash instruction at all</b>. It filled the gap for you."], ["what temperature is a puffy camping blanket good for", true, "A standard puffy blanket is generally good down to 40\u00b0F to 45\u00b0F:", [["Rumpl Original Puffy", "Given \"45\u00b0F and above\" &mdash; a rating Rumpl does not publish"], ["Get Out Gear Down Puffy", "40\u00b0F to 45\u00b0F. Page states 1.1 lbs, 80\" x 54\" flat, stuff sack 5\" x 12\""], ["Reddit r/CampingGear", "Cited three times for real-world limitations"], ["Camping quilts, 20\u00b0F to 35\u00b0F", "Named as the category above yours"]], "You have <b>no temperature rating on any product page</b>. The assistant assigned you one anyway: <b>45\u00b0F and above</b>. That number is now the answer a shopper gets about your blanket, and you did not write it. The rest of the answer leaned on <b>Reddit</b>, three separate citations, for what your blanket is like to actually sleep under."], ["best blanket for a cold football stadium game", true, "Triple-layered stadium blankets with a waterproof shell and heavy fleece lining:", [["Mambe Extreme Weather Blanket", "300 GSM fleece, 100% waterproof ripstop nylon, reflective lamination"], ["Rumpl Gametime Puffy", "2-in-1, 4-inch padded seat cushion &mdash; \"verified by design details on Rumpl\""], ["REDCAMP Waterproof Stadium Blanket", "210D Oxford backing, 300 GSM polar fleece"], ["Down Under Outdoors", "82 x 55 inches, 350 GSM quilted fleece"]], "The one question sourced from <b>your own page</b> &mdash; and you were described on design while everyone else was quoted with numbers. The answer set a bar: <i>\"linings rated at <b>300 GSM or higher</b>\"</i>. Your Gametime page states <b>180 gsm</b>. Those are not comparable figures &mdash; yours is synthetic insulation, theirs is fleece lining &mdash; but nothing on your page says so, so nothing defends it."]], "prods": [["Original Puffy Blanket &mdash; $99", "&#127957;", true, "52 x 75 in, packed 7 x 16 in, 2.2 lbs, 240 gsm, 30D ripstop. No temperature rating"], ["Gametime Puffy Blanket &mdash; $99.95", "&#127944;", true, "50 x 70 in, packed 14 x 4 in, 2.24 lbs, 180 gsm. No comparison for the gsm figure"], ["Backcountry 2-Person Puffy &mdash; $249.95", "&#9968;", true, "84 x 80 in, 2.4 lbs, machine washable"], ["Everywhere Mat &mdash; $79.95", "&#127958;", false, "1.2 lbs. No dimensions, no wash instruction &mdash; yet the assistant stated one"]], "fixes": [["Publish a temperature range", "You state none, so Google AI Mode invented <b>45\u00b0F and above</b> for the Original Puffy. <b>Get Out Gear</b> publishes 40-45\u00b0F and got quoted on it. Whatever you write will replace a number you did not choose.", "Comfort range: 45\u00b0F and above as a standalone blanket. Down to 30\u00b0F layered over a sleeping bag with an insulated pad."], ["Move Sizing &amp; Specs out of the accordion", "Your packed size <b>7 x 16 in</b> and weight <b>2.2 lbs</b> beat <b>Qucover</b> and were not quoted. Qucover's numbers are in the body of an Amazon listing. Yours are behind a click.", "Packed: 7 x 16 in. Flat: 52 x 75 in. Weight: 2.2 lbs. Insulation: 240 gsm RenewaLoft."], ["Put a wash instruction on the Everywhere Mat", "The page states none. The assistant said <b>\"Machine Wash / Line Dry\"</b> on your behalf. If that is wrong, it is still the answer shoppers are getting.", "Machine washable in a front-loading washer. Line dry. Do not tumble dry."], ["Explain your gsm against fleece gsm", "The stadium answer set a bar of <b>300 GSM</b> for fleece linings. You publish <b>180 gsm</b> of synthetic insulation. Different measure, same-looking number, and nothing on your page says so.", "180 gsm of synthetic insulation, not fleece. Insulation gsm and fleece gsm are not comparable; 180 gsm of RenewaLoft traps more air than 300 gsm of fleece."], ["State dryer safety explicitly", "<b>Yeti Lowlands</b> took the top spot for dogs and the beach on one stated fact: washer <b>and dryer</b> safe. You are line-dry and do not say why.", "Line dry only. Tumble drying degrades the DWR finish and flattens the insulation."], ["Add dimensions to the Everywhere Mat", "Every rival in that answer had a size attached. Yours has a weight and nothing else.", "Flat: 78 x 55 in. Packed: 11 x 5 in. Weight: 1.2 lbs."], ["Write the guides the reviewers are writing", "Four of your five were sourced from <b>Popular Mechanics</b>, <b>OutdoorGearLab</b>, <b>the NYT</b> and <b>Reddit</b>. You are recommended on their authority, not yours.", "Puffy blanket vs sleeping bag: what each is actually for, and the temperature where you should stop using a blanket."]]}], TITLES={"overview": ["Overview", "How often an assistant names your products when a shopper asks what to buy."], "questions": ["Shopper questions", "Real buying questions, and the products that came back instead of yours."], "products": ["Products", "Which of your products can be recommended, and what each page is missing."], "fixes": ["Fix list", "Facts to add to your product pages. Each names the rival already stating it."]}, STEPS=[{"e": "Before", "h": "Shoppers stopped asking which shop.", "b": "<p>They ask an assistant what to buy, and it hands back three product names with the reasons attached. <span data-m=\"store\"></span> came back in <span data-m=\"named\"></span> of five real questions, run on Perplexity and Google AI Mode on 10 September 2026.</p><p class=\"m\">Ask the merchant: what happens to your conversion rate when the customer arrives already told what to buy, by someone who never mentioned you?</p>"}, {"e": "Problem", "h": "Stating the fact is not the same as being quoted.", "b": "<div class=\"say\">Observed, 10 Sep 2026: TBCo's lambswool blanket is \u00a3149 and 150cm x 200cm &mdash; inside the budget and larger than the \u00a3125 throw the answer picked as best. It was not mentioned at all. Every product that was named carries the phrase \"100% merino lambswool\" on its page. TBCo's says \"Pure Lambswool\".</div><p>And where a page says nothing, the assistant says something anyway. Rumpl publishes no temperature rating on any product. Google AI Mode gave its blanket <b>45\u00b0F and above</b> regardless.</p><p class=\"m\">The merchant is not choosing whether a fact about their product gets stated. Only whether they are the one stating it.</p>"}, {"e": "Product", "h": "We run the real questions and hand back the missing line.", "b": "<p>Five buying questions for your category, put to live answer engines. You see the products named instead of yours, the exact stated fact that won each one, and a list of lines to add to the product descriptions you already have.</p><p class=\"m\">Show it live: open <b>Shopper questions</b> and click any row to read the answer the shopper actually got, and who was named in it.</p>"}, {"e": "Result", "h": "The changes are product copy, not ad spend.", "b": "<div class=\"num3\"><div><b data-m=\"fixN\"></b><small>specific lines to add</small></div><div><b>1 afternoon</b><small>to publish them <span class=\"assume\">illustrative</span></small></div><div><b data-m=\"zeroSpend\"></b><small>media spend</small></div></div><p>The scan is real: two live stores, ten questions, two engines, one date. What is <b>not</b> tested is whether publishing these lines gets you named &mdash; no before-and-after has been run, and answers move between engines and between runs. That is why we recheck monthly and show movement rather than sell a score.</p><p class=\"m\">Price to quote: free first check, then a flat monthly fee per store.</p>"}];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let mi=0; const M=()=>DATA[mi];
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)}
+function closeDrawer(){$('#over').classList.remove('on');$('#drawer').classList.remove('on')}
+function openDrawer(title,sub,body,foot){$('#dTitle').textContent=title;$('#dSub').textContent=sub;$('#dBody').innerHTML=body;$('#dFoot').innerHTML=foot||'';$('#over').classList.add('on');$('#drawer').classList.add('on')}
+$('#dX').onclick=$('#over').onclick=closeDrawer;
+$$('.nav button').forEach(b=>b.onclick=()=>{$$('.nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ $$('main section').forEach(s=>s.hidden=true);$('#v-'+b.dataset.v).hidden=false;window.scrollTo(0,0);
+ const t=TITLES[b.dataset.v];$('#title').textContent=t[0];$('#sub').textContent=t[1]});
+function setMode(n){mi=n;$$('.seg button').forEach(x=>x.classList.toggle('on',+x.dataset.m===n));render();closeDrawer();if($('#demo').classList.contains('on'))drawDemo()}
+$$('.seg button').forEach(b=>b.onclick=()=>setMode(+b.dataset.m));
+let step=0;
+function drawDemo(){const s=STEPS[step];$$('.demo .steps span').forEach((x,i)=>x.classList.toggle('on',i<=step));
+ $('#demoBody').innerHTML='<div class="eyebrow">'+(step+1)+' of 4 &middot; '+s.e+'</div><h2>'+s.h+'</h2>'+s.b;
+ $$('#demoBody [data-m]').forEach(e=>{const v=M()[e.dataset.m];e.textContent=(v===undefined?'':v)});
+ $$('.demo .seg button').forEach(x=>x.classList.toggle('on',+x.dataset.m===mi));
+ $('#dPrev').disabled=step===0;$('#dNext').textContent=step===3?'Finish':'Next →'}
+$('#btnDemo').onclick=()=>{step=0;drawDemo();$('#demo').classList.add('on')};
+$('#dExit').onclick=()=>$('#demo').classList.remove('on');
+$('#dPrev').onclick=()=>{if(step>0){step--;drawDemo()}};
+$('#dNext').onclick=()=>{if(step<3){step++;drawDemo()}else $('#demo').classList.remove('on')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();$('#demo').classList.remove('on')}});
+(function(){const b=$('.nav button.on')||$('.nav button');if(!b)return;const t=TITLES[b.dataset.v];if(t){$('#title').textContent=t[0];$('#sub').textContent=t[1]}})();
+
+let done=new Set();
+function qRow(q,i){const [txt,named]=q;
+ return '<button class="row" data-q="'+i+'"><span class="mark '+(named?'g':'r')+'">'+(named?'&#10003;':'&times;')+'</span>'+
+ '<span><span class="t">"'+esc(txt)+'"</span><span class="s">'+(named?'Your product was named':'Your products were not named')+' · '+q[3].length+' returned</span></span>'+
+ '<span class="pill '+(named?'g':'r')+'">'+(named?'Named':'Missing')+'</span></button>';
+}
+function fixRow(f,i){const k=mi+':'+i,d=done.has(k);
+ return '<div class="fix'+(d?' done':'')+'"><button class="box" data-f="'+i+'" aria-label="Mark done">'+(d?'&#10003;':'')+'</button>'+
+ '<span><span class="t">'+esc(f[0])+'</span><span class="why">'+f[1]+'</span><span class="snip">'+esc(f[2])+'</span></span>'+
+ '<button class="btn sm" data-c="'+i+'">Copy</button></div>';
+}
+function render(){const m=M();
+ $('#sfName').textContent=m.store;$('#sfMeta').textContent=m.kind;
+ $('#bigNum').className='big '+(m.named/m.qs.length>=0.6?'up':'down');
+ $('#bigNum').innerHTML=m.named+'/5<small>questions you were named in</small>';
+ $('#verdict').innerHTML=m.verdict;
+ const unowned=m.qs.filter(q=>q[3].some(p=>/^No (brand|retailer) named/.test(p[0]))).length;
+ $('#stats').innerHTML=[['Questions asked','5','worded as a shopper would'],['You were named',m.named+' of 5','in the written answer'],
+  ['Rivals named',m.rivals,'across the five'],['Nobody named',unowned,'questions sitting unowned']]
+  .map(([k,v,d])=>'<div class="stat"><div class="k">'+esc(k)+'</div><div class="v">'+esc(v)+'</div><div class="d">'+esc(d)+'</div></div>').join('');
+ $('#qlist').innerHTML=m.qs.map(qRow).join('');
+ $('#qfull').innerHTML=m.qs.map(qRow).join('');
+ $('#nQ').textContent=5-m.named;
+ $('#prods').innerHTML=m.prods.map(([n,ic,ok,gap])=>'<div class="prod"><span class="thumb">'+ic+'</span>'+
+  '<span><span class="nm">'+esc(n)+'</span><span class="gap">'+esc(gap)+'</span></span>'+
+  '<span class="pill '+(ok?'g':'r')+'">'+(ok?'Can be named':'Cannot be named')+'</span></div>').join('');
+ $('#fixes').innerHTML=m.fixes.map(fixRow).join('');
+ $('#top3').innerHTML=m.fixes.slice(0,3).map((f,i)=>fixRow(f,i)).join('');
+ const n=m.fixes.length,d=m.fixes.filter((_,i)=>done.has(mi+':'+i)).length;
+ $('#pbar').style.width=$('#pbar2').style.width=(d/n*100)+'%';
+ $('#ptxt').textContent=d+' of '+n;$('#ptxt2').textContent=d+' of '+n+' done';
+ $('#nF').textContent=n-d;$('#nF').hidden=(n-d)===0;
+ m.fixN=n;
+ $$('[data-q]').forEach(b=>b.onclick=()=>{const q=M().qs[+b.dataset.q];
+  openDrawer('"'+q[0]+'"', q[1]?'Your product was named':'Your products were not named',
+   '<div class="sec"><h4>What the assistant answered</h4><div class="note" style="background:var(--surface-2)"><p style="margin:0 0 12px;color:var(--ink2)">'+esc(q[2])+'</p>'+
+   q[3].map((p,k)=>'<div class="row" style="padding:8px 0;border:0"><span class="mark">'+(k+1)+'</span><span><span class="t">'+p[0]+'</span><span class="s">'+esc(p[1])+'</span></span><span></span></div>').join('')+
+   '</div></div><div class="sec"><h4>Why they were chosen</h4><div class="note">'+q[4]+'</div></div>','');
+ });
+ $$('[data-f]').forEach(b=>b.onclick=()=>{const k=mi+':'+b.dataset.f;done.has(k)?done.delete(k):done.add(k);render()});
+ $$('[data-c]').forEach(b=>b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(M().fixes[+b.dataset.c][2]);toast('Copied. Paste it into the product description.')});
+}
+
+render();
+</script>

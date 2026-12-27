@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Follow-Up Desk</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{--accent:#572782;--accent-ink:#3D195D;--accent-soft:#EEE4F6;--bg:#F5F3F7;--surface:#FFFFFF;--surface-2:#FAF9FB;--ink:#1C1622;--muted:#675B71;--line:#E1DBE6;--line-strong:#BDB3C7;--on-accent:#FFFFFF;--good:#146B4F;--good-soft:#DCEEE7;--warn:#8A5A00;--warn-soft:#FAEED2;--bad:#A6412C;--bad-soft:#F5E3DE;--info:#2B5390;--info-soft:#E0E8F5;--bar-accent:#AE7ADC;--shadow:0 1px 2px rgba(18,20,24,.05),0 14px 40px rgba(18,20,24,.08);--r:12px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#AE7ADC;--accent-ink:#CEADEB;--accent-soft:#342244;--bg:#120D16;--surface:#1C1622;--surface-2:#241D2B;--ink:#EBE7EE;--muted:#A498AE;--line:#342A3C;--line-strong:#50425C;--on-accent:#120D16;--good:#5FC9A6;--good-soft:#0E2E25;--warn:#E3B24C;--warn-soft:#33280D;--bad:#EE9481;--bad-soft:#33170F;--info:#8AA6F0;--info-soft:#18233A;--bar-accent:#572782;--shadow:0 1px 2px rgba(0,0,0,.5),0 14px 40px rgba(0,0,0,.5);--r:12px}}
+:root[data-theme="dark"]{--accent:#AE7ADC;--accent-ink:#CEADEB;--accent-soft:#342244;--bg:#120D16;--surface:#1C1622;--surface-2:#241D2B;--ink:#EBE7EE;--muted:#A498AE;--line:#342A3C;--line-strong:#50425C;--on-accent:#120D16;--good:#5FC9A6;--good-soft:#0E2E25;--warn:#E3B24C;--warn-soft:#33280D;--bad:#EE9481;--bad-soft:#33170F;--info:#8AA6F0;--info-soft:#18233A;--bar-accent:#572782;--shadow:0 1px 2px rgba(0,0,0,.5),0 14px 40px rgba(0,0,0,.5);--r:12px}
+
+*{box-sizing:border-box}html{font-size:15px;scrollbar-gutter:stable;overflow-y:scroll}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;letter-spacing:-.015em;margin:0}
+.mono{font-family:"IBM Plex Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+.demoBar{background:var(--ink);color:var(--bg);font-size:12.5px;padding:7px 16px;text-align:center}
+.demoBar b{color:var(--bar-accent)}
+.app{display:grid;grid-template-columns:238px 1fr;min-height:100vh}
+aside{background:var(--surface);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:9px;padding:6px 8px 18px;font-family:"Fraunces",Georgia,serif;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.brand i{width:11px;height:11px;border-radius:50%;background:var(--accent);flex:none}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 10px;border:0;background:none;border-radius:8px;cursor:pointer;color:var(--muted);font-weight:500}
+.nav button:hover{background:var(--surface-2);color:var(--ink)}
+.nav button.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.nav button .n{margin-left:auto;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px}
+.sideFoot{margin-top:auto;font-size:12px;color:var(--muted);padding:8px;border-top:1px solid var(--line)}
+.sideFoot b{display:block;color:var(--ink);font-size:13px}
+main{padding:22px 28px 64px;min-width:0}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{font-size:23px}.top .sub{color:var(--muted);font-size:13px;margin-top:3px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:7px 12px;cursor:pointer;font-weight:600;font-size:13px;color:var(--muted)}
+.seg button.on{background:var(--accent);color:var(--on-accent)}
+.btn{border:1px solid var(--line-strong);background:var(--surface);border-radius:8px;padding:8px 13px;cursor:pointer;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.sm{padding:5px 10px;font-size:12px;white-space:nowrap}
+.btn.ghost{border-color:transparent;background:none;color:var(--accent-ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.nav button:focus-visible,.seg button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin-bottom:16px;box-shadow:var(--shadow)}
+.big{font-family:"Fraunces",Georgia,serif;font-size:58px;font-weight:700;line-height:.9;letter-spacing:-.03em;white-space:nowrap}
+.big.up{color:var(--good)}.big.down{color:var(--bad)}
+.big small{display:block;font-family:"IBM Plex Sans",sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.verdict{font-size:17px;color:var(--ink2);max-width:60ch}.verdict b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.stat .k{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:600}
+.stat .v{font-size:25px;font-weight:700;margin-top:4px;letter-spacing:-.01em}
+.stat .d{font-size:12px;color:var(--muted);margin-top:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.panelHead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.panelHead h3{font-family:"IBM Plex Sans",sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.panelHead .hint{font-size:12.5px;color:var(--muted);font-weight:400}
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:13px 16px;border-bottom:1px solid var(--line);width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0}
+.row:last-child{border-bottom:0}
+button.row{cursor:pointer}button.row:hover{background:var(--surface-2)}
+.row .mark{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none;background:var(--accent-soft);color:var(--accent-ink)}
+.row .mark.g{background:var(--good-soft);color:var(--good)}
+.row .mark.r{background:var(--bad-soft);color:var(--bad)}
+.row .t{display:block;font-weight:600;font-size:14.5px;line-height:1.35}
+.row .s{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.row .amt{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14px;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+.pill.a{background:var(--accent-soft);color:var(--accent-ink)}
+.pill.g{background:var(--good-soft);color:var(--good)}
+.pill.w{background:var(--warn-soft);color:var(--warn)}
+.pill.r{background:var(--bad-soft);color:var(--bad)}
+.pill.m{background:var(--surface-2);color:var(--muted)}
+.scroll{overflow-x:auto}
+.mtx{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
+.mtx th,.mtx td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center}
+.mtx th:first-child,.mtx td:first-child{text-align:left;font-weight:600}
+.mtx thead th{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700}
+.mtx thead th.you{color:var(--bad)}
+.mtx tbody tr:last-child td{border-bottom:0}
+.yes{color:var(--good);font-weight:700}.no{color:var(--bad);font-weight:700}
+.note{background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:11px 13px;font-size:13px;color:var(--muted)}
+.note b{color:var(--ink)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.card h3{font-size:16px;margin-bottom:8px}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.field label{font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select,.field textarea{padding:10px 12px;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface-2);font-size:14.5px}
+.field textarea{min-height:120px;resize:vertical;line-height:1.5}
+.code{background:var(--ink);color:var(--bg);border-radius:9px;padding:12px 14px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;overflow:auto;white-space:pre}
+.msg{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.6;white-space:pre-wrap}
+.msg .sub{font-weight:600;color:var(--ink);display:block;margin-bottom:8px}
+.prog{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.prog .t{width:120px;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog .t i{display:block;height:100%;background:var(--accent)}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;font-size:14px}
+.bar .lab{display:block;font-weight:600}
+.bar .track{display:block;height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:5px}
+.bar .track i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.bar .val{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);white-space:nowrap}
+.over{position:fixed;inset:0;background:rgba(12,14,12,.45);display:none;z-index:40}.over.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--surface);box-shadow:var(--shadow);transform:translateX(100%);transition:transform .22s ease;z-index:50;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+@media (prefers-reduced-motion:reduce){.drawer{transition:none}*{animation-duration:.001ms!important}}
+.dh{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dh h2{font-size:18px;line-height:1.3}.dh .sub{color:var(--muted);font-size:12.5px;margin-top:4px}
+.x{border:0;background:none;font-size:22px;cursor:pointer;color:var(--muted);line-height:1;padding:0}
+.db{padding:18px 22px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:16px}
+.sec h4{font-family:"IBM Plex Sans",sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 9px;font-weight:700}
+.kv{display:grid;grid-template-columns:1fr auto;gap:7px 14px;font-size:14px}
+.kv span:nth-child(odd){color:var(--muted)}.kv span:nth-child(even){text-align:right;font-weight:500}
+.kv .tot{border-top:1px solid var(--line);padding-top:9px;margin-top:4px;font-weight:700}
+.tl{list-style:none;margin:0;padding:0;font-size:13.5px}
+.tl li{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.tl li:last-child{border:0}.tl time{color:var(--muted);min-width:92px}
+.df{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:.2s;z-index:80;pointer-events:none;box-shadow:var(--shadow)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.demo{position:fixed;inset:0;background:var(--bg);z-index:90;display:none;overflow:auto}.demo.on{display:block}
+.demo .in{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.dhead{display:flex;align-items:center;gap:16px;margin-bottom:26px}
+.steps{display:flex;gap:6px;flex:1}.steps span{flex:1;height:5px;border-radius:3px;background:var(--line)}.steps span.on{background:var(--accent)}
+.demo .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--accent-ink);font-weight:700}
+.demo h2{font-size:31px;margin:7px 0 13px;text-wrap:balance}
+.demo p{font-size:16px;max-width:62ch}.demo p.m{color:var(--muted)}
+.demo .say{border-left:3px solid var(--accent);padding:6px 14px;margin:14px 0;color:var(--muted);font-style:italic;max-width:62ch}
+.demo .num3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.demo .num3 div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+.demo .num3 b{display:block;font-size:23px;font-family:"Fraunces",serif}
+.demo .num3 small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.demo .act{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap}
+.assume{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--warn-soft);color:var(--warn);border-radius:4px;padding:2px 6px}
+@media(max-width:960px){.two{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;gap:14px}}
+@media(max-width:860px){.app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ aside{position:static;height:auto;flex-direction:row;align-items:center;gap:10px;padding:10px 12px;overflow-x:auto}
+ .brand{padding:0 8px 0 0;white-space:nowrap}.nav{flex-direction:row}.nav button{white-space:nowrap;font-weight:600}.sideFoot{display:none}
+ main{padding:16px 14px 60px}.demo .num3{grid-template-columns:1fr}}
+@media(max-width:640px){aside{flex-direction:column;align-items:stretch;overflow-x:visible;gap:8px;padding:10px 12px 12px}
+ .brand{padding:2px 2px 0;font-size:18px}
+ .nav{flex-wrap:wrap;gap:6px}
+ .nav button{width:auto;flex:0 0 auto;padding:7px 11px;font-size:13.5px;background:var(--surface-2)}
+ .nav button .n{margin-left:2px}
+ .top h1{font-size:21px}}
+
+
+.rung{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;padding:18px 0;border-bottom:1px solid var(--line)}
+.rung:last-child{border-bottom:0}
+.rung .when{width:78px;flex:none;text-align:center}
+.rung .when b{display:block;font-family:"Fraunces",serif;font-size:26px;line-height:1}
+.rung .when span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin-top:4px}
+.rung h3{font-size:16px;margin-bottom:3px}
+.rung .goal{display:block;font-size:13px;color:var(--muted);margin-bottom:10px}
+.stopline{display:flex;gap:11px;align-items:flex-start;padding:12px 14px;border-radius:9px;background:var(--good-soft);color:var(--good);font-size:14px;font-weight:600;margin-top:16px}
+.silence{font-family:"IBM Plex Mono",monospace;font-size:13px;white-space:nowrap}
+.silence.hot{color:var(--bad);font-weight:600}
+
+</style>
+<div class="app">
+ <aside>
+  <div class="brand"><i></i>Followed Up</div>
+  <nav class="nav"><button class="on" data-v="overview">Overview</button><button data-v="quotes">Open quotes<span class="n" id="nQ"></span></button><button data-v="ladder">The ladder</button><button data-v="settings">Settings</button></nav>
+  <div class="sideFoot"><b id="sfName"></b><span id="sfMeta"></span></div>
+ </aside>
+ <main>
+  <div class="top">
+   <div><h1 id="title"></h1><div class="sub" id="sub"></div></div>
+   <div class="tools"><div class="seg" role="group" aria-label="Example"><button class="on" data-m="0">Halden Joinery</button><button data-m="1">Ridgeline Roofing</button></div>
+    <button class="btn" id="btnDemo">&#9654; Run sales demo</button></div>
+  </div>
+
+  <section id="v-overview">
+   <div class="hero"><div class="big down" id="bigNum"></div><div class="verdict" id="verdict"></div></div>
+   <div class="stats" id="stats"></div>
+   <div class="two">
+    <div class="panel"><div class="panelHead"><h3>Quiet the longest</h3><span class="hint">Click a quote to see the chase history</span></div><div id="hot"></div></div>
+    <div class="panel"><div class="panelHead"><h3>Sent for you today</h3></div><div id="today"></div></div>
+   </div>
+  </section>
+  <section id="v-quotes" hidden>
+   <div class="panel"><div class="panelHead"><h3>Every open quote</h3><span class="hint">Oldest silence first</span></div><div id="quotes"></div></div>
+   <div class="note" style="margin-top:14px">A quote leaves this list the moment the customer replies, accepts, or tells you no. Nothing is chased after that.</div>
+  </section>
+  <section id="v-ladder" hidden>
+   <div class="panel" style="padding:6px 22px 18px"><div id="ladder"></div>
+    <div class="stopline"><span>&#10003;</span><span id="stopTxt"></span></div></div>
+  </section>
+  <section id="v-settings" hidden>
+   <div class="two">
+    <div class="card"><h3>Where quotes come from</h3>
+     <p style="color:var(--ink2);font-size:14.5px;margin:0 0 14px">Forward your quote emails to one address, or connect the tool you already use.</p>
+     <div class="code">quotes@followedup.app</div>
+     <div class="field" style="margin-top:14px"><label>Or connect</label><select><option>Xero</option><option selected>Quickbooks</option><option>Jobber</option><option>A spreadsheet</option></select></div>
+     <button class="btn pri" id="connect">Connect</button></div>
+    <div class="card"><h3>Lines it will not cross</h3>
+     <div class="field"><label>Stop chasing after</label><select><option>2 attempts</option><option selected>3 attempts</option><option>4 attempts</option></select></div>
+     <div class="field"><label>Never send</label><input value="Evenings, weekends, or bank holidays"></div>
+     <div class="field"><label>Tone</label><select><option selected>Plain and short</option><option>Warm</option><option>Formal</option></select></div>
+     <div class="field"><label>Always send from</label><input id="fromName"></div>
+     <button class="btn" id="saveSet">Save</button></div>
+   </div>
+  </section>
+ </main>
+</div>
+<div class="over" id="over"></div>
+<aside class="drawer" id="drawer" aria-label="Detail">
+ <div class="dh"><div><h2 id="dTitle"></h2><div class="sub" id="dSub"></div></div><button class="x" id="dX" aria-label="Close">&times;</button></div>
+ <div class="db" id="dBody"></div>
+ <div class="df" id="dFoot"></div>
+</aside>
+<div class="toast" id="toast"></div>
+<div class="demo" id="demo"><div class="in">
+ <div class="dhead"><div class="steps"><span></span><span></span><span></span><span></span></div>
+  <div class="seg" role="group" aria-label="Example"><button class="on" data-m="0">Halden Joinery</button><button data-m="1">Ridgeline Roofing</button></div></div>
+ <div id="demoBody"></div>
+ <div class="act"><button class="btn" id="dPrev">&larr; Back</button><button class="btn pri" id="dNext">Next &rarr;</button><button class="btn ghost" id="dExit">Exit demo</button></div>
+</div></div>
+<script>
+const DATA=[{"biz": "Halden Joinery", "kind": "Fitted kitchens, Harrogate", "cur": "\u00a3", "openVal": "\u00a368,400", "openN": "19", "chased": "47", "replies": "11", "won": "3", "wonVal": "\u00a324,900", "rate": "23%", "verdict": "You have <b>\u00a368,400</b> of quotes sitting unanswered. Last month the agent chased 47 of them, <b>11 people replied</b> who had gone silent, and three of those became jobs worth \u00a324,900.", "quotes": [["Mr & Mrs Whitfield", "Full kitchen, shaker, quartz tops", "\u00a318,400", "24 Aug", "17 days", "chased", "Chased twice. Opened both. No reply yet."], ["D. Ferguson", "Kitchen island and pantry unit", "\u00a36,200", "29 Aug", "12 days", "replied", "Replied yesterday: asked about the oak worktop option."], ["Hartley Developments", "Two apartment kitchens", "\u00a321,800", "1 Sep", "9 days", "chased", "Chased once. Opened four times."], ["S. Okoro", "Utility room fit-out", "\u00a34,100", "3 Sep", "7 days", "chased", "Chased once. Not opened."], ["J. Braithwaite", "Kitchen respray and new doors", "\u00a33,900", "5 Sep", "5 days", "waiting", "Next chase goes out in two days."], ["R. Nayar", "Bedroom wardrobes, fitted", "\u00a37,600", "7 Sep", "3 days", "waiting", "Next chase goes out in four days."], ["The Old Vicarage", "Boot room and bench seating", "\u00a36,400", "12 Aug", "29 days", "revive", "Last chase sent. Moves to the quarterly revive list."]], "ladder": [["3", "days", "A short nudge", "Confirm it arrived and ask if anything needs changing.", "Hi {first name},\n\nJust checking the quote for the {job} landed with you on the {date}. Happy to change anything in it, or price a smaller version if the number is not where you hoped.\n\nAdam, Halden Joinery"], ["7", "days", "Answer the real objection", "Address price or timing before they have to raise it.", "Hi {first name},\n\nNo rush on the {job}. Two things people usually want to know at this point:\n\nWe can phase it, doing the units first and the worktops later, which spreads the cost.\n\nOur next install slot is the second week of November.\n\nAdam"], ["14", "days", "Last call, no pressure", "Give them an easy way to say no, which often produces a yes.", "Hi {first name},\n\nI will stop chasing after this one. If the {job} is not happening, a one-line reply saying so is genuinely useful and I will close the file.\n\nIf it is just bad timing, tell me roughly when and I will come back then.\n\nAdam"], ["90", "days", "The revive", "Come back once, much later, with a reason.", "Hi {first name},\n\nWe quoted you for the {job} back in the spring. Prices on carcasses have held steady since then and I have a cancellation in the diary for October.\n\nWorth another look?\n\nAdam"]], "today": [["D. Ferguson", "Day 7 sent", "2 hours ago"], ["S. Okoro", "Day 3 sent", "This morning"], ["Mr & Mrs Whitfield", "Day 14 sent", "Yesterday"], ["The Old Vicarage", "Moved to revive list", "Yesterday"]]}, {"biz": "Ridgeline Roofing", "kind": "Residential roofing, Denver CO", "cur": "$", "openVal": "$142,600", "openN": "31", "chased": "88", "replies": "19", "won": "6", "wonVal": "$51,200", "rate": "22%", "verdict": "<b>$142,600</b> of estimates are sitting unanswered. The agent chased 88 last month, <b>19 homeowners replied</b> after going silent, and six became jobs worth $51,200.", "quotes": [["B. Alvarez", "Full tear-off and re-roof, asphalt", "$18,900", "22 Aug", "19 days", "chased", "Chased twice. Opened three times. No reply."], ["Sunridge HOA", "Six unit roofs, phased", "$46,000", "27 Aug", "14 days", "replied", "Replied: board meets on the 24th to decide."], ["K. Whitcomb", "Storm damage repair and gutters", "$7,400", "30 Aug", "11 days", "chased", "Chased once. Waiting on their insurer."], ["T. Ferraro", "Flat roof replacement, garage", "$9,200", "2 Sep", "8 days", "chased", "Chased once. Not opened."], ["M. Lindqvist", "Ridge vent and attic insulation", "$5,800", "6 Sep", "4 days", "waiting", "Next chase goes out in three days."], ["P. Osei", "Re-roof, standing seam metal", "$31,400", "8 Sep", "2 days", "waiting", "Next chase goes out in five days."], ["Harlow Property Co", "Two rentals, shingle replacement", "$23,900", "8 Aug", "33 days", "revive", "Last chase sent. Moves to the quarterly revive list."]], "ladder": [["3", "days", "A short nudge", "Confirm it arrived and ask if anything needs changing.", "Hi {first name},\n\nChecking the estimate for the {job} reached you on the {date}. Happy to adjust the scope or price a repair instead of a replacement if that suits better.\n\nCarl, Ridgeline Roofing"], ["7", "days", "Answer the real objection", "Address price, insurance and timing up front.", "Hi {first name},\n\nTwo things homeowners usually ask at this stage on a {job}:\n\nWe bill your insurer directly if this is storm related, and we handle the adjuster call.\n\nFinancing is available at 0% for twelve months.\n\nCarl"], ["14", "days", "Last call, no pressure", "Make it easy to say no.", "Hi {first name},\n\nThis is the last time I will chase. If the {job} is off, one line telling me so is genuinely helpful and I will close it out.\n\nIf it is timing, tell me roughly when and I will come back then.\n\nCarl"], ["90", "days", "The revive", "Return once with a reason.", "Hi {first name},\n\nWe estimated your {job} back in the spring. We are booking into the fall now and material prices have not moved since your quote.\n\nWant me to re-check the number?\n\nCarl"]], "today": [["Sunridge HOA", "Day 7 sent", "1 hour ago"], ["T. Ferraro", "Day 3 sent", "This morning"], ["B. Alvarez", "Day 14 sent", "Yesterday"], ["Harlow Property Co", "Moved to revive list", "Yesterday"]]}], TITLES={"overview": ["Overview", "Quotes that went quiet, and what came back after the agent chased."], "quotes": ["Open quotes", "Every quote still unanswered, oldest silence first."], "ladder": ["The ladder", "What gets sent, when, and the moment it stops."], "settings": ["Settings", "Where quotes come from and the lines it must never cross."]}, STEPS=[{"e": "Before", "h": "The quote goes out and then nothing happens.", "b": "<p><span data-m=\"biz\"></span> currently has <span data-m=\"openVal\"></span> of quotes sitting unanswered across <span data-m=\"openN\"></span> customers. Every one took time to price and none of them has been chased.</p><p class=\"m\">Ask the owner: of the quotes you sent last month, how many did you follow up more than once?</p>"}, {"e": "Problem", "h": "Chasing feels desperate, so it does not happen.", "b": "<p>Owners tell themselves that a good quote sells itself and that chasing looks needy. In practice the customer got three quotes, chose the one that stayed in front of them, and never replied to the other two.</p><div class=\"say\">The work is already done. The pricing is already done. The only thing missing is the second email, and it is missing because it happens at nine at night after a full day on site.</div>"}, {"e": "Product", "h": "A ladder that chases properly and stops instantly.", "b": "<p>Three messages over two weeks, each with a different job, then one revive three months later. The moment anyone replies, accepts or says no, the ladder stops for that person permanently.</p><p class=\"m\">Show it live: open <b>The ladder</b> and read the day 14 message. That is the one that produces most of the replies, because it gives them permission to say no.</p>"}, {"e": "Result", "h": "Illustrative month for this business.", "b": "<div class=\"num3\"><div><b data-m=\"replies\"></b><small>silent customers replied <span class=\"assume\">illustrative</span></small></div><div><b data-m=\"won\"></b><small>became jobs <span class=\"assume\">illustrative</span></small></div><div><b data-m=\"wonVal\"></b><small>booked <span class=\"assume\">illustrative</span></small></div></div><p>Planning figures, not a customer result. The defensible claim is simpler: these quotes were already written and nobody was following them up.</p><p class=\"m\">Price to quote: a flat monthly fee, well under the value of one recovered job.</p>"}];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let mi=0; const M=()=>DATA[mi];
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)}
+function closeDrawer(){$('#over').classList.remove('on');$('#drawer').classList.remove('on')}
+function openDrawer(title,sub,body,foot){$('#dTitle').textContent=title;$('#dSub').textContent=sub;$('#dBody').innerHTML=body;$('#dFoot').innerHTML=foot||'';$('#over').classList.add('on');$('#drawer').classList.add('on')}
+$('#dX').onclick=$('#over').onclick=closeDrawer;
+$$('.nav button').forEach(b=>b.onclick=()=>{$$('.nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ $$('main section').forEach(s=>s.hidden=true);$('#v-'+b.dataset.v).hidden=false;window.scrollTo(0,0);
+ const t=TITLES[b.dataset.v];$('#title').textContent=t[0];$('#sub').textContent=t[1]});
+function setMode(n){mi=n;$$('.seg button').forEach(x=>x.classList.toggle('on',+x.dataset.m===n));render();closeDrawer();if($('#demo').classList.contains('on'))drawDemo()}
+$$('.seg button').forEach(b=>b.onclick=()=>setMode(+b.dataset.m));
+let step=0;
+function drawDemo(){const s=STEPS[step];$$('.demo .steps span').forEach((x,i)=>x.classList.toggle('on',i<=step));
+ $('#demoBody').innerHTML='<div class="eyebrow">'+(step+1)+' of 4 &middot; '+s.e+'</div><h2>'+s.h+'</h2>'+s.b;
+ $$('#demoBody [data-m]').forEach(e=>{const v=M()[e.dataset.m];e.textContent=(v===undefined?'':v)});
+ $$('.demo .seg button').forEach(x=>x.classList.toggle('on',+x.dataset.m===mi));
+ $('#dPrev').disabled=step===0;$('#dNext').textContent=step===3?'Finish':'Next →'}
+$('#btnDemo').onclick=()=>{step=0;drawDemo();$('#demo').classList.add('on')};
+$('#dExit').onclick=()=>$('#demo').classList.remove('on');
+$('#dPrev').onclick=()=>{if(step>0){step--;drawDemo()}};
+$('#dNext').onclick=()=>{if(step<3){step++;drawDemo()}else $('#demo').classList.remove('on')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();$('#demo').classList.remove('on')}});
+(function(){const b=$('.nav button.on')||$('.nav button');if(!b)return;const t=TITLES[b.dataset.v];if(t){$('#title').textContent=t[0];$('#sub').textContent=t[1]}})();
+
+const LBL={chased:['Chased','w'],replied:['Replied','g'],waiting:['Waiting','a'],revive:['Revive list','m']};
+function qRow(q,i){const [n,job,val,sent,sil,st,note]=q;const [lab,cls]=LBL[st];
+ const days=parseInt(sil,10);
+ return '<button class="row" data-q="'+i+'"><span class="mark'+(st==='replied'?' g':(days>14?' r':''))+'">'+(st==='replied'?'&#10003;':days)+'</span>'+
+ '<span><span class="t">'+esc(n)+'</span><span class="s">'+esc(job)+' · sent '+esc(sent)+'</span></span>'+
+ '<span style="text-align:right"><span class="amt">'+esc(val)+'</span><br><span class="pill '+cls+'" style="margin-top:5px">'+lab+'</span></span></button>';
+}
+function render(){const m=M();
+ $('#sfName').textContent=m.biz;$('#sfMeta').textContent=m.kind;
+ $('#bigNum').innerHTML=m.openVal+'<small>sitting unanswered</small>';
+ $('#verdict').innerHTML=m.verdict;
+ $('#stats').innerHTML=[['Open quotes',m.openN,'still unanswered'],['Chased',m.chased,'last 30 days'],
+  ['Replies won back',m.replies,'had gone silent'],['Reply rate',m.rate,'to the ladder']]
+  .map(([k,v,d])=>'<div class="stat"><div class="k">'+esc(k)+'</div><div class="v">'+esc(v)+'</div><div class="d">'+esc(d)+'</div></div>').join('');
+ const sorted=m.quotes.map((q,i)=>[q,i]).sort((a,b)=>parseInt(b[0][4])-parseInt(a[0][4]));
+ $('#hot').innerHTML=sorted.slice(0,4).map(([q,i])=>qRow(q,i)).join('');
+ $('#quotes').innerHTML=sorted.map(([q,i])=>qRow(q,i)).join('');
+ $('#nQ').textContent=m.quotes.filter(q=>q[5]!=='replied').length;
+ $('#today').innerHTML=m.today.map(([n,w,t])=>'<div class="row"><span class="mark">&#8599;</span><span><span class="t">'+esc(n)+'</span><span class="s">'+esc(w)+' · '+esc(t)+'</span></span><span></span></div>').join('');
+ $('#ladder').innerHTML=m.ladder.map(([d,u,h,g,msg],i)=>'<div class="rung"><div class="when"><b>'+esc(d)+'</b><span>'+esc(u)+'</span></div>'+
+  '<div><h3>'+esc(h)+'</h3><span class="goal">'+esc(g)+'</span><div class="msg">'+esc(msg)+'</div>'+
+  '<button class="btn sm" data-copy="'+i+'" style="margin-top:10px">Copy</button></div></div>').join('');
+ $('#stopTxt').textContent='The ladder stops the instant they reply, accept, or say no. Nobody is chased twice for the same thing.';
+ $('#fromName').value=m.ladder[0][4].trim().split('\n').pop();
+ $$('[data-q]').forEach(b=>b.onclick=()=>{const q=M().quotes[+b.dataset.q];
+  openDrawer(q[0], q[1]+' · '+q[2]+' · sent '+q[3],
+   '<div class="sec"><h4>Where it stands</h4><div class="kv"><span>Quote value</span><span>'+esc(q[2])+'</span><span>Sent</span><span>'+esc(q[3])+'</span><span>Silent for</span><span>'+esc(q[4])+'</span><span class="tot">Status</span><span class="tot">'+LBL[q[5]][0]+'</span></div></div>'+
+   '<div class="sec"><h4>What the agent has done</h4><div class="note">'+esc(q[6])+'</div></div>'+
+   '<div class="sec"><h4>Next message due</h4><div class="msg">'+esc(M().ladder[Math.min(2,Math.floor(parseInt(q[4])/7))][4])+'</div></div>',
+   '<button class="btn pri" id="sendNow">Send the next one now</button><button class="btn" id="stopIt">Stop chasing this one</button>')
+  ;$('#sendNow').onclick=()=>{closeDrawer();toast('Sent. The ladder pauses until they reply.')};
+   $('#stopIt').onclick=()=>{q[5]='revive';render();closeDrawer();toast('Stopped. Moved to the revive list.')};
+ });
+ $$('[data-copy]').forEach(b=>b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(M().ladder[+b.dataset.copy][4]);toast('Copied')});
+}
+$('#connect').onclick=()=>toast('Opens the connection screen');
+$('#saveSet').onclick=()=>toast('Saved. The agent works inside these.');
+
+render();
+</script>

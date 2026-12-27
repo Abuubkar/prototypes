@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acquirely</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{--accent:#482782;--accent-ink:#32195D;--accent-soft:#EBE4F6;--bg:#F4F3F7;--surface:#FFFFFF;--surface-2:#FAF9FB;--ink:#1A1622;--muted:#635B71;--line:#DFDBE6;--line-strong:#BAB3C7;--on-accent:#FFFFFF;--good:#146B4F;--good-soft:#DCEEE7;--warn:#8A5A00;--warn-soft:#FAEED2;--bad:#A6412C;--bad-soft:#F5E3DE;--info:#2B5390;--info-soft:#E0E8F5;--bar-accent:#9E7ADC;--shadow:0 1px 2px rgba(18,20,24,.05),0 14px 40px rgba(18,20,24,.08);--r:12px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#9E7ADC;--accent-ink:#C4ADEB;--accent-soft:#2E2244;--bg:#110D16;--surface:#1A1622;--surface-2:#221D2B;--ink:#EAE7EE;--muted:#A098AE;--line:#312A3C;--line-strong:#4C425C;--on-accent:#110D16;--good:#5FC9A6;--good-soft:#0E2E25;--warn:#E3B24C;--warn-soft:#33280D;--bad:#EE9481;--bad-soft:#33170F;--info:#8AA6F0;--info-soft:#18233A;--bar-accent:#482782;--shadow:0 1px 2px rgba(0,0,0,.5),0 14px 40px rgba(0,0,0,.5);--r:12px}}
+:root[data-theme="dark"]{--accent:#9E7ADC;--accent-ink:#C4ADEB;--accent-soft:#2E2244;--bg:#110D16;--surface:#1A1622;--surface-2:#221D2B;--ink:#EAE7EE;--muted:#A098AE;--line:#312A3C;--line-strong:#4C425C;--on-accent:#110D16;--good:#5FC9A6;--good-soft:#0E2E25;--warn:#E3B24C;--warn-soft:#33280D;--bad:#EE9481;--bad-soft:#33170F;--info:#8AA6F0;--info-soft:#18233A;--bar-accent:#482782;--shadow:0 1px 2px rgba(0,0,0,.5),0 14px 40px rgba(0,0,0,.5);--r:12px}
+
+*{box-sizing:border-box}html{font-size:15px;scrollbar-gutter:stable;overflow-y:scroll}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;letter-spacing:-.015em;margin:0}
+.mono{font-family:"IBM Plex Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+.demoBar{background:var(--ink);color:var(--bg);font-size:12.5px;padding:7px 16px;text-align:center}
+.demoBar b{color:var(--bar-accent)}
+.app{display:grid;grid-template-columns:238px 1fr;min-height:100vh}
+aside{background:var(--surface);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:9px;padding:6px 8px 18px;font-family:"Fraunces",Georgia,serif;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.brand i{width:11px;height:11px;border-radius:50%;background:var(--accent);flex:none}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 10px;border:0;background:none;border-radius:8px;cursor:pointer;color:var(--muted);font-weight:500}
+.nav button:hover{background:var(--surface-2);color:var(--ink)}
+.nav button.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.nav button .n{margin-left:auto;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px}
+.sideFoot{margin-top:auto;font-size:12px;color:var(--muted);padding:8px;border-top:1px solid var(--line)}
+.sideFoot b{display:block;color:var(--ink);font-size:13px}
+main{padding:22px 28px 64px;min-width:0}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{font-size:23px}.top .sub{color:var(--muted);font-size:13px;margin-top:3px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:7px 12px;cursor:pointer;font-weight:600;font-size:13px;color:var(--muted)}
+.seg button.on{background:var(--accent);color:var(--on-accent)}
+.btn{border:1px solid var(--line-strong);background:var(--surface);border-radius:8px;padding:8px 13px;cursor:pointer;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.sm{padding:5px 10px;font-size:12px;white-space:nowrap}
+.btn.ghost{border-color:transparent;background:none;color:var(--accent-ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.nav button:focus-visible,.seg button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin-bottom:16px;box-shadow:var(--shadow)}
+.big{font-family:"Fraunces",Georgia,serif;font-size:58px;font-weight:700;line-height:.9;letter-spacing:-.03em;white-space:nowrap}
+.big.up{color:var(--good)}.big.down{color:var(--bad)}
+.big small{display:block;font-family:"IBM Plex Sans",sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.verdict{font-size:17px;color:var(--ink2);max-width:60ch}.verdict b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.stat .k{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:600}
+.stat .v{font-size:25px;font-weight:700;margin-top:4px;letter-spacing:-.01em}
+.stat .d{font-size:12px;color:var(--muted);margin-top:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.panelHead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.panelHead h3{font-family:"IBM Plex Sans",sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.panelHead .hint{font-size:12.5px;color:var(--muted);font-weight:400}
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:13px 16px;border-bottom:1px solid var(--line);width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0}
+.row:last-child{border-bottom:0}
+button.row{cursor:pointer}button.row:hover{background:var(--surface-2)}
+.row .mark{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none;background:var(--accent-soft);color:var(--accent-ink)}
+.row .mark.g{background:var(--good-soft);color:var(--good)}
+.row .mark.r{background:var(--bad-soft);color:var(--bad)}
+.row .t{display:block;font-weight:600;font-size:14.5px;line-height:1.35}
+.row .s{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.row .amt{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14px;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+.pill.a{background:var(--accent-soft);color:var(--accent-ink)}
+.pill.g{background:var(--good-soft);color:var(--good)}
+.pill.w{background:var(--warn-soft);color:var(--warn)}
+.pill.r{background:var(--bad-soft);color:var(--bad)}
+.pill.m{background:var(--surface-2);color:var(--muted)}
+.scroll{overflow-x:auto}
+.mtx{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
+.mtx th,.mtx td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center}
+.mtx th:first-child,.mtx td:first-child{text-align:left;font-weight:600}
+.mtx thead th{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700}
+.mtx thead th.you{color:var(--bad)}
+.mtx tbody tr:last-child td{border-bottom:0}
+.yes{color:var(--good);font-weight:700}.no{color:var(--bad);font-weight:700}
+.note{background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:11px 13px;font-size:13px;color:var(--muted)}
+.note b{color:var(--ink)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.card h3{font-size:16px;margin-bottom:8px}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.field label{font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select,.field textarea{padding:10px 12px;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface-2);font-size:14.5px}
+.field textarea{min-height:120px;resize:vertical;line-height:1.5}
+.code{background:var(--ink);color:var(--bg);border-radius:9px;padding:12px 14px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;overflow:auto;white-space:pre}
+.msg{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.6;white-space:pre-wrap}
+.msg .sub{font-weight:600;color:var(--ink);display:block;margin-bottom:8px}
+.prog{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.prog .t{width:120px;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog .t i{display:block;height:100%;background:var(--accent)}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;font-size:14px}
+.bar .lab{display:block;font-weight:600}
+.bar .track{display:block;height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:5px}
+.bar .track i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.bar .val{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);white-space:nowrap}
+.over{position:fixed;inset:0;background:rgba(12,14,12,.45);display:none;z-index:40}.over.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--surface);box-shadow:var(--shadow);transform:translateX(100%);transition:transform .22s ease;z-index:50;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+@media (prefers-reduced-motion:reduce){.drawer{transition:none}*{animation-duration:.001ms!important}}
+.dh{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dh h2{font-size:18px;line-height:1.3}.dh .sub{color:var(--muted);font-size:12.5px;margin-top:4px}
+.x{border:0;background:none;font-size:22px;cursor:pointer;color:var(--muted);line-height:1;padding:0}
+.db{padding:18px 22px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:16px}
+.sec h4{font-family:"IBM Plex Sans",sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 9px;font-weight:700}
+.kv{display:grid;grid-template-columns:1fr auto;gap:7px 14px;font-size:14px}
+.kv span:nth-child(odd){color:var(--muted)}.kv span:nth-child(even){text-align:right;font-weight:500}
+.kv .tot{border-top:1px solid var(--line);padding-top:9px;margin-top:4px;font-weight:700}
+.tl{list-style:none;margin:0;padding:0;font-size:13.5px}
+.tl li{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.tl li:last-child{border:0}.tl time{color:var(--muted);min-width:92px}
+.df{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:.2s;z-index:80;pointer-events:none;box-shadow:var(--shadow)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.demo{position:fixed;inset:0;background:var(--bg);z-index:90;display:none;overflow:auto}.demo.on{display:block}
+.demo .in{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.dhead{display:flex;align-items:center;gap:16px;margin-bottom:26px}
+.steps{display:flex;gap:6px;flex:1}.steps span{flex:1;height:5px;border-radius:3px;background:var(--line)}.steps span.on{background:var(--accent)}
+.demo .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--accent-ink);font-weight:700}
+.demo h2{font-size:31px;margin:7px 0 13px;text-wrap:balance}
+.demo p{font-size:16px;max-width:62ch}.demo p.m{color:var(--muted)}
+.demo .say{border-left:3px solid var(--accent);padding:6px 14px;margin:14px 0;color:var(--muted);font-style:italic;max-width:62ch}
+.demo .num3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.demo .num3 div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+.demo .num3 b{display:block;font-size:23px;font-family:"Fraunces",serif}
+.demo .num3 small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.demo .act{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap}
+.assume{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--warn-soft);color:var(--warn);border-radius:4px;padding:2px 6px}
+@media(max-width:960px){.two{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;gap:14px}}
+@media(max-width:860px){.app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ aside{position:static;height:auto;flex-direction:row;align-items:center;gap:10px;padding:10px 12px;overflow-x:auto}
+ .brand{padding:0 8px 0 0;white-space:nowrap}.nav{flex-direction:row}.nav button{white-space:nowrap;font-weight:600}.sideFoot{display:none}
+ main{padding:16px 14px 60px}.demo .num3{grid-template-columns:1fr}}
+@media(max-width:640px){aside{flex-direction:column;align-items:stretch;overflow-x:visible;gap:8px;padding:10px 12px 12px}
+ .brand{padding:2px 2px 0;font-size:18px}
+ .nav{flex-wrap:wrap;gap:6px}
+ .nav button{width:auto;flex:0 0 auto;padding:7px 11px;font-size:13.5px;background:var(--surface-2)}
+ .nav button .n{margin-left:2px}
+ .top h1{font-size:21px}}
+
+
+.cardp{color:var(--muted);font-size:13.5px;margin:0 0 14px;line-height:1.5}
+.card .big{font-size:46px}
+.vrange{font-size:14px;color:var(--muted);margin-top:12px}
+.vrange b{color:var(--ink)}
+.empty{padding:40px 24px;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--ink);font-size:17px;font-family:"Fraunces",Georgia,serif;margin-bottom:7px}
+.empty p{max-width:46ch;margin:0 auto 14px;font-size:13.5px;line-height:1.55}
+.won{background:var(--good-soft);border:1px solid var(--good);color:var(--good);border-radius:10px;padding:12px 15px;margin:14px 0 0;font-size:13.5px}
+.won b{color:var(--good)}
+.mtx tr.ours td{background:var(--accent-soft);font-weight:600;color:var(--accent-ink)}
+.mtx tr.ours td:first-child{font-weight:700}
+.adj{display:grid;gap:8px}
+.adj div{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:13.5px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.adj div:last-child{border-bottom:0}
+.tier{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.tier:last-of-type{border-bottom:0}
+.tier b{font-family:"IBM Plex Mono",monospace}
+.vact{display:flex;align-items:center;gap:8px;justify-content:flex-end;min-width:132px}
+.chk{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);font-size:13.5px}
+.chk:last-child{border-bottom:0}
+.offAmt{text-align:right}
+.offAmt .pill{margin-top:5px}
+@media(max-width:640px){.big{font-size:38px}.card .big{font-size:34px}}
+
+</style>
+<div class="app">
+ <aside>
+  <div class="brand"><i></i>Acquirely</div>
+  <nav class="nav"><button class="on" data-v="overview">Overview</button><button data-v="valuation">Valuation</button><button data-v="verify">Verification<span class="n" id="nVerify"></span></button><button data-v="offers">Offers<span class="n" id="nOffers"></span></button><button data-v="fees">Fees</button></nav>
+  <div class="sideFoot"><b id="sfName"></b><span id="sfMeta"></span></div>
+ </aside>
+ <main>
+  <div class="top">
+   <div><h1 id="title"></h1><div class="sub" id="sub"></div></div>
+   <div class="tools"><div class="seg" role="group" aria-label="Example"><button class="on" data-m="0">Saltmarsh Recipes</button><button data-m="1">Kettle &amp; Crumb</button></div>
+    <button class="btn" id="btnDemo">&#9654; Run sales demo</button></div>
+  </div>
+
+  <section id="v-overview">
+   <div class="hero"><div class="big" id="bigNum"></div><div class="verdict" id="verdict"></div></div>
+   <div class="stats" id="stats"></div>
+   <div class="two">
+    <div class="panel"><div class="panelHead"><h3>What buyers will ask for</h3><span class="hint" id="askHint"></span></div><div id="ask"></div></div>
+    <div>
+     <div class="panel"><div class="panelHead"><h3>How this number was built</h3><span class="hint">Nothing hidden</span></div><div style="padding:15px 17px"><div class="kv" id="method"></div></div></div>
+     <div class="note" style="margin-top:14px"><b>As of 10 Sep 2026:</b> the multiples in common use for these sales are 25 to 35&times; monthly net profit for content sites, 35 to 50&times; for SaaS, 25 to 35&times; for e-commerce and 15 to 25&times; for agencies. The adjustments we apply on top are our own.</div>
+    </div>
+   </div>
+   <div class="note" style="margin-top:14px">You pay nothing to list and nothing to get this number. Our fee is charged once, on close, out of the escrow release.</div>
+  </section>
+
+  <section id="v-valuation" hidden>
+   <div class="two">
+    <div class="card"><h3>Your numbers</h3>
+     <p class="cardp">Change anything below and the estimate moves as you type. Prefilled from <b id="valWho"></b>.</p>
+     <div class="field"><label>Monthly revenue (<span id="cur1"></span>)</label><input id="iRev" type="number" min="0" step="100"></div>
+     <div class="field"><label>Monthly expenses (<span id="cur2"></span>)</label><input id="iExp" type="number" min="0" step="100"></div>
+     <div class="field"><label>Monthly traffic (sessions)</label><input id="iTraf" type="number" min="0" step="500"></div>
+     <div class="field"><label>Business age (months)</label><input id="iAge" type="number" min="0" step="1"></div>
+     <div class="field"><label>Asset type</label><select id="iAsset">
+       <option value="content">Content or affiliate &mdash; 25 to 35&times;</option>
+       <option value="saas">SaaS &mdash; 35 to 50&times;</option>
+       <option value="ecom">E-commerce &mdash; 25 to 35&times;</option>
+       <option value="agency">Agency or service &mdash; 15 to 25&times;</option></select></div>
+     <button class="btn" id="valReset">Reset to this example</button>
+    </div>
+    <div>
+     <div class="card"><div class="big" id="vBig"></div><div class="vrange" id="vRange"></div>
+      <div class="kv" id="vKv" style="margin-top:15px"></div></div>
+     <div class="panel" style="margin-top:16px"><div class="panelHead"><h3>How we got there</h3><span class="hint">Base range as of 10 Sep 2026</span></div>
+      <div style="padding:13px 17px"><div class="adj" id="vAdj"></div></div></div>
+     <div class="note" style="margin-top:14px">This is an estimate from unverified inputs. It becomes a defensible asking price only after the eight checks pass, because then a buyer is reading your payout data, not your typing.</div>
+    </div>
+   </div>
+  </section>
+
+  <section id="v-verify" hidden>
+   <div class="panel"><div class="panelHead"><h3>Verification</h3><span class="hint" id="vCount"></span></div><div id="vList"></div></div>
+   <div class="note" style="margin-top:14px">Every connection is read-only and can be revoked from your side at any time. We never take the ability to move money, change prices or post content. Buyers see the verified figures, never your credentials.</div>
+  </section>
+
+  <section id="v-offers" hidden>
+   <div class="panel"><div class="panelHead"><h3>Offers</h3><span class="hint" id="oHint"></span></div><div id="offers"></div></div>
+   <div id="offWon"></div>
+   <div class="note" style="margin-top:14px">Buyers are screened before they can make an offer: identity, source of funds and a signed non-disclosure. An offer with no proof of funds is shown to you with the label on it, not quietly deleted.</div>
+  </section>
+
+  <section id="v-fees" hidden>
+   <div class="panel"><div class="panelHead"><h3>What it costs to sell</h3><span class="hint">Competitor fees as published, 10 Sep 2026</span></div>
+    <div class="scroll"><table class="mtx"><thead><tr><th>Marketplace</th><th>Listing fee</th><th>Success fee</th><th id="keepHead">You keep</th></tr></thead><tbody id="feeBody"></tbody></table></div></div>
+   <div class="two" style="margin-top:16px">
+    <div class="card"><h3>Our fee</h3>
+     <p class="cardp">One number, charged once, out of the escrow release. No listing fee, no retainer, no monthly.</p>
+     <div id="tiers"></div>
+     <div class="note" style="margin-top:12px">They sit below every marketplace fee we found on 10 Sep 2026 except Acquire.com at 6%, which we match under $250k and beat above it.</div>
+    </div>
+    <div class="card"><h3>What you would net</h3>
+     <p class="cardp">Worked on the current estimate for <b id="feeWho"></b>.</p>
+     <div class="kv" id="netKv"></div>
+     <div class="note" style="margin-top:12px" id="feeFoot"></div>
+    </div>
+   </div>
+  </section>
+ </main>
+</div>
+<div class="over" id="over"></div>
+<aside class="drawer" id="drawer" aria-label="Detail">
+ <div class="dh"><div><h2 id="dTitle"></h2><div class="sub" id="dSub"></div></div><button class="x" id="dX" aria-label="Close">&times;</button></div>
+ <div class="db" id="dBody"></div>
+ <div class="df" id="dFoot"></div>
+</aside>
+<div class="toast" id="toast"></div>
+<div class="demo" id="demo"><div class="in">
+ <div class="dhead"><div class="steps"><span></span><span></span><span></span><span></span></div>
+  <div class="seg" role="group" aria-label="Example"><button class="on" data-m="0">Saltmarsh Recipes</button><button data-m="1">Kettle &amp; Crumb</button></div></div>
+ <div id="demoBody"></div>
+ <div class="act"><button class="btn" id="dPrev">&larr; Back</button><button class="btn pri" id="dNext">Next &rarr;</button><button class="btn ghost" id="dExit">Exit demo</button></div>
+</div></div>
+<script>
+const DATA=[{"biz": "Saltmarsh Recipes", "domain": "saltmarshrecipes.com", "kind": "Content and affiliate site", "loc": "Portland, Oregon", "cur": "$", "date": "Sep 10, 2026", "ageTxt": "4 years 6 months", "asset": "content", "proc": "Stripe and PayPal", "ga": "Google Analytics 4", "host": "Cloudways", "rev": 9800, "exp": 3100, "traffic": 82000, "ageM": 54, "ttmRev": 114600, "ttmProfit": 76400, "trend": "up 18% on the prior twelve months", "monet": "Display ad network, Amazon affiliate links, one sponsored post a month", "brokerQuote": "somewhere around $150k", "verified": [true, true, false, true, false, false, false, false], "rSale": "$243,200", "rNet": "$228,600", "rDays": "34 days", "tiers": "8% under $50k, 6% from $50k to $250k, 4% above $250k", "offers": [{"buyer": "Harbour Lane Holdings", "who": "Portfolio buyer, Denver CO", "amt": 232000, "struct": "All cash at close", "status": "New", "funds": true, "when": "Sep 9, 2026", "fundsNote": "Proof of funds verified Sep 8, 2026. $400,000 on deposit, letter from a US bank.", "bio": "Runs six recipe and home-cooking sites bought over four years. Keeps existing writers on contract. Has closed two acquisitions through this marketplace, both in escrow, both on time.", "dd": "14 days", "support": "30 days of migration support, 5 hours a week", "dep": "10% deposit into escrow on acceptance"}, {"buyer": "M. Osei", "who": "Individual operator, Chicago IL", "amt": 248000, "struct": "70% cash, 30% over 12 months", "status": "New", "funds": true, "when": "Sep 9, 2026", "fundsNote": "Proof of funds verified Sep 7, 2026. $180,000 on deposit; the balance is seller financed.", "bio": "Left an ad agency in 2024 and now runs two food sites full time. Wants to take over writing personally. The highest headline number here, but 30% of it depends on the site holding its traffic.", "dd": "21 days", "support": "60 days of migration support, 8 hours a week", "dep": "10% deposit into escrow on acceptance"}, {"buyer": "Cedar and Co Digital", "who": "Small fund, Austin TX", "amt": 198000, "struct": "All cash at close", "status": "In diligence", "funds": true, "when": "Sep 5, 2026", "fundsNote": "Proof of funds verified Sep 4, 2026. $1.2m committed capital, statement on file.", "bio": "Buys content sites between $100k and $500k and folds them into a shared ad and email stack. Currently reading the verified pack. Below asking, but the cleanest terms of the four.", "dd": "10 days", "support": "14 days of migration support, email only", "dep": "10% deposit into escrow on acceptance"}, {"buyer": "R. Whitfield", "who": "Individual, unverified", "amt": 215000, "struct": "50% cash, 50% earn-out on 12-month profit", "status": "Withdrawn", "funds": false, "when": "Sep 2, 2026", "fundsNote": "No proof of funds supplied. We asked twice and the offer was withdrawn on Sep 4, 2026.", "bio": "Sent an offer within an hour of the listing going live and never completed buyer screening. Shown here because you should see what we screen out, not just what we let through.", "dd": "not stated", "support": "not stated", "dep": "none offered"}]}, {"biz": "Kettle & Crumb", "domain": "kettleandcrumb.co.uk", "kind": "E-commerce, bakery supplies", "loc": "Sheffield, England", "cur": "\u00a3", "date": "10 Sep 2026", "ageTxt": "2 years 4 months", "asset": "ecom", "proc": "Shopify Payments and Stripe", "ga": "Google Analytics 4", "host": "Shopify", "rev": 14200, "exp": 10050, "traffic": 21400, "ageM": 28, "ttmRev": 163800, "ttmProfit": 46900, "trend": "up 9% on the prior twelve months", "monet": "Direct product sales, one wholesale account, no subscriptions", "brokerQuote": "maybe \u00a390k, hard to say without seeing the books", "verified": [false, false, false, true, false, false, false, false], "rSale": "\u00a3124,500", "rNet": "\u00a3117,030", "rDays": "41 days", "tiers": "8% under \u00a350k, 6% from \u00a350k to \u00a3250k, 4% above \u00a3250k", "offers": []}], TITLES={"overview": ["Overview", "What your business is worth, how we got there, and what a buyer will ask for."], "valuation": ["Valuation", "Change any number and the estimate moves. The method is on screen, not behind a broker."], "verify": ["Verification", "Eight checks. Connect the account or upload the file and the row turns green."], "offers": ["Offers", "Offers from pre-screened buyers. Nothing is binding until you accept."], "fees": ["Fees", "What every marketplace charges to sell your business, and what you would keep."]}, STEPS=[{"e": "Before", "h": "The owner has no idea what it is worth.", "b": "<p><span data-m=\"biz\"></span> (<span data-m=\"domain\"></span>) has been running for <span data-m=\"ageTxt\"></span>. Two people have asked this year whether it is for sale. The owner has never had a number to give back.</p><p>The one broker they spoke to said it was worth <b>&ldquo;<span data-m=\"brokerQuote\"></span>&rdquo;</b> &mdash; in an email, with no working shown, from someone who would take a cut of it.</p><p class=\"m\">Ask the owner: if a buyer emailed you tonight, what would you say it is worth, and how would you prove it?</p>"}, {"e": "Problem", "h": "The exits market charges a lot and evidences little.", "b": "<div class=\"say\">Observed 10 Sep 2026, from the marketplaces&rsquo; own published fee pages: Flippa charges a $15 to $49 listing fee plus 10% on success; Empire Flippers takes 15% with no listing fee; Motion Invest 20%; FE International a retainer plus 3 to 8%; Acquire.com 6%. Traditional brokerages are described at 8 to 15%.</div><div class=\"say\">Observed 10 Sep 2026: one marketplace in this space publishes &ldquo;$50M+ closed&rdquo; and &ldquo;8,500 buyers&rdquo; on its home page, while the marketplace page it links to shows six placeholder listings and no completed transactions.</div><p>So the seller is asked to hand over 10 to 20% of their life&rsquo;s work, on the strength of numbers the site itself cannot evidence.</p>"}, {"e": "Product", "h": "Verified numbers, a stated fee, screened buyers.", "b": "<p>Connect Stripe and Analytics read-only and your revenue and traffic stop being claims. Eight checks, each one a green row or an honest gap. The valuation method is printed on the page, so a buyer can argue with the method instead of distrusting the number.</p><p>You pay nothing to list. We take a success fee on close, out of escrow: <b data-m=\"tiers\"></b> &mdash; <span class=\"assume\">assumed</span> tiers, printed before you list, not after.</p><p class=\"m\">Show it live: open <b>Valuation</b> and change the monthly revenue. The estimate, the range and the multiple all move while you type.</p>"}, {"e": "Result", "h": "Illustrative outcome for this business.", "b": "<div class=\"num3\"><div><b data-m=\"rSale\"></b><small>estimated sale value <span class=\"assume\">illustrative</span></small></div><div><b data-m=\"rNet\"></b><small>seller keeps after our assumed 6% <span class=\"assume\">illustrative</span></small></div><div><b data-m=\"rDays\"></b><small>listing to escrow close <span class=\"assume\">illustrative</span></small></div></div><p>These are planning figures, not a closed deal. The narrower claim we can actually stand behind: the multiple is the one the market publishes, the fee is on the page before you list, and every figure a buyer sees is either verified against a connected account or labelled as unverified.</p><p class=\"m\">Price to quote: free to value, free to list, success fee only on close.</p>"}];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let mi=0; const M=()=>DATA[mi];
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)}
+function closeDrawer(){$('#over').classList.remove('on');$('#drawer').classList.remove('on')}
+function openDrawer(title,sub,body,foot){$('#dTitle').textContent=title;$('#dSub').textContent=sub;$('#dBody').innerHTML=body;$('#dFoot').innerHTML=foot||'';$('#over').classList.add('on');$('#drawer').classList.add('on')}
+$('#dX').onclick=$('#over').onclick=closeDrawer;
+$$('.nav button').forEach(b=>b.onclick=()=>{$$('.nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ $$('main section').forEach(s=>s.hidden=true);$('#v-'+b.dataset.v).hidden=false;window.scrollTo(0,0);
+ const t=TITLES[b.dataset.v];$('#title').textContent=t[0];$('#sub').textContent=t[1]});
+function setMode(n){mi=n;$$('.seg button').forEach(x=>x.classList.toggle('on',+x.dataset.m===n));render();closeDrawer();if($('#demo').classList.contains('on'))drawDemo()}
+$$('.seg button').forEach(b=>b.onclick=()=>setMode(+b.dataset.m));
+let step=0;
+function drawDemo(){const s=STEPS[step];$$('.demo .steps span').forEach((x,i)=>x.classList.toggle('on',i<=step));
+ $('#demoBody').innerHTML='<div class="eyebrow">'+(step+1)+' of 4 &middot; '+s.e+'</div><h2>'+s.h+'</h2>'+s.b;
+ $$('#demoBody [data-m]').forEach(e=>{const v=M()[e.dataset.m];e.textContent=(v===undefined?'':v)});
+ $$('.demo .seg button').forEach(x=>x.classList.toggle('on',+x.dataset.m===mi));
+ $('#dPrev').disabled=step===0;$('#dNext').textContent=step===3?'Finish':'Next →'}
+$('#btnDemo').onclick=()=>{step=0;drawDemo();$('#demo').classList.add('on')};
+$('#dExit').onclick=()=>$('#demo').classList.remove('on');
+$('#dPrev').onclick=()=>{if(step>0){step--;drawDemo()}};
+$('#dNext').onclick=()=>{if(step<3){step++;drawDemo()}else $('#demo').classList.remove('on')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();$('#demo').classList.remove('on')}});
+(function(){const b=$('.nav button.on')||$('.nav button');if(!b)return;const t=TITLES[b.dataset.v];if(t){$('#title').textContent=t[0];$('#sub').textContent=t[1]}})();
+
+const MULT={content:[25,35],saas:[35,50],ecom:[25,35],agency:[15,25]};
+const ASSETN={content:'content and affiliate',saas:'SaaS',ecom:'e-commerce',agency:'agency and service'};
+const nf=n=>Math.round(n).toLocaleString('en-US');
+const r100=n=>Math.round(n/100)*100;
+function cash(n){return M().cur+nf(n)}
+function feeRate(v){return v<50000?0.08:(v<=250000?0.06:0.04)}
+function feePct(v){return (feeRate(v)*100)+'%'}
+function calc(rev,exp,traffic,ageM,asset){
+ const b=MULT[asset]||MULT.content, profit=Math.max(0,rev-exp), margin=rev>0?profit/rev:0;
+ let f=1; const adj=[];
+ if(ageM>=36){f*=1.1;adj.push(['Trading 36 months or more','+10%','g'])}else{adj.push(['Under 36 months of trading','no change','m'])}
+ if(margin>=0.40){f*=1.1;adj.push(['Net margin 40% or better','+10%','g'])}else{adj.push(['Net margin under 40%','no change','m'])}
+ if(traffic<5000){f*=0.9;adj.push(['Under 5,000 sessions a month','-10%','r'])}else{adj.push(['5,000 sessions a month or more','no change','m'])}
+ const mid=(b[0]+b[1])/2, mult=mid*f;
+ return {profit:profit,margin:margin,band:b,mid:mid,mult:mult,f:f,adj:adj,
+   lo:r100(profit*b[0]*f), hi:r100(profit*b[1]*f), est:r100(profit*mult)};
+}
+function baseCalc(m){return calc(m.rev,m.exp,m.traffic,m.ageM,m.asset)}
+function checks(m){return [
+ ['Revenue against the payment processor','Read-only link to '+m.proc+'. We match the revenue you declare to money that actually settled.','Connect'],
+ ['Traffic from Analytics','Read-only access to your '+m.ga+' property. Sessions and sources, pulled by us, not a screenshot sent by you.','Connect'],
+ ['Profit and loss','Twelve months of P&L with expenses itemised. Hosting, contractors and software all have to appear.','Upload'],
+ ['Business age','Domain registration for '+m.domain+' and the date of the first recorded payout.','Connect'],
+ ['Seller identity','Government ID, plus proof you control the domain and the payment account. Buyers never see the documents.','Upload'],
+ ['Twelve-month trend','Month by month revenue and traffic, so a buyer sees the shape and not just the total.','Connect'],
+ ['Monetisation','Statements from every income source naming this domain: '+m.monet.toLowerCase()+'.','Upload'],
+ ['Migration plan','What transfers on close: domain, hosting on '+m.host+', email list, ad accounts, contractor agreements.','Upload']]}
+const SLAB={'New':['a','New'],'In diligence':['w','In diligence'],'Countered':['w','Countered'],'Accepted':['g','Accepted'],'Withdrawn':['m','Withdrawn']};
+const FEES=[
+ ['Flippa','$15 to $49','10% on success',0.10],
+ ['Empire Flippers','None','15% on success',0.15],
+ ['Acquire.com','None','6% on success',0.06],
+ ['Motion Invest','None','20% on success',0.20],
+ ['FE International','Retainer','3 to 8% on success',[0.03,0.08]],
+ ['Traditional brokerage','Varies','8 to 15% on success',[0.08,0.15]]];
+
+let valMi=-1;
+
+function render(){const m=M(), c=baseCalc(m), fee=c.est*feeRate(c.est);
+ $('#sfName').textContent=m.biz;
+ $('#sfMeta').textContent=m.kind+' \u00b7 '+m.loc;
+
+ $('#bigNum').innerHTML=cash(c.est)+'<small>estimated sale value</small>';
+ $('#verdict').innerHTML='<b>'+esc(m.biz)+'</b> made <b>'+cash(m.ttmProfit)+'</b> of profit in the twelve months to '+esc(m.date)+
+  '. At <b>'+c.mult.toFixed(1)+'&times;</b> monthly profit &mdash; the midpoint of the usual '+esc(ASSETN[m.asset])+
+  ' range, adjusted for age, margin and traffic &mdash; it should list at <b>'+cash(c.est)+'</b>. Firm once the eight checks are green.';
+
+ $('#stats').innerHTML=[
+  ['Monthly profit',cash(c.profit),Math.round(c.margin*100)+'% net margin'],
+  ['Twelve-month revenue',cash(m.ttmRev),m.trend],
+  ['Multiple applied',c.mult.toFixed(1)+'\u00d7','base '+c.band[0]+' to '+c.band[1]+'\u00d7'],
+  ['Fee on close',cash(fee),feePct(c.est)+' tier']]
+  .map(a=>'<div class="stat"><div class="k">'+esc(a[0])+'</div><div class="v">'+esc(a[1])+'</div><div class="d">'+esc(a[2])+'</div></div>').join('');
+
+ const ck=checks(m), done=m.verified.filter(Boolean).length;
+ $('#ask').innerHTML=ck.map((k,i)=>'<div class="chk"><span>'+esc(k[0])+'</span>'+
+   (m.verified[i]?'<span class="pill g">&#10003; Met</span>':'<span class="pill w">Missing</span>')+'</div>').join('');
+ $('#askHint').textContent=done+' of 8 met';
+
+ $('#method').innerHTML=[
+  ['Monthly net profit',cash(c.profit)],
+  ['Usual range for '+ASSETN[m.asset],c.band[0]+' to '+c.band[1]+'\u00d7'],
+  ['Midpoint',c.mid.toFixed(1)+'\u00d7'],
+  ['Adjustments applied','\u00d7'+c.f.toFixed(2)],
+  ['Multiple used',c.mult.toFixed(1)+'\u00d7']]
+  .map(a=>'<span>'+esc(a[0])+'</span><span>'+esc(a[1])+'</span>').join('')+
+  '<span class="tot">Estimated sale value</span><span class="tot">'+cash(c.est)+'</span>';
+
+ $('#valWho').textContent=m.biz;
+ $('#cur1').textContent=m.cur; $('#cur2').textContent=m.cur;
+ if(valMi!==mi){valMi=mi;
+  $('#iRev').value=m.rev; $('#iExp').value=m.exp; $('#iTraf').value=m.traffic;
+  $('#iAge').value=m.ageM; $('#iAsset').value=m.asset}
+ paintVal();
+
+ $('#vCount').textContent='Verified '+done+' of 8';
+ $('#nVerify').textContent=(8-done)||'';
+ $('#vList').innerHTML=ck.map((k,i)=>'<div class="row"><span class="mark '+(m.verified[i]?'g':'')+'">'+
+   (m.verified[i]?'&#10003;':(i+1))+'</span><span><span class="t">'+esc(k[0])+'</span><span class="s">'+esc(k[1])+'</span></span>'+
+   '<span class="vact" id="vAct'+i+'">'+(m.verified[i]?'<span class="pill g">&#10003; Verified</span>':
+     '<button class="btn sm" data-vfy="'+i+'">'+esc(k[2])+'</button>')+'</span></div>').join('');
+ $$('[data-vfy]').forEach(b=>b.onclick=()=>startVerify(+b.dataset.vfy));
+
+ paintOffers(m,c);
+ paintFees(m,c,fee);
+}
+
+function paintVal(){
+ const rev=+$('#iRev').value||0, exp=+$('#iExp').value||0, tr=+$('#iTraf').value||0,
+       ag=+$('#iAge').value||0, as=$('#iAsset').value, c=calc(rev,exp,tr,ag,as), fee=c.est*feeRate(c.est);
+ $('#vBig').innerHTML=cash(c.est)+'<small>estimated sale value</small>';
+ $('#vRange').innerHTML='Range <b>'+cash(c.lo)+'</b> to <b>'+cash(c.hi)+'</b> &middot; multiple applied <b>'+c.mult.toFixed(1)+'&times;</b>';
+ $('#vKv').innerHTML=[
+  ['Monthly net profit',cash(c.profit)],
+  ['Net margin',Math.round(c.margin*100)+'%'],
+  ['Base range, 10 Sep 2026',c.band[0]+' to '+c.band[1]+'\u00d7'],
+  ['Our fee at this price',cash(fee)+' ('+feePct(c.est)+')']]
+  .map(a=>'<span>'+esc(a[0])+'</span><span>'+esc(a[1])+'</span>').join('')+
+  '<span class="tot">You would receive</span><span class="tot">'+cash(c.est-fee)+'</span>';
+ $('#vAdj').innerHTML=c.adj.map(a=>'<div><span>'+esc(a[0])+'</span><span class="pill '+a[2]+'">'+esc(a[1])+'</span></div>').join('')+
+  '<div><span>Multiple after adjustments</span><span class="pill a">'+c.mult.toFixed(1)+'&times;</span></div>';
+}
+
+function startVerify(i){const m=M(), cell=$('#vAct'+i);
+ if(!cell)return;
+ cell.innerHTML='<span class="prog"><span class="t"><i id="vBar'+i+'" style="width:6%"></i></span><span id="vPct'+i+'">6%</span></span>';
+ let p=6;
+ const h=setInterval(()=>{
+  p+=8+Math.round(Math.random()*14);
+  const bar=$('#vBar'+i), pct=$('#vPct'+i);
+  if(p>=100){p=100;clearInterval(h);
+   if(bar)bar.style.width='100%'; if(pct)pct.textContent='100%';
+   setTimeout(()=>{m.verified[i]=true;
+    const left=8-m.verified.filter(Boolean).length;
+    if(mi===DATA.indexOf(m))render();
+    toast(checks(m)[i][0]+' verified. '+(left?left+' left.':'All eight are green.'))},300)}
+  else{if(bar)bar.style.width=p+'%'; if(pct)pct.textContent=p+'%'}},170);
+}
+
+function paintOffers(m,c){
+ const os=m.offers, open=os.filter(o=>o.status==='New').length;
+ $('#nOffers').textContent=open||'';
+ $('#oHint').textContent=os.length?os.length+' offers \u00b7 '+open+' waiting on you':'Not listed yet';
+ if(!os.length){
+  const done=m.verified.filter(Boolean).length;
+  $('#offers').innerHTML='<div class="empty"><b>No offers yet</b><p>'+esc(m.biz)+' is not visible to buyers. '+
+   done+' of 8 checks are verified, and a listing goes live once revenue and traffic are both confirmed against a connected account.</p>'+
+   '<button class="btn pri" id="goVerify">Finish verification</button></div>';
+  const g=$('#goVerify'); if(g)g.onclick=()=>{const b=document.querySelector('.nav button[data-v="verify"]'); if(b)b.click()};
+  $('#offWon').innerHTML='';
+  return}
+ $('#offers').innerHTML=os.map((o,i)=>{
+  const s=SLAB[o.status]||['m',o.status];
+  const mk=o.status==='Accepted'?'g':(o.status==='Withdrawn'?'r':'');
+  const amt=o.status==='Countered'?o.counter:o.amt;
+  const sub=esc(o.who)+' \u00b7 '+esc(o.struct)+' \u00b7 '+esc(o.when)+
+   (o.funds?' \u00b7 funds verified':' \u00b7 funds not verified');
+  return '<button class="row" data-off="'+i+'"><span class="mark '+mk+'">'+esc(o.buyer[0])+'</span>'+
+   '<span><span class="t">'+esc(o.buyer)+'</span><span class="s">'+sub+'</span></span>'+
+   '<span class="offAmt"><span class="amt">'+cash(amt)+'</span><br><span class="pill '+s[0]+'">'+esc(s[1])+'</span></span></button>'}).join('');
+ $$('[data-off]').forEach(b=>b.onclick=()=>openOffer(+b.dataset.off));
+ const won=os.find(o=>o.status==='Accepted');
+ $('#offWon').innerHTML=won?'<div class="won"><b>&#10003; Accepted \u2014 '+esc(won.buyer)+' at '+cash(won.amt)+'</b>'+
+   'Escrow is open. The buyer wires the deposit, we hold the domain and the payment account until both sides sign off, and our '+
+   feePct(baseCalc(M()).est)+' fee comes out of the release. You would receive '+cash(won.amt-won.amt*feeRate(baseCalc(M()).est))+'.</div>':'';
+}
+
+function openOffer(i){const m=M(), o=m.offers[i], c=baseCalc(m), amt=o.status==='Countered'?o.counter:o.amt;
+ const fee=amt*feeRate(amt);
+ const terms=[['Offer',cash(amt)],['Structure',o.struct],['Deposit',o.dep],['Due diligence window',o.dd],
+   ['Migration support',o.support],['Against our estimate',(amt>=c.est?'+':'\u2212')+cash(Math.abs(amt-c.est))],
+   ['Our fee at this price',cash(fee)+' ('+feePct(amt)+')']];
+ const body='<div class="sec"><h4>Buyer</h4>'+
+  '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">'+
+   (o.funds?'<span class="pill g">&#10003; Funds verified</span>':'<span class="pill r">Funds not verified</span>')+
+   '<span class="pill m">'+esc(o.who)+'</span><span class="pill a">'+esc(o.status)+'</span></div>'+
+  '<p style="margin:0;font-size:14px;line-height:1.55">'+esc(o.bio)+'</p>'+
+  '<div class="note" style="margin-top:11px">'+esc(o.fundsNote)+'</div></div>'+
+  '<div class="sec"><h4>Offer terms</h4><div class="kv">'+
+   terms.map(t=>'<span>'+esc(t[0])+'</span><span>'+esc(t[1])+'</span>').join('')+
+   '<span class="tot">You would receive</span><span class="tot">'+cash(amt-fee)+'</span></div>'+
+   '<div class="note" style="margin-top:11px">Fee tiers: 8% under '+m.cur+'50k, 6% from '+m.cur+'50k to '+m.cur+'250k, 4% above '+m.cur+'250k.</div></div>'+
+  '<div class="sec"><h4>What happens if you accept</h4><ul class="tl">'+
+   '<li><time>Day 0</time><span>Buyer wires the deposit into escrow. The listing goes off the market.</span></li>'+
+   '<li><time>Days 1 to '+esc(o.dd)+'</time><span>Buyer reads the verified pack. No new numbers appear at this stage, which is the point of verifying first.</span></li>'+
+   '<li><time>On sign-off</time><span>Domain, hosting and payment accounts transfer. Escrow releases the balance and our fee comes out of it.</span></li>'+
+   '<li><time>After close</time><span>'+esc(o.support)+'.</span></li></ul></div>';
+ const live=(o.status==='New'||o.status==='In diligence'||o.status==='Countered');
+ const foot=live?'<button class="btn pri" id="oAcc">Accept and open escrow</button><button class="btn" id="oCtr">Counter at '+cash(c.est)+'</button>'
+   :(o.status==='Accepted'?'<button class="btn" disabled>In escrow</button><button class="btn ghost" id="oClose">Close</button>'
+   :'<button class="btn ghost" id="oClose">Close</button>');
+ openDrawer(o.buyer, cash(amt)+' \u00b7 '+o.struct+' \u00b7 '+o.when, body, foot);
+ const a=$('#oAcc'), ct=$('#oCtr'), cl=$('#oClose');
+ if(a)a.onclick=()=>{o.status='Accepted'; if(o.counter)o.amt=o.counter;
+   m.offers.forEach(x=>{if(x!==o&&(x.status==='New'||x.status==='In diligence'||x.status==='Countered'))x.status='Withdrawn'});
+   render(); closeDrawer(); toast('Accepted. Escrow opened with '+o.buyer+'.')};
+ if(ct)ct.onclick=()=>{o.status='Countered'; o.counter=c.est; render(); closeDrawer();
+   toast('Countered at '+cash(c.est)+'. Sent to '+o.buyer+'.')};
+ if(cl)cl.onclick=closeDrawer;
+}
+
+function keepCell(est,r){
+ if(Array.isArray(r))return cash(r100(est*(1-r[1])))+' to '+cash(r100(est*(1-r[0])));
+ return cash(r100(est*(1-r)))}
+
+function paintFees(m,c,fee){
+ $('#keepHead').textContent='You keep on '+cash(c.est);
+ const rows=FEES.map(f=>'<tr><td>'+esc(f[0])+'</td><td>'+esc(f[1])+'</td><td>'+esc(f[2])+'</td><td class="mono">'+keepCell(c.est,f[3])+'</td></tr>').join('');
+ const ours='<tr class="ours"><td>Acquirely</td><td>None</td><td>'+feePct(c.est)+' on close</td><td class="mono">'+cash(c.est-fee)+'</td></tr>';
+ $('#feeBody').innerHTML=rows+ours;
+ $('#tiers').innerHTML=[['Under '+m.cur+'50,000','8%'],[m.cur+'50,000 to '+m.cur+'250,000','6%'],['Above '+m.cur+'250,000','4%']]
+  .map(t=>'<div class="tier"><span>'+esc(t[0])+'</span><b>'+esc(t[1])+'</b></div>').join('');
+ $('#feeWho').textContent=m.biz;
+ const ef=r100(c.est*0.15), fl=r100(c.est*0.10);
+ $('#netKv').innerHTML=[
+  ['Estimated sale value',cash(c.est)],
+  ['Our fee ('+feePct(c.est)+' tier)','\u2212'+cash(fee)],
+  ['Same sale at Flippa, 10%','\u2212'+cash(fl)],
+  ['Same sale at Empire Flippers, 15%','\u2212'+cash(ef)]]
+  .map(a=>'<span>'+esc(a[0])+'</span><span>'+esc(a[1])+'</span>').join('')+
+  '<span class="tot">You keep with us</span><span class="tot">'+cash(c.est-fee)+'</span>';
+ $('#feeFoot').innerHTML='On this sale you would keep <b>'+cash(ef-fee)+'</b> more than at 15%, and <b>'+cash(fl-fee)+
+  '</b> more than at 10% before Flippa&rsquo;s $15 to $49 listing fee. Competitor rates from their published pricing, 10 Sep 2026.';
+}
+
+['#iRev','#iExp','#iTraf','#iAge'].forEach(s=>{$(s).oninput=paintVal});
+$('#iAsset').onchange=paintVal;
+$('#valReset').onclick=()=>{valMi=-1;render();toast('Reset to '+M().biz)};
+
+render();
+</script>

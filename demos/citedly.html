@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Citedly</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{--accent:#822754;--accent-ink:#5D193B;--accent-soft:#F6E4ED;--bg:#F7F3F5;--surface:#FFFFFF;--surface-2:#FBF9FA;--ink:#22161C;--muted:#715B66;--line:#E6DBE0;--line-strong:#C7B3BD;--on-accent:#FFFFFF;--good:#146B4F;--good-soft:#DCEEE7;--warn:#8A5A00;--warn-soft:#FAEED2;--bad:#A6412C;--bad-soft:#F5E3DE;--info:#2B5390;--info-soft:#E0E8F5;--bar-accent:#DC7AAB;--shadow:0 1px 2px rgba(18,20,24,.05),0 14px 40px rgba(18,20,24,.08);--r:12px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#DC7AAB;--accent-ink:#EBADCC;--accent-soft:#442233;--bg:#160D12;--surface:#22161C;--surface-2:#2B1D24;--ink:#EEE7EB;--muted:#AE98A3;--line:#3C2A33;--line-strong:#5C424F;--on-accent:#160D12;--good:#5FC9A6;--good-soft:#0E2E25;--warn:#E3B24C;--warn-soft:#33280D;--bad:#EE9481;--bad-soft:#33170F;--info:#8AA6F0;--info-soft:#18233A;--bar-accent:#822754;--shadow:0 1px 2px rgba(0,0,0,.5),0 14px 40px rgba(0,0,0,.5);--r:12px}}
+:root[data-theme="dark"]{--accent:#DC7AAB;--accent-ink:#EBADCC;--accent-soft:#442233;--bg:#160D12;--surface:#22161C;--surface-2:#2B1D24;--ink:#EEE7EB;--muted:#AE98A3;--line:#3C2A33;--line-strong:#5C424F;--on-accent:#160D12;--good:#5FC9A6;--good-soft:#0E2E25;--warn:#E3B24C;--warn-soft:#33280D;--bad:#EE9481;--bad-soft:#33170F;--info:#8AA6F0;--info-soft:#18233A;--bar-accent:#822754;--shadow:0 1px 2px rgba(0,0,0,.5),0 14px 40px rgba(0,0,0,.5);--r:12px}
+
+*{box-sizing:border-box}html{font-size:15px;scrollbar-gutter:stable;overflow-y:scroll}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;letter-spacing:-.015em;margin:0}
+.mono{font-family:"IBM Plex Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+.demoBar{background:var(--ink);color:var(--bg);font-size:12.5px;padding:7px 16px;text-align:center}
+.demoBar b{color:var(--bar-accent)}
+.app{display:grid;grid-template-columns:238px 1fr;min-height:100vh}
+aside{background:var(--surface);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:9px;padding:6px 8px 18px;font-family:"Fraunces",Georgia,serif;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.brand i{width:11px;height:11px;border-radius:50%;background:var(--accent);flex:none}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 10px;border:0;background:none;border-radius:8px;cursor:pointer;color:var(--muted);font-weight:500}
+.nav button:hover{background:var(--surface-2);color:var(--ink)}
+.nav button.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.nav button .n{margin-left:auto;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px}
+.sideFoot{margin-top:auto;font-size:12px;color:var(--muted);padding:8px;border-top:1px solid var(--line)}
+.sideFoot b{display:block;color:var(--ink);font-size:13px}
+main{padding:22px 28px 64px;min-width:0}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{font-size:23px}.top .sub{color:var(--muted);font-size:13px;margin-top:3px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:7px 12px;cursor:pointer;font-weight:600;font-size:13px;color:var(--muted)}
+.seg button.on{background:var(--accent);color:var(--on-accent)}
+.btn{border:1px solid var(--line-strong);background:var(--surface);border-radius:8px;padding:8px 13px;cursor:pointer;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.sm{padding:5px 10px;font-size:12px;white-space:nowrap}
+.btn.ghost{border-color:transparent;background:none;color:var(--accent-ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.nav button:focus-visible,.seg button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin-bottom:16px;box-shadow:var(--shadow)}
+.big{font-family:"Fraunces",Georgia,serif;font-size:58px;font-weight:700;line-height:.9;letter-spacing:-.03em;white-space:nowrap}
+.big.up{color:var(--good)}.big.down{color:var(--bad)}
+.big small{display:block;font-family:"IBM Plex Sans",sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.verdict{font-size:17px;color:var(--ink2);max-width:60ch}.verdict b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.stat .k{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:600}
+.stat .v{font-size:25px;font-weight:700;margin-top:4px;letter-spacing:-.01em}
+.stat .d{font-size:12px;color:var(--muted);margin-top:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.panelHead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.panelHead h3{font-family:"IBM Plex Sans",sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.panelHead .hint{font-size:12.5px;color:var(--muted);font-weight:400}
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:13px 16px;border-bottom:1px solid var(--line);width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0}
+.row:last-child{border-bottom:0}
+button.row{cursor:pointer}button.row:hover{background:var(--surface-2)}
+.row .mark{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none;background:var(--accent-soft);color:var(--accent-ink)}
+.row .mark.g{background:var(--good-soft);color:var(--good)}
+.row .mark.r{background:var(--bad-soft);color:var(--bad)}
+.row .t{display:block;font-weight:600;font-size:14.5px;line-height:1.35}
+.row .s{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.row .amt{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14px;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+.pill.a{background:var(--accent-soft);color:var(--accent-ink)}
+.pill.g{background:var(--good-soft);color:var(--good)}
+.pill.w{background:var(--warn-soft);color:var(--warn)}
+.pill.r{background:var(--bad-soft);color:var(--bad)}
+.pill.m{background:var(--surface-2);color:var(--muted)}
+.scroll{overflow-x:auto}
+.mtx{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
+.mtx th,.mtx td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center}
+.mtx th:first-child,.mtx td:first-child{text-align:left;font-weight:600}
+.mtx thead th{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700}
+.mtx thead th.you{color:var(--bad)}
+.mtx tbody tr:last-child td{border-bottom:0}
+.yes{color:var(--good);font-weight:700}.no{color:var(--bad);font-weight:700}
+.note{background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:11px 13px;font-size:13px;color:var(--muted)}
+.note b{color:var(--ink)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.card h3{font-size:16px;margin-bottom:8px}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.field label{font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select,.field textarea{padding:10px 12px;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface-2);font-size:14.5px}
+.field textarea{min-height:120px;resize:vertical;line-height:1.5}
+.code{background:var(--ink);color:var(--bg);border-radius:9px;padding:12px 14px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;overflow:auto;white-space:pre}
+.msg{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.6;white-space:pre-wrap}
+.msg .sub{font-weight:600;color:var(--ink);display:block;margin-bottom:8px}
+.prog{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.prog .t{width:120px;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog .t i{display:block;height:100%;background:var(--accent)}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;font-size:14px}
+.bar .lab{display:block;font-weight:600}
+.bar .track{display:block;height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:5px}
+.bar .track i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.bar .val{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);white-space:nowrap}
+.over{position:fixed;inset:0;background:rgba(12,14,12,.45);display:none;z-index:40}.over.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--surface);box-shadow:var(--shadow);transform:translateX(100%);transition:transform .22s ease;z-index:50;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+@media (prefers-reduced-motion:reduce){.drawer{transition:none}*{animation-duration:.001ms!important}}
+.dh{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dh h2{font-size:18px;line-height:1.3}.dh .sub{color:var(--muted);font-size:12.5px;margin-top:4px}
+.x{border:0;background:none;font-size:22px;cursor:pointer;color:var(--muted);line-height:1;padding:0}
+.db{padding:18px 22px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:16px}
+.sec h4{font-family:"IBM Plex Sans",sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 9px;font-weight:700}
+.kv{display:grid;grid-template-columns:1fr auto;gap:7px 14px;font-size:14px}
+.kv span:nth-child(odd){color:var(--muted)}.kv span:nth-child(even){text-align:right;font-weight:500}
+.kv .tot{border-top:1px solid var(--line);padding-top:9px;margin-top:4px;font-weight:700}
+.tl{list-style:none;margin:0;padding:0;font-size:13.5px}
+.tl li{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.tl li:last-child{border:0}.tl time{color:var(--muted);min-width:92px}
+.df{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:.2s;z-index:80;pointer-events:none;box-shadow:var(--shadow)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.demo{position:fixed;inset:0;background:var(--bg);z-index:90;display:none;overflow:auto}.demo.on{display:block}
+.demo .in{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.dhead{display:flex;align-items:center;gap:16px;margin-bottom:26px}
+.steps{display:flex;gap:6px;flex:1}.steps span{flex:1;height:5px;border-radius:3px;background:var(--line)}.steps span.on{background:var(--accent)}
+.demo .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--accent-ink);font-weight:700}
+.demo h2{font-size:31px;margin:7px 0 13px;text-wrap:balance}
+.demo p{font-size:16px;max-width:62ch}.demo p.m{color:var(--muted)}
+.demo .say{border-left:3px solid var(--accent);padding:6px 14px;margin:14px 0;color:var(--muted);font-style:italic;max-width:62ch}
+.demo .num3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.demo .num3 div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+.demo .num3 b{display:block;font-size:23px;font-family:"Fraunces",serif}
+.demo .num3 small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.demo .act{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap}
+.assume{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--warn-soft);color:var(--warn);border-radius:4px;padding:2px 6px}
+@media(max-width:960px){.two{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;gap:14px}}
+@media(max-width:860px){.app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ aside{position:static;height:auto;flex-direction:row;align-items:center;gap:10px;padding:10px 12px;overflow-x:auto}
+ .brand{padding:0 8px 0 0;white-space:nowrap}.nav{flex-direction:row}.nav button{white-space:nowrap;font-weight:600}.sideFoot{display:none}
+ main{padding:16px 14px 60px}.demo .num3{grid-template-columns:1fr}}
+@media(max-width:640px){aside{flex-direction:column;align-items:stretch;overflow-x:visible;gap:8px;padding:10px 12px 12px}
+ .brand{padding:2px 2px 0;font-size:18px}
+ .nav{flex-wrap:wrap;gap:6px}
+ .nav button{width:auto;flex:0 0 auto;padding:7px 11px;font-size:13.5px;background:var(--surface-2)}
+ .nav button .n{margin-left:2px}
+ .top h1{font-size:21px}}
+
+
+.big.rate{font-size:46px}
+.dots{display:inline-flex;gap:4px;align-items:center}
+.dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--line-strong);display:block}
+.dots i.on{background:var(--accent);border-color:var(--accent)}
+.legend{display:flex;gap:13px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);align-items:center}
+.legend span{display:inline-flex;gap:5px;align-items:center;white-space:nowrap}
+.mtx tr.click{cursor:pointer}
+.mtx tr.click:hover{background:var(--surface-2)}
+.mtx tr.click:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.mtx td.q{text-align:left;font-weight:600;line-height:1.35}
+.mtx td.dom{text-align:left;font-size:12.5px;color:var(--muted);font-family:"IBM Plex Mono",monospace}
+.mtx td.dom b{color:var(--good);font-weight:600}
+.ans{display:grid;gap:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.6}
+.ans p{margin:0}
+.ans p.hit{border-left:3px solid var(--warn);background:var(--warn-soft);border-radius:6px;padding:8px 11px;font-weight:500;color:var(--ink)}
+.ans p.us{border-left:3px solid var(--good);background:var(--good-soft);border-radius:6px;padding:8px 11px;font-weight:500;color:var(--ink)}
+.doms{display:flex;flex-wrap:wrap;gap:6px}
+.doms span{font-family:"IBM Plex Mono",monospace;font-size:12px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--muted)}
+.doms span.you{background:var(--good-soft);border-color:var(--good-soft);color:var(--good);font-weight:600}
+.caps{display:flex;gap:7px;flex-wrap:wrap}
+.grpHead{padding:13px 16px;border-bottom:1px solid var(--line);font-weight:600;font-size:14.5px;line-height:1.35}
+.grpHead .s{display:block;font-size:12.5px;color:var(--muted);font-weight:400;margin-top:3px}
+.td{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:14px 16px;border-bottom:1px solid var(--line)}
+.td:last-child{border-bottom:0}
+.td.doneRow{background:var(--good-soft)}
+.td .t{display:block;font-weight:600;font-size:14.5px;line-height:1.35}
+.td .w{display:block;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.45}
+.td .acts{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.mark.n{background:var(--surface-2);color:var(--muted)}
+.empty{background:var(--surface);border:1px dashed var(--line-strong);border-radius:var(--r);padding:28px 22px;text-align:center;color:var(--muted);font-size:13.5px}
+.empty b{display:block;color:var(--ink);font-size:15.5px;margin-bottom:6px;font-family:"Fraunces",Georgia,serif}
+.flow{margin:0;padding-left:20px;font-size:14px;line-height:1.6}
+.flow li{margin-bottom:8px}
+.flow li b{font-weight:600}
+.hon{border-left:3px solid var(--warn)}
+.hon ul{margin:8px 0 0;padding-left:19px;line-height:1.6}
+.hon li{margin-bottom:6px}
+.engs{display:grid;gap:0}
+.engs .e{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:11px 16px;border-bottom:1px solid var(--line);font-size:14px}
+.engs .e:last-child{border-bottom:0}
+.engs .e b{font-weight:600}
+.engs .e span.s{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.priceBox{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.priceBox .p{font-family:"Fraunces",Georgia,serif;font-size:34px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+@media(max-width:860px){.td{grid-template-columns:auto 1fr}.td .acts{grid-column:2;align-items:flex-start;flex-direction:row;flex-wrap:wrap}}
+
+</style>
+<div class="app">
+ <aside>
+  <div class="brand"><i></i>Citedly</div>
+  <nav class="nav"><button class="on" data-v="overview">Overview</button><button data-v="questions">Questions<span class="n" id="nQ"></span></button><button data-v="todos">To-do list<span class="n" id="nT"></span></button><button data-v="method">Method</button></nav>
+  <div class="sideFoot"><b id="sfName"></b><span id="sfMeta"></span></div>
+ </aside>
+ <main>
+  <div class="top">
+   <div><h1 id="title"></h1><div class="sub" id="sub"></div></div>
+   <div class="tools"><div class="seg" role="group" aria-label="Example"><button class="on" data-m="0">Trailbound Outdoors</button><button data-m="1">Hartley Home Interiors</button></div>
+    <button class="btn" id="btnDemo">&#9654; Run sales demo</button></div>
+  </div>
+
+  <section id="v-overview">
+   <div class="hero"><div class="big rate" id="bigNum"></div><div class="verdict" id="verdict"></div></div>
+   <div class="stats" id="stats"></div>
+   <div class="two">
+    <div class="panel"><div class="panelHead"><h3>Biggest movers &mdash; gained</h3><span class="hint" id="movedOn"></span></div><div id="gained"></div></div>
+    <div class="panel"><div class="panelHead"><h3>Biggest movers &mdash; lost</h3><span class="hint">Named last week, not this week</span></div><div id="lost"></div></div>
+   </div>
+   <div class="note" style="margin-top:14px">Movers are the difference between two runs, one week apart. Answer engines do not return the same answer every time, so a question can move without anything on your site changing. <b>Treat a single run as a sample, not a measurement.</b></div>
+  </section>
+  <section id="v-questions" hidden>
+   <div class="panel">
+    <div class="panelHead"><h3>Buying questions</h3><span class="hint" id="qHint"></span></div>
+    <div class="panelHead" style="border-bottom:1px solid var(--line)"><div class="legend" id="legend"></div></div>
+    <div class="scroll"><table class="mtx" id="qTable"></table></div>
+   </div>
+   <div class="note" style="margin-top:14px">Every row is one question, run once on each engine this week. The engine that produced the answer you can read is named in the drawer, together with how it was captured and on what date.</div>
+  </section>
+  <section id="v-todos" hidden>
+   <div id="todoEmpty"></div>
+   <div id="todoGroups" style="display:grid;gap:14px"></div>
+   <div class="note" style="margin-top:14px">Marking a fix done does not mark the question won. It moves to <b>watching</b>, and the next weekly run tells you whether the answer changed. Sometimes it will not, and sometimes it will change back.</div>
+  </section>
+  <section id="v-method" hidden>
+   <div class="two">
+    <div class="card"><h3>How a run works</h3>
+     <ol class="flow">
+      <li><b>The question set is fixed.</b> Twenty-five buying questions for <span id="mSite"></span>, agreed once and then left alone, so week-to-week comparison means something.</li>
+      <li><b>Every engine, every week.</b> The same twenty-five questions go to all five engines on the same day.</li>
+      <li><b>The answer is stored whole.</b> Not a score &mdash; the actual text, the sites it cited, and the sentence that picked one of them.</li>
+      <li><b>Capture is recorded.</b> Each answer is stamped with the engine, whether it came from an API or a chat capture, and the date.</li>
+      <li><b>The difference becomes the list.</b> Where a competitor was picked, the sentence that picked them becomes one to-do with an effort estimate.</li>
+     </ol>
+     <div class="note" style="margin-top:14px">Last run <b id="mDate"></b>. Next run <b id="mNext"></b>.</div>
+    </div>
+    <div>
+     <div class="panel"><div class="panelHead"><h3>The five engines</h3><span class="hint">All included</span></div>
+      <div class="engs">
+       <div class="e"><span><b>ChatGPT</b><span class="s">API, weekly</span></span><span class="pill a">Included</span></div>
+       <div class="e"><span><b>Perplexity</b><span class="s">API, weekly</span></span><span class="pill a">Included</span></div>
+       <div class="e"><span><b>Google AI Overviews</b><span class="s">Chat capture, weekly &mdash; no API</span></span><span class="pill a">Included</span></div>
+       <div class="e"><span><b>Claude</b><span class="s">API, weekly</span></span><span class="pill a">Included</span></div>
+       <div class="e"><span><b>Gemini</b><span class="s">API, weekly</span></span><span class="pill a">Included</span></div>
+      </div>
+     </div>
+     <div class="card" style="margin-top:14px"><h3>One price, every engine</h3>
+      <div class="priceBox"><div class="p" id="mPrice"></div>
+       <div style="font-size:13.5px;color:var(--muted)">A month, flat. No per-engine add-on, no charge per prompt.</div></div>
+      <div class="note" style="margin-top:12px"><b>As of 10 Sep 2026:</b> Otterly starts at $29 a month for 15 prompts and 4 engines, with Claude a further $29, AI Mode $9 and Gemini $9 &mdash; about <b>$76</b> for all engines. Am I Cited is $49 a month. Trakkr is free, $79 or $399. Peec AI starts about $80 a month billed annually. OneGlanse is free and open source.</div>
+     </div>
+    </div>
+   </div>
+   <div class="note hon" style="margin-top:14px"><b>What a run does not prove.</b>
+    <ul>
+     <li>Answers vary between runs. The same question asked twice on the same engine on the same day can return different sites.</li>
+     <li>A single run is a sample, not a measurement. Everything on these screens is one run per engine on one date.</li>
+     <li>What an API returns and what a person sees in the chat interface can differ. That is why every answer here states how it was captured.</li>
+     <li>Nothing here measures traffic, enquiries or revenue. Being cited is being cited, and that is the whole claim.</li>
+    </ul>
+   </div>
+  </section>
+ </main>
+</div>
+<div class="over" id="over"></div>
+<aside class="drawer" id="drawer" aria-label="Detail">
+ <div class="dh"><div><h2 id="dTitle"></h2><div class="sub" id="dSub"></div></div><button class="x" id="dX" aria-label="Close">&times;</button></div>
+ <div class="db" id="dBody"></div>
+ <div class="df" id="dFoot"></div>
+</aside>
+<div class="toast" id="toast"></div>
+<div class="demo" id="demo"><div class="in">
+ <div class="dhead"><div class="steps"><span></span><span></span><span></span><span></span></div>
+  <div class="seg" role="group" aria-label="Example"><button class="on" data-m="0">Trailbound Outdoors</button><button data-m="1">Hartley Home Interiors</button></div></div>
+ <div id="demoBody"></div>
+ <div class="act"><button class="btn" id="dPrev">&larr; Back</button><button class="btn pri" id="dNext">Next &rarr;</button><button class="btn ghost" id="dExit">Exit demo</button></div>
+</div></div>
+<script>
+const DATA=[{"site": "Trailbound Outdoors", "domain": "trailbound.co", "kind": "Outdoor gear reviews, Boulder CO", "cur": "$", "price": "$24", "date": "Sep 10, 2026", "prev": "Sep 3, 2026", "next": "Sep 17, 2026", "total": 25, "shown": 14, "cited": 3, "citedPrev": 2, "dir": "up", "rate": "3 of 25", "ratePrev": "2 of 25", "engN": "2 of 5", "rival": "summitledger.com", "rivalN": 14, "r1": "3 \u2192 9", "r2": "$24", "r3": "11", "verdict": "On the run of <b>Sep 10, 2026</b>, <b>Trailbound Outdoors</b> was named in <b>3 of the 25</b> buying questions we ask every week. <b>summitledger.com</b> was named in <b>14</b> of them. This is one run per engine, so treat it as a sample of the answers, not a measurement of them.", "gained": [["how many liters backpack for a weekend trip", "Perplexity named trailbound.co this week, not last week"], ["how to waterproof a tent fly", "Google AI Overviews linked trailbound.co for the first time"]], "lost": [["best budget headlamp for camping", "Perplexity named you on Sep 3 and dropped you on Sep 10"]], "qs": [{"q": "best lightweight backpacking tent under $400", "i": "Compare", "e": [0, 0, 0, 0, 0], "en": "Perplexity", "cap": "API", "r": ["summitledger.com", "packwise.com", "alpinebench.com"], "fx": "Get listed on the source the engines quote", "ef": "Half a day", "s": [["For a two-person backpacking tent under $400, the freestanding double-wall models are where most buyers land.", 0], ["Summit Ledger tested nine of them over a season and puts the Cirrus 2P at 2 lb 14 oz for $379, calling it the best all-round pick at this price.", 1], ["Packwise reaches the same conclusion and adds that the Cirrus pitches fast in wind.", 0], ["Alpine Bench notes the cheaper single-wall tents save weight but wet out badly in humid air.", 0], ["If you camp above treeline, spend the difference on a stronger pole set rather than shaving grams.", 0]]}, {"q": "are trail running shoes worth it for hiking", "i": "How-to", "e": [0, 0, 0, 0, 0], "en": "ChatGPT", "cap": "API", "r": ["thruhikerdaily.com", "trailtalkforum.com"], "fx": "Add a forty-word direct answer under the heading", "ef": "20 min", "s": [["For most day hikes on maintained trail, trail runners are lighter, dry faster and cause fewer blisters than boots.", 0], ["Thruhiker Daily puts it plainly: boots are worth it only when you carry over thirty pounds or expect loose scree.", 1], ["Trail Talk Forum threads report the same trade-off, with ankle support being the main reason people switch back.", 0], ["Replace trail runners roughly every four hundred miles, sooner if the outsole lugs are rounded off.", 0]]}, {"q": "best insulated water bottle for hot weather", "i": "Buy", "e": [0, 1, 0, 0, 0], "en": "Perplexity", "cap": "API", "r": ["trailbound.co", "summitledger.com"], "fx": "Add a comparison table", "ef": "1 hour", "s": [["A double-wall vacuum bottle with a narrow mouth holds ice longest in direct sun.", 0], ["Trailbound Outdoors measured six bottles in a parked car and found the 32 oz wide-mouth still had ice after nine hours.", 2], ["Summit Ledger reports a similar result and prefers the flip-top lid for one-handed drinking.", 0], ["Avoid bottles with a plastic collar at the neck, which is where most of the heat gets in.", 0]]}, {"q": "how to choose a sleeping bag temperature rating", "i": "How-to", "e": [0, 0, 0, 0, 0], "en": "Claude", "cap": "API", "r": ["alpinebench.com", "thruhikerdaily.com"], "fx": "Add FAQ markup", "ef": "20 min", "s": [["Buy for the comfort rating, not the limit rating, and subtract ten degrees for how cold you sleep.", 0], ["Alpine Bench explains the two numbers side by side and recommends a twenty degree bag as the single most useful three-season choice.", 1], ["Thruhiker Daily adds that a liner buys you about eight degrees for very little weight.", 0], ["Pad R-value matters as much as the bag, because most heat is lost downward into the ground.", 0]]}, {"q": "down vs synthetic jacket for wet weather", "i": "Compare", "e": [0, 0, 0, 0, 0], "en": "Gemini", "cap": "API", "r": ["packwise.com", "summitledger.com"], "fx": "Add a comparison table", "ef": "1 hour", "s": [["Synthetic insulation keeps loft when damp, so it is the safer choice in persistent rain.", 0], ["Packwise ran a soak test on both and concluded that treated down still collapses once it is properly wet.", 1], ["Summit Ledger notes that down wins on packed size and warmth per ounce in dry cold.", 0], ["Most people end up owning one of each rather than one jacket that does both.", 0]]}, {"q": "best beginner backpacking checklist", "i": "How-to", "e": [0, 0, 0, 0, 0], "en": "ChatGPT", "cap": "API", "r": ["thruhikerdaily.com", "trailtalkforum.com"], "fx": "Add a forty-word direct answer under the heading", "ef": "20 min", "s": [["A first overnight needs shelter, sleep system, water treatment, food, layers and a light, and very little else.", 0], ["Thruhiker Daily publishes a printable one-page list that most beginners are pointed to first.", 1], ["Trail Talk Forum regulars advise renting the big three before buying any of them.", 0], ["Keep the base weight under twenty five pounds and the first trip stays enjoyable.", 0]]}, {"q": "where to buy hiking boots in Boulder", "i": "Local", "e": [0, 0, 0, 0, 0], "en": "Google AI Overviews", "cap": "Chat capture", "r": ["frontrangeoutfitters.com", "basecampreview.com"], "fx": "Get listed on the source the engines quote", "ef": "Half a day", "s": [["Boulder has several outfitters that carry hiking boots and offer fitting on a ramp.", 0], ["Front Range Outfitters is listed first for boot fitting, with an in-store treadmill and a return window on worn boots.", 1], ["Basecamp Review lists three more shops on Pearl Street with smaller ranges.", 0], ["Call ahead in spring, when stock turns over and popular sizes sell out.", 0]]}, {"q": "best budget headlamp for camping", "i": "Buy", "e": [0, 0, 0, 0, 0], "en": "Perplexity", "cap": "API", "r": ["summitledger.com", "packwise.com"], "fx": "Add a first-hand testing section", "ef": "Half a day", "s": [["Under fifty dollars, look for at least three hundred lumens, a red mode and a rechargeable cell.", 0], ["Summit Ledger measured runtime on high for eight budget models and rates the Lumen 350 the best value.", 1], ["Packwise agrees and flags that some cheap lamps drop to half brightness within twenty minutes.", 0], ["A headlamp that takes both a battery pack and AAAs is worth a few dollars more.", 0]]}, {"q": "how many liters backpack for a weekend trip", "i": "How-to", "e": [0, 1, 1, 0, 0], "en": "Perplexity", "cap": "API", "r": ["trailbound.co", "alpinebench.com"], "fx": "Add FAQ markup", "ef": "20 min", "s": [["For one or two nights, most people are comfortable in a forty to fifty litre pack.", 0], ["Trailbound Outdoors states that a fifty litre pack fits a two-night kit with a bear canister, and a forty litre does not.", 2], ["Alpine Bench recommends sizing to your sleeping bag first, since it sets the floor of the pack.", 0], ["Going smaller forces better packing, but only if your gear is already compact.", 0]]}, {"q": "inReach vs satellite messenger for backcountry", "i": "Compare", "e": [0, 0, 0, 0, 0], "en": "Claude", "cap": "API", "r": ["basecampreview.com", "trailtalkforum.com"], "fx": "Add a comparison table", "ef": "1 hour", "s": [["Compare the three things that differ: subscription cost, message latency and whether two-way texting is included.", 0], ["Basecamp Review lays the plans out in a table and concludes that the cheaper device costs more over two years of use.", 1], ["Trail Talk Forum users report latency of two to ten minutes under tree cover on both.", 0], ["Whichever you carry, test the SOS check-in at home before the trip.", 0]]}, {"q": "best camping stove for two people", "i": "Buy", "e": [0, 0, 0, 0, 0], "en": "Gemini", "cap": "API", "r": ["packwise.com", "summitledger.com"], "fx": "Add a first-hand testing section", "ef": "Half a day", "s": [["For two people, an integrated canister stove boils fast and shields the flame from wind.", 0], ["Packwise timed boils at altitude and puts the Torrent 1.0 first at three minutes twenty for a litre.", 1], ["Summit Ledger prefers a separate burner if you actually cook rather than rehydrate.", 0], ["Carry a windscreen either way, because wind costs more fuel than cold does.", 0]]}, {"q": "how to waterproof a tent fly", "i": "How-to", "e": [0, 0, 1, 0, 0], "en": "Google AI Overviews", "cap": "Chat capture", "r": ["trailbound.co", "alpinebench.com"], "fx": "Add a forty-word direct answer under the heading", "ef": "20 min", "s": [["Clean the fly, strip the failing coating, then apply a silicone or polyurethane sealant matched to the fabric.", 0], ["Trailbound Outdoors gives the step order and warns that seam tape must be replaced before any spray is applied.", 2], ["Alpine Bench notes that a fly older than eight seasons is usually cheaper to replace than to recoat.", 0], ["Let it cure flat for a full day before packing it away.", 0]]}, {"q": "best hiking daypack for women", "i": "Buy", "e": [0, 0, 0, 0, 0], "en": "ChatGPT", "cap": "API", "r": ["summitledger.com", "packwise.com"], "fx": "Get listed on the source the engines quote", "ef": "Half a day", "s": [["Fit matters more than volume here, specifically torso length and the shape of the hipbelt.", 0], ["Summit Ledger tested eight women-specific daypacks and rates the Aster 22 best for narrow shoulders.", 1], ["Packwise adds that several unisex packs fit well once you swap the hipbelt.", 0], ["Anything over twenty five litres wants a real frame sheet, not foam alone.", 0]]}, {"q": "gear rental vs buying for a first backpacking trip", "i": "Compare", "e": [0, 0, 0, 0, 0], "en": "Perplexity", "cap": "API", "r": ["basecampreview.com", "trailtalkforum.com"], "fx": "Add a comparison table", "ef": "1 hour", "s": [["Renting the big three for one weekend usually costs less than a tenth of buying them.", 0], ["Basecamp Review puts a two-night rental at about seventy dollars against roughly nine hundred to buy the same kit.", 1], ["Trail Talk Forum users suggest renting twice before committing to a tent.", 0], ["Buy your own boots and socks from the start, whatever else you rent.", 0]]}], "todos": [{"q": "best lightweight backpacking tent under $400", "t": "Add a first-hand testing section", "ef": "Half a day", "st": "open", "w": "Perplexity picked summitledger.com because that page describes testing nine tents over a season. Your page reviews the tent but never says who used it, for how long, or where."}, {"q": "best lightweight backpacking tent under $400", "t": "Add a comparison table", "ef": "1 hour", "st": "open", "w": "The answer compared weight and price side by side. Publish the same two columns for every tent under $400 you have handled."}, {"q": "are trail running shoes worth it for hiking", "t": "Add a forty-word direct answer under the heading", "ef": "20 min", "st": "open", "w": "The engine quoted a single flat sentence from thruhikerdaily.com. Your article answers the question in the eleventh paragraph."}, {"q": "where to buy hiking boots in Boulder", "t": "Get listed on the source the engines quote", "ef": "Half a day", "st": "open", "w": "Both the local answers were assembled from basecampreview.com listings. You are not in that directory."}, {"q": "how to choose a sleeping bag temperature rating", "t": "Add FAQ markup", "ef": "20 min", "st": "watching", "w": "Marked done on Sep 8, 2026. Watching this question on the run of Sep 17, 2026."}, {"q": "how to waterproof a tent fly", "t": "Add a forty-word direct answer under the heading", "ef": "20 min", "st": "done", "w": "Added on Aug 27, 2026. The page now opens with the step order in one paragraph.", "res": "Cited on 2 engines: Google AI Overviews and Perplexity, run of Sep 10, 2026."}]}, {"site": "Hartley Home Interiors", "domain": "hartleyhome.co.uk", "kind": "Interiors studio, Bath", "cur": "\u00a3", "price": "\u00a319", "date": "10 Sep 2026", "prev": "3 Sep 2026", "next": "17 Sep 2026", "total": 25, "shown": 14, "cited": 5, "citedPrev": 6, "dir": "down", "rate": "5 of 25", "ratePrev": "6 of 25", "engN": "3 of 5", "rival": "stonehousestudio.co.uk", "rivalN": 12, "r1": "5 \u2192 12", "r2": "\u00a319", "r3": "9", "verdict": "On the run of <b>10 Sep 2026</b>, <b>Hartley Home Interiors</b> was named in <b>5 of the 25</b> buying questions we ask every week, down from six last week. <b>stonehousestudio.co.uk</b> was named in <b>12</b> of them. This is one run per engine, so treat it as a sample of the answers, not a measurement of them.", "gained": [["interior design fees per room UK", "Perplexity named hartleyhome.co.uk for the first time"]], "lost": [["where to buy made to measure curtains UK", "ChatGPT named you on 3 Sep and dropped you on 10 Sep"], ["how much does an interior designer cost UK", "Gemini replaced your figure with a national average from a directory"]], "qs": [{"q": "best interior designer in Bath", "i": "Local", "e": [1, 0, 0, 0, 0], "en": "ChatGPT", "cap": "API", "r": ["stonehousestudio.co.uk", "hartleyhome.co.uk", "bathdesignhouse.co.uk"], "fx": "Add a forty-word direct answer under the heading", "ef": "20 min", "s": [["Bath has a small group of studios working on period properties, and most take on both full-service and room-only projects.", 0], ["Stonehouse Studio is usually listed first, with a published portfolio of eleven Georgian townhouse refurbishments and named project budgets.", 1], ["Hartley Home Interiors is also named for colour work on listed buildings in the city centre.", 2], ["Bath Design House covers newer builds on the outskirts and works to smaller budgets.", 0], ["Ask any of them for a fee structure in writing before the first site visit.", 0]]}, {"q": "how much does an interior designer cost UK", "i": "How-to", "e": [0, 0, 0, 0, 0], "en": "Gemini", "cap": "API", "r": ["interiorsjournal.co.uk", "stonehousestudio.co.uk"], "fx": "Add a forty-word direct answer under the heading", "ef": "20 min", "s": [["Fees are usually charged as a flat project fee, an hourly rate, or a percentage of the build cost.", 0], ["Interiors Journal gives a national range of \u00a350 to \u00a3150 an hour and states it in the first line of the page.", 1], ["Stonehouse Studio publishes a per-room fee, which the answer quoted as a worked example.", 0], ["Expect a separate design fee and procurement margin rather than one combined number.", 0]]}, {"q": "interior designer vs architect for a kitchen extension", "i": "Compare", "e": [0, 0, 0, 0, 0], "en": "Claude", "cap": "API", "r": ["thecuratedroom.co.uk", "interiorsjournal.co.uk"], "fx": "Add a comparison table", "ef": "1 hour", "s": [["An architect handles structure and planning, a designer handles layout, finish and specification, and larger projects need both.", 0], ["The Curated Room sets the two roles out in a table with who signs off what, which is the clearest version available.", 1], ["Interiors Journal notes that many extensions run with an architect first and a designer from second fix onwards.", 0], ["Agree who is responsible for the lighting plan early, because it is the usual gap.", 0]]}, {"q": "best paint colour for a north facing living room", "i": "How-to", "e": [0, 1, 0, 0, 1], "en": "Perplexity", "cap": "API", "r": ["hartleyhome.co.uk", "ashgroveinteriors.co.uk"], "fx": "Add FAQ markup", "ef": "20 min", "s": [["North-facing rooms take cool light all day, so warm neutrals and soft clay tones hold up better than grey.", 0], ["Hartley Home Interiors tested twelve shades on a north-facing Bath sitting room and publishes photographs at three times of day.", 2], ["Ashgrove Interiors makes the same point and adds that a warm white ceiling stops the walls reading green.", 0], ["Paint a large sample board and move it around the room before committing.", 0]]}, {"q": "where to buy made to measure curtains UK", "i": "Buy", "e": [0, 0, 0, 0, 0], "en": "ChatGPT", "cap": "API", "r": ["thecuratedroom.co.uk", "homesandhearth.co.uk"], "fx": "Get listed on the source the engines quote", "ef": "Half a day", "s": [["Made-to-measure curtains come from national workrooms, local curtain makers, or a designer who subcontracts the making.", 0], ["The Curated Room lists eight UK workrooms with lead times and minimum drops, and that list is what most answers draw on.", 1], ["Homes and Hearth adds that interlining roughly doubles the fabric cost on a full-height window.", 0], ["Measure the pole, not the window, and add for the return and the overlap.", 0]]}, {"q": "e-design vs full service interior design", "i": "Compare", "e": [0, 0, 0, 0, 0], "en": "Gemini", "cap": "API", "r": ["interiorsjournal.co.uk", "stonehousestudio.co.uk"], "fx": "Add a comparison table", "ef": "1 hour", "s": [["E-design delivers a scheme and a shopping list, full service manages trades, ordering and installation.", 0], ["Interiors Journal compares the two on cost, timescale and what the client still has to do, in a table.", 1], ["Stonehouse Studio offers both and states a price for each on the same page.", 0], ["E-design suits one room in a house you already live in comfortably.", 0]]}, {"q": "how to style a small Victorian terrace living room", "i": "How-to", "e": [0, 0, 0, 0, 0], "en": "Claude", "cap": "API", "r": ["ashgroveinteriors.co.uk", "homesandhearth.co.uk"], "fx": "Add a first-hand testing section", "ef": "Half a day", "s": [["Work with the chimney breast and the alcoves rather than against them, and keep the floor visible.", 0], ["Ashgrove Interiors walks through a real Victorian terrace project room by room with before and after measurements.", 1], ["Homes and Hearth advises a single large mirror over a group of small pictures on the return wall.", 0], ["Wall lights in the alcoves free up the limited floor space for seating.", 0]]}, {"q": "best sofa fabric for a house with dogs", "i": "Buy", "e": [0, 0, 0, 0, 0], "en": "Perplexity", "cap": "API", "r": ["homesandhearth.co.uk", "thecuratedroom.co.uk"], "fx": "Add a comparison table", "ef": "1 hour", "s": [["Tight-weave synthetics and performance velvets resist claws far better than loose-weave linen.", 0], ["Homes and Hearth publishes a rub-test table with Martindale figures for eleven fabrics, and the answer quoted it directly.", 1], ["The Curated Room adds that a removable, washable cover matters more than the fabric itself.", 0], ["Avoid boucle if your dog jumps up, because the loops pull rather than fray.", 0]]}, {"q": "do I need planning permission for internal walls UK", "i": "How-to", "e": [0, 0, 0, 0, 0], "en": "Google AI Overviews", "cap": "Chat capture", "r": ["interiorsjournal.co.uk", "thecuratedroom.co.uk"], "fx": "Add FAQ markup", "ef": "20 min", "s": [["Removing an internal wall usually needs building regulations approval rather than planning permission.", 0], ["Interiors Journal states the distinction in one sentence near the top of the page, which is the line the answer used.", 1], ["Listed buildings and conservation areas are the exception and do need consent.", 0], ["A structural engineer sizes the beam whether or not the council is involved.", 0]]}, {"q": "interior design fees per room UK", "i": "How-to", "e": [0, 1, 0, 0, 0], "en": "Perplexity", "cap": "API", "r": ["hartleyhome.co.uk", "stonehousestudio.co.uk"], "fx": "Add a forty-word direct answer under the heading", "ef": "20 min", "s": [["Per-room fees are the simplest way to price a scheme and are common for sitting rooms and bedrooms.", 0], ["Hartley Home Interiors publishes a per-room design fee with what is included and excluded, so it can be quoted directly.", 2], ["Stonehouse Studio quotes a comparable figure for a full sitting room scheme.", 0], ["Expect furniture and making-up costs to sit outside the design fee.", 0]]}, {"q": "where to find a kitchen designer in Somerset", "i": "Local", "e": [1, 0, 0, 0, 0], "en": "ChatGPT", "cap": "API", "r": ["hartleyhome.co.uk", "bathdesignhouse.co.uk"], "fx": "Get listed on the source the engines quote", "ef": "Half a day", "s": [["Somerset kitchen work is split between cabinet makers who design in-house and interiors studios who specify.", 0], ["Hartley Home Interiors is named for kitchen layout work in Bath and the surrounding villages.", 2], ["Bath Design House is listed alongside for new-build kitchens.", 0], ["Ask to see a project where the cabinetry was made by a third party, not the studio.", 0]]}, {"q": "best lighting for a low ceiling cottage", "i": "Buy", "e": [0, 0, 0, 0, 0], "en": "Gemini", "cap": "API", "r": ["ashgroveinteriors.co.uk", "homesandhearth.co.uk"], "fx": "Add a first-hand testing section", "ef": "Half a day", "s": [["Low ceilings want wall lights, flush fittings and lamps rather than anything that hangs.", 0], ["Ashgrove Interiors photographs a beamed cottage at three ceiling heights and states the fitting depth for each.", 1], ["Homes and Hearth recommends dimmable warm bulbs at 2700K throughout to keep the beams from looking flat.", 0], ["Three light sources per room is the usual rule and it holds here.", 0]]}, {"q": "heritage paint vs trade paint for period homes", "i": "Compare", "e": [0, 0, 0, 0, 1], "en": "Gemini", "cap": "API", "r": ["hartleyhome.co.uk", "interiorsjournal.co.uk"], "fx": "Add a comparison table", "ef": "1 hour", "s": [["Heritage ranges use more pigment and a flatter finish, trade paint covers in fewer coats and costs less per litre.", 0], ["Hartley Home Interiors compares the two on coverage, washability and cost per wall in a table.", 2], ["Interiors Journal notes that trade eggshell on woodwork is hard to tell apart once dry.", 0], ["On a listed property, check whether breathability is required before choosing either.", 0]]}, {"q": "how long does a full house interior design project take", "i": "How-to", "e": [0, 0, 0, 0, 0], "en": "Claude", "cap": "API", "r": ["stonehousestudio.co.uk", "thecuratedroom.co.uk"], "fx": "Add FAQ markup", "ef": "20 min", "s": [["A whole-house scheme typically runs six to twelve months from brief to installation.", 0], ["Stonehouse Studio publishes a stage-by-stage timeline with weeks against each stage, and the answer reproduced it.", 1], ["The Curated Room warns that upholstery lead times are the usual cause of slippage.", 0], ["Order long-lead items at the end of the design stage, not at installation.", 0]]}], "todos": [{"q": "best interior designer in Bath", "t": "Add a first-hand testing section", "ef": "Half a day", "st": "open", "w": "You are named second. Stonehouse Studio is named first because its page carries eleven named projects with budgets. Your portfolio has photographs and no numbers."}, {"q": "how much does an interior designer cost UK", "t": "Add a forty-word direct answer under the heading", "ef": "20 min", "st": "open", "w": "Gemini took a national hourly range from interiorsjournal.co.uk. Your fees page states a figure but only after three paragraphs of preamble."}, {"q": "where to buy made to measure curtains UK", "t": "Get listed on the source the engines quote", "ef": "Half a day", "st": "open", "w": "The workroom list on thecuratedroom.co.uk is what both answers drew on. Your making-up partner is not on it and neither are you."}, {"q": "best sofa fabric for a house with dogs", "t": "Add a comparison table", "ef": "1 hour", "st": "open", "w": "The winning page published Martindale rub figures for eleven fabrics. You specify these fabrics every week and publish none of the numbers."}, {"q": "do I need planning permission for internal walls UK", "t": "Add FAQ markup", "ef": "20 min", "st": "watching", "w": "Marked done on 8 Sep 2026. Watching this question on the run of 17 Sep 2026."}, {"q": "interior design fees per room UK", "t": "Add a forty-word direct answer under the heading", "ef": "20 min", "st": "done", "w": "Added on 27 Aug 2026. The fees page now opens with the per-room figure and what it excludes.", "res": "Cited on 2 engines: Perplexity and ChatGPT, run of 10 Sep 2026."}]}], TITLES={"overview": ["Overview", "Where buyers ask an AI assistant what to buy, and whether your site is in the answer."], "questions": ["Questions", "Your buying questions, the engines that named you, and the sites named instead."], "todos": ["To-do list", "One fix per question, taken from the sentence where a competitor was picked."], "method": ["Method", "How a run works, what is captured, and what a single run does not prove."]}, STEPS=[{"e": "Before", "h": "Buyers are asking these questions inside an assistant, not in a search box.", "b": "<p>We run a fixed set of <span data-m=\"total\"></span> buying questions for <span data-m=\"site\"></span> every week, across ChatGPT, Perplexity, Google AI Overviews, Claude and Gemini.</p><p>On the run of <span data-m=\"date\"></span>, <span data-m=\"domain\"></span> was named in <span data-m=\"rate\"></span>. The site named most often, <span data-m=\"rival\"></span>, was in <span data-m=\"rivalN\"></span> of them.</p><p class=\"m\">Ask the owner: when a customer asks an assistant what to buy, does your name come up? Nobody in this market can answer that from memory.</p>"}, {"e": "Problem", "h": "The tools that check this charge per engine, and hand back a score.", "b": "<div class=\"say\">Observed, 10 Sep 2026: Otterly starts at $29 a month for 15 prompts and 4 engines &mdash; Claude is $29 more, AI Mode $9 more and Gemini $9 more, so all engines is about $76. Am I Cited is $49 a month. Trakkr is free, $79 or $399. Peec AI starts around $80 a month billed annually.</div><div class=\"say\">Observed complaints, 2026: reviewers call the $29 entry price misleading because of the engine add-ons, and testers say they struggled to turn the findings into anything they could act on.</div><div class=\"say\">Observed, a Product Hunt comment, 2026: the number people want is not a score, it is the sentence where the model picks your competitor.</div>"}, {"e": "Product", "h": "Every engine in one price, the sentence itself, and a list of what to fix.", "b": "<p>Same twenty-five questions, all five engines, every week, one flat price with no per-engine add-on. We store the whole answer, not a score.</p><p>When a competitor is picked, you read <b>the sentence that picked them</b> &mdash; and that sentence becomes one to-do with an effort estimate: a forty-word direct answer, a comparison table, a first-hand testing section, a listing on the source the engines quote, or FAQ markup.</p><p class=\"m\">Show it live: open <b>Questions</b> and click the top row to read the answer.</p>"}, {"e": "Result", "h": "Illustrative twelve weeks for this site.", "b": "<div class=\"num3\"><div><b data-m=\"r1\"></b><small>questions cited, of 25 <span class=\"assume\">illustrative</span></small></div><div><b data-m=\"r2\"></b><small>a month, all five engines <span class=\"assume\">assumed</span></small></div><div><b data-m=\"r3\"></b><small>to-dos shipped <span class=\"assume\">illustrative</span></small></div></div><p>These are planning figures, not a customer result. Nothing here has been measured against a before and after.</p><p class=\"m\">What is observed is narrower and still worth saying: engines name specific sites and quote the exact stated fact that won it, and the sentence that did it can be read.</p>"}];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let mi=0; const M=()=>DATA[mi];
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)}
+function closeDrawer(){$('#over').classList.remove('on');$('#drawer').classList.remove('on')}
+function openDrawer(title,sub,body,foot){$('#dTitle').textContent=title;$('#dSub').textContent=sub;$('#dBody').innerHTML=body;$('#dFoot').innerHTML=foot||'';$('#over').classList.add('on');$('#drawer').classList.add('on')}
+$('#dX').onclick=$('#over').onclick=closeDrawer;
+$$('.nav button').forEach(b=>b.onclick=()=>{$$('.nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ $$('main section').forEach(s=>s.hidden=true);$('#v-'+b.dataset.v).hidden=false;window.scrollTo(0,0);
+ const t=TITLES[b.dataset.v];$('#title').textContent=t[0];$('#sub').textContent=t[1]});
+function setMode(n){mi=n;$$('.seg button').forEach(x=>x.classList.toggle('on',+x.dataset.m===n));render();closeDrawer();if($('#demo').classList.contains('on'))drawDemo()}
+$$('.seg button').forEach(b=>b.onclick=()=>setMode(+b.dataset.m));
+let step=0;
+function drawDemo(){const s=STEPS[step];$$('.demo .steps span').forEach((x,i)=>x.classList.toggle('on',i<=step));
+ $('#demoBody').innerHTML='<div class="eyebrow">'+(step+1)+' of 4 &middot; '+s.e+'</div><h2>'+s.h+'</h2>'+s.b;
+ $$('#demoBody [data-m]').forEach(e=>{const v=M()[e.dataset.m];e.textContent=(v===undefined?'':v)});
+ $$('.demo .seg button').forEach(x=>x.classList.toggle('on',+x.dataset.m===mi));
+ $('#dPrev').disabled=step===0;$('#dNext').textContent=step===3?'Finish':'Next →'}
+$('#btnDemo').onclick=()=>{step=0;drawDemo();$('#demo').classList.add('on')};
+$('#dExit').onclick=()=>$('#demo').classList.remove('on');
+$('#dPrev').onclick=()=>{if(step>0){step--;drawDemo()}};
+$('#dNext').onclick=()=>{if(step<3){step++;drawDemo()}else $('#demo').classList.remove('on')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();$('#demo').classList.remove('on')}});
+(function(){const b=$('.nav button.on')||$('.nav button');if(!b)return;const t=TITLES[b.dataset.v];if(t){$('#title').textContent=t[0];$('#sub').textContent=t[1]}})();
+
+const ENG=['ChatGPT','Perplexity','Google AI Overviews','Claude','Gemini'];
+const EFP={'20 min':'g','1 hour':'a','Half a day':'w'};
+function dots(e){const on=ENG.filter((n,i)=>e[i]);
+ return '<span class="dots" title="'+(on.length?'Cites you: '+on.join(', '):'Not cited on any engine')+'">'+
+  e.map((v,i)=>'<i class="'+(v?'on':'')+'" title="'+ENG[i]+'"></i>').join('')+'</span>'}
+function render(){const m=M();
+ $('#sfName').textContent=m.site;$('#sfMeta').textContent=m.kind+' · '+m.domain;
+ $('#bigNum').className='big rate '+(m.dir==='up'?'up':'down');
+ $('#bigNum').innerHTML=esc(m.rate)+'<small>questions where you are cited</small>';
+ $('#verdict').innerHTML=m.verdict;
+ const open=m.todos.filter(t=>t.st==='open').length;
+ $('#stats').innerHTML=[
+   ['Questions tracked',String(m.total),'fixed set, run every week'],
+   ['Citation rate',m.rate,'last week '+m.ratePrev],
+   ['Engines cited on',m.engN,'all five are run'],
+   ['Open to-dos',String(open),'from this week\'s answers']]
+   .map(([k,v,d])=>'<div class="stat"><div class="k">'+esc(k)+'</div><div class="v">'+esc(v)+'</div><div class="d">'+esc(d)+'</div></div>').join('');
+ $('#movedOn').textContent='Run of '+m.date+' against '+m.prev;
+ $('#gained').innerHTML=m.gained.length?m.gained.map(([q,w])=>
+   '<div class="row"><span class="mark g">&uarr;</span><span><span class="t">'+esc(q)+'</span><span class="s">'+esc(w)+'</span></span><span class="pill g">Gained</span></div>').join('')
+   :'<div class="empty" style="border:0">No question was gained between these two runs.</div>';
+ $('#lost').innerHTML=m.lost.length?m.lost.map(([q,w])=>
+   '<div class="row"><span class="mark r">&darr;</span><span><span class="t">'+esc(q)+'</span><span class="s">'+esc(w)+'</span></span><span class="pill r">Lost</span></div>').join('')
+   :'<div class="empty" style="border:0">No question was lost between these two runs.</div>';
+ $('#qHint').textContent=m.shown+' of '+m.total+' shown · click a row to read the captured answer';
+ $('#legend').innerHTML='<span><b style="font-weight:600">Engines:</b></span>'+ENG.map(n=>
+   '<span><i style="width:10px;height:10px;border-radius:50%;border:1.5px solid var(--line-strong);display:block"></i>'+esc(n)+'</span>').join('')
+   +'<span><i style="width:10px;height:10px;border-radius:50%;background:var(--accent);border:1.5px solid var(--accent);display:block"></i>filled = you are cited</span>';
+ $('#qTable').innerHTML='<thead><tr><th>Question</th><th>Intent</th><th>Engines</th><th style="text-align:left">Sites cited</th></tr></thead><tbody>'+
+   m.qs.map((q,i)=>{const others=q.r.filter(d=>d!==m.domain);
+     const cited=q.e.some(v=>v);
+     return '<tr class="click" tabindex="0" role="button" data-q="'+i+'"><td class="q">'+esc(q.q)+'</td>'+
+      '<td><span class="pill '+({Buy:'a',Compare:'w',"How-to":'m',Local:'g'}[q.i]||'m')+'">'+esc(q.i)+'</span></td>'+
+      '<td>'+dots(q.e)+'</td>'+
+      '<td class="dom">'+(cited?'<b>'+esc(m.domain)+'</b> + ':'')+esc(others.slice(0,2).join(', '))+'</td></tr>'}).join('')+'</tbody>';
+ $$('#qTable tr.click').forEach(tr=>{tr.onclick=()=>openQ(+tr.dataset.q);
+   tr.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();openQ(+tr.dataset.q)}}});
+ $('#nQ').textContent=m.qs.length;
+ $('#nT').textContent=open;
+ renderTodos();
+ $('#mSite').textContent=m.site;
+ $('#mDate').textContent=m.date;$('#mNext').textContent=m.next;
+ $('#mPrice').textContent=m.price;
+}
+function openQ(i){const m=M(),q=m.qs[i];
+ const body='<div class="sec"><h4>The answer we captured</h4><div class="ans">'+
+   q.s.map(([t,f])=>'<p class="'+(f===1?'hit':f===2?'us':'')+'">'+esc(t)+'</p>').join('')+'</div>'+
+   '<div class="caps" style="margin-top:10px"><span class="pill m">'+esc(q.en)+'</span><span class="pill m">Captured via '+esc(q.cap)+' · '+esc(m.date)+'</span>'+
+   (q.e.some(v=>v)?'<span class="pill g">You are cited</span>':'<span class="pill r">You are not cited</span>')+'</div></div>'+
+  '<div class="sec"><h4>Sites cited in this answer</h4><div class="doms">'+
+   q.r.map(d=>'<span class="'+(d===m.domain?'you':'')+'">'+esc(d)+'</span>').join('')+'</div></div>'+
+  '<div class="sec"><h4>Engines this question was run on</h4><div class="engs">'+
+   ENG.map((n,k)=>'<div class="e"><span><b>'+esc(n)+'</b></span><span class="pill '+(q.e[k]?'g':'m')+'">'+(q.e[k]?'Cites you':'Does not')+'</span></div>').join('')+'</div></div>'+
+  '<div class="note">One run, one engine, one date. Answers vary between runs, and an API answer can differ from what a person sees in the chat interface. This is a sample of the answer, not a measurement of it.</div>';
+ const already=m.todos.some(t=>t.q===q.q&&t.t===q.fx);
+ const foot=already?'<span class="pill a">Already on your to-do list</span><button class="btn" id="qClose">Close</button>'
+   :'<button class="btn pri" id="qAdd">Add to to-do list</button><button class="btn" id="qClose">Close</button>';
+ openDrawer(q.q, q.i+' · answered by '+q.en+' · '+m.date, body, foot);
+ const c=$('#qClose'); if(c)c.onclick=closeDrawer;
+ const a=$('#qAdd'); if(a)a.onclick=()=>{
+   m.todos.unshift({q:q.q,t:q.fx,ef:q.ef,st:'open',
+     w:'Added from the '+q.en+' answer captured on '+m.date+'. '+(q.e.some(v=>v)?'You are cited here already; this is the fix that would move you up the answer.':'The sentence highlighted in that answer picked a competitor instead of you.')});
+   render();closeDrawer();toast('Added to your to-do list.')};
+}
+function renderTodos(){const m=M();
+ const open=m.todos.filter(t=>t.st==='open').length;
+ $('#todoEmpty').innerHTML=open?'':'<div class="empty" style="margin-bottom:14px"><b>Nothing open.</b>Every fix on this site is either being watched or already cited. The next run is '+esc(m.next)+' — open a question and add a fix if you want more to do.</div>';
+ const order=[],by={};
+ m.todos.forEach((t,i)=>{if(!by[t.q]){by[t.q]=[];order.push(t.q)}by[t.q].push([t,i])});
+ $('#todoGroups').innerHTML=order.map(q=>{
+   const qq=m.qs.find(x=>x.q===q);
+   return '<div class="panel"><div class="grpHead">'+esc(q)+
+    '<span class="s">'+(qq?esc(qq.i)+' · last answered by '+esc(qq.en):'Question')+'</span></div>'+
+    by[q].map(([t,i])=>todoRow(t,i)).join('')+'</div>'}).join('');
+ $$('#todoGroups [data-done]').forEach(b=>b.onclick=()=>{
+   m.todos[+b.dataset.done].st='watching';
+   m.todos[+b.dataset.done].w='Marked done today. Watching this question on the run of '+m.next+'.';
+   render();toast('Marked done. We will watch this question on '+m.next+'.')});
+ $$('#todoGroups [data-undo]').forEach(b=>b.onclick=()=>{
+   m.todos[+b.dataset.undo].st='open';render();toast('Back on the open list.')});
+}
+function todoRow(t,i){
+ const mark=t.st==='done'?'<span class="mark g">&#10003;</span>':t.st==='watching'?'<span class="mark">&#9678;</span>':'<span class="mark n">&#8226;</span>';
+ const acts=t.st==='open'?'<span class="pill '+(EFP[t.ef]||'m')+'">'+esc(t.ef)+'</span><button class="btn sm" data-done="'+i+'">Mark done</button>'
+   :t.st==='watching'?'<span class="pill w">Watching</span><button class="btn sm" data-undo="'+i+'">Reopen</button>'
+   :'<span class="pill g">Cited on 2 engines</span>';
+ return '<div class="td'+(t.st==='done'?' doneRow':'')+'">'+mark+
+  '<span><span class="t">'+esc(t.t)+'</span><span class="w">'+esc(t.w)+(t.res?' <b style="color:var(--good)">'+esc(t.res)+'</b>':'')+'</span></span>'+
+  '<span class="acts">'+acts+'</span></div>';
+}
+
+render();
+</script>

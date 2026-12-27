@@ -1,0 +1,635 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LinkLedger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Shared light-theme design system for the web-products batch (Sep 2026).
+   Inline this block into each single-file prototype. Accent hue is overridden per product via --h. */
+:root{
+  color-scheme:light;
+  --h:245; /* accent hue: koala 245 indigo, empire 262 violet, others set per product */
+  --accent:hsl(var(--h) 72% 54%);--accent-ink:hsl(var(--h) 60% 38%);--accent-soft:hsl(var(--h) 90% 96%);
+  --accent-2:hsl(calc(var(--h) + 40) 80% 60%);
+  --bg:#F7F8FB;--surface:#FFFFFF;--surface-2:#F1F3F8;--ink:#0F1220;--ink-2:#3B4055;--muted:#6B7189;
+  --line:#E5E8F0;--line-strong:#CDD2DF;--on-accent:#FFFFFF;
+  --good:#127A55;--good-soft:#E3F5EC;--warn:#9A5B00;--warn-soft:#FFF1D6;--bad:#B4311F;--bad-soft:#FCE6E1;--info:#2452A8;--info-soft:#E4ECFB;
+  --shadow:0 1px 2px rgba(15,18,32,.04),0 10px 30px rgba(15,18,32,.06);--shadow-lg:0 2px 4px rgba(15,18,32,.05),0 24px 60px rgba(15,18,32,.12);
+  --r:12px;--r-lg:18px;--font:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}html{font-size:15px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{background:var(--surface);color:var(--ink);border-color:var(--line-strong)}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:var(--ink);-webkit-box-shadow:0 0 0 100px var(--surface) inset}
+h1,h2,h3,h4{margin:0;letter-spacing:-.02em;font-weight:700;line-height:1.15}
+a{color:var(--accent-ink);text-decoration:none}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 15px;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{border-color:var(--accent);color:var(--accent-ink)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.btn.pri:hover{background:var(--accent-ink);border-color:var(--accent-ink);color:#fff}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--ink-2)}.btn.ghost:hover{background:var(--surface-2);color:var(--ink)}
+.btn.lg{padding:13px 22px;font-size:16px;border-radius:12px}.btn.sm{padding:6px 11px;font-size:12.5px;border-radius:8px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.pill.a{background:var(--accent-soft);color:var(--accent-ink)}.pill.g{background:var(--good-soft);color:var(--good)}.pill.w{background:var(--warn-soft);color:var(--warn)}.pill.r{background:var(--bad-soft);color:var(--bad)}.pill.m{background:var(--surface-2);color:var(--muted)}.pill.i{background:var(--info-soft);color:var(--info)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;font-weight:600;color:var(--ink-2)}
+.field input,.field select,.field textarea{padding:10px 12px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);font-size:14px}
+.field textarea{min-height:110px;resize:vertical;line-height:1.5}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 16px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:.2s;z-index:80;pointer-events:none;box-shadow:var(--shadow-lg)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.demoBar{background:var(--ink);color:#fff;font-size:12.5px;padding:7px 16px;text-align:center}.demoBar b{color:hsl(var(--h) 90% 78%)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+/* ===== LinkLedger ===== */
+:root{--h:28}
+[hidden]{display:none!important}
+.demoBar{padding-right:180px;padding-left:16px}
+#vswitch{position:fixed;top:5px;right:12px;z-index:70;display:flex;background:var(--surface);border:1px solid var(--line-strong);border-radius:999px;padding:3px;box-shadow:var(--shadow)}
+#vswitch button{border:0;background:transparent;padding:4px 13px;border-radius:999px;font-weight:600;font-size:12.5px;cursor:pointer;color:var(--muted)}
+#vswitch button.on{background:var(--ink);color:#fff}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.logo{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:17px;letter-spacing:-.02em;color:var(--ink)}
+.logo i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:#fff}
+.logo i svg{width:16px;height:16px}
+.muted{color:var(--muted)}.small{font-size:12.5px}.tiny{font-size:11.5px}
+.row{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.wrapg{flex-wrap:wrap}
+.grow{flex:1}
+/* nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:22px;height:62px;padding-right:180px}
+.nav .links{display:flex;gap:4px;margin-left:12px}.nav .links button{border:0;background:transparent;padding:7px 11px;border-radius:8px;font-weight:500;color:var(--ink-2);cursor:pointer}
+.nav .links button:hover{background:var(--surface-2);color:var(--ink)}
+.nav .cta{margin-left:auto;display:flex;gap:8px}
+/* hero */
+.hero{padding:72px 0 40px;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.hero h1{font-size:50px;font-weight:800;letter-spacing:-.035em;line-height:1.05}
+.hero p.sub{font-size:18px;color:var(--ink-2);margin:18px 0 26px;max-width:520px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:12.5px;font-weight:700;color:var(--accent-ink);background:var(--accent-soft);padding:5px 12px;border-radius:999px;margin-bottom:18px}
+.scanbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:var(--shadow-lg)}
+.scanbox h3{font-size:16px;margin-bottom:12px}
+.scanform{display:flex;gap:8px}.scanform input{flex:1;padding:12px 14px;border:1px solid var(--line-strong);border-radius:10px;font-size:15px;min-width:0}
+.scanform .err{color:var(--bad);font-size:12.5px;margin-top:6px}
+.steps{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.step{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}.step.on{color:var(--ink)}.step.done{color:var(--ink-2)}
+.step .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--line-strong);display:grid;place-items:center;flex:none;font-size:11px}
+.step.on .dot{border-color:var(--accent);animation:pulse 1s infinite}.step.done .dot{background:var(--good);border-color:var(--good);color:#fff}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 hsl(var(--h) 72% 54% / .4)}50%{box-shadow:0 0 0 6px hsl(var(--h) 72% 54% / 0)}}
+.prog{height:6px;background:var(--surface-2);border-radius:99px;overflow:hidden}.prog i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s}
+.res{margin-top:14px}.res .big{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.res .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.res .stats div{background:var(--surface-2);border-radius:10px;padding:10px;text-align:center}.res .stats b{display:block;font-size:20px;letter-spacing:-.02em}.res .stats span{font-size:11.5px;color:var(--muted)}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}.tbl th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}.tbl tr:last-child td{border-bottom:0}
+.tbl.hover tbody tr{cursor:pointer}.tbl.hover tbody tr:hover{background:var(--surface-2)}
+.tbl th.sort{cursor:pointer;user-select:none}.tbl th.sort:hover{color:var(--ink)}
+.tblwrap{overflow-x:auto}
+.proof{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface);padding:22px 0}
+.proof .wrap{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;align-items:center;font-size:13.5px;color:var(--ink-2)}
+.proof b{color:var(--ink)}
+.sec{padding:80px 0}.sec.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sec h2{font-size:34px;letter-spacing:-.03em;font-weight:800;max-width:640px}.sec .lead{font-size:17px;color:var(--ink-2);max-width:600px;margin:14px 0 0}
+.feat{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center}.feat.rev>*:first-child{order:2}
+.feat h3{font-size:26px;letter-spacing:-.03em;font-weight:800}.feat p{color:var(--ink-2);font-size:16px}
+.feat ul{padding-left:18px;color:var(--ink-2);margin:12px 0 0}.feat li{margin:6px 0}
+.mock{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);overflow:hidden}
+.mock .mh{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;font-weight:600}
+.mock .mh .dots{display:flex;gap:5px}.mock .mh .dots i{width:9px;height:9px;border-radius:50%;background:var(--line-strong)}
+.mock .mb{padding:16px}
+.heat{height:6px;border-radius:99px;background:var(--surface-2);overflow:hidden;min-width:70px}.heat i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:99px}
+.tag{font-family:var(--mono);font-size:12px;background:var(--surface-2);padding:2px 6px;border-radius:6px}
+.geomap{position:relative}.geomap svg{width:100%;height:auto;display:block}
+.stores{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.store{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:13px}
+.store .fl{font-size:18px}.store b{display:block;font-size:13px}.store span{color:var(--muted);font-size:12px}
+.mail{border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:13.5px}
+.mail .from{padding:10px 14px;background:var(--surface-2);border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mail .body{padding:14px}.mail .item{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}.mail .item:first-child{border-top:0}
+.slack{background:#1A1D21;color:#D1D2D3;border-radius:12px;padding:14px;font-size:13.5px;margin-top:12px}
+.slack .who{display:flex;align-items:center;gap:8px;margin-bottom:6px}.slack .who i{width:22px;height:22px;border-radius:6px;background:var(--accent);display:inline-block}
+.slack b{color:#fff}.slack .msg{padding-left:30px;line-height:1.55}.slack code{color:#E8912D;font-family:var(--mono);font-size:12px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:center;font-size:13px}
+.flow .box{border:1px dashed var(--line-strong);border-radius:10px;padding:12px;text-align:center}.flow .arr{color:var(--muted)}
+.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+.cmp th,.cmp td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left}.cmp th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.cmp td.us,.cmp th.us{background:var(--accent-soft)}.cmp tr:first-child th.us{border-radius:12px 12px 0 0}
+.cmp .y{color:var(--good);font-weight:700}.cmp .n{color:var(--muted)}
+.ptoggle{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;background:var(--surface-2);border-radius:10px;padding:3px}.seg button{border:0;background:transparent;padding:6px 12px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer;color:var(--muted)}.seg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.plan{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;display:flex;flex-direction:column;gap:14px;position:relative}
+.plan.hi{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),var(--shadow)}
+.plan .price{font-size:38px;font-weight:800;letter-spacing:-.03em}.plan .price span{font-size:14px;color:var(--muted);font-weight:500;letter-spacing:0}
+.plan ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--ink-2)}.plan li::before{content:"✓";color:var(--good);font-weight:700;margin-right:8px}
+.plan .badge{position:absolute;top:-11px;left:24px}
+.testi{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.testi .card{display:flex;flex-direction:column;gap:12px}.testi .q{font-size:15px;color:var(--ink-2)}.testi .who{display:flex;gap:10px;align-items:center;font-size:13px}.testi .av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent-soft),var(--accent-2));display:grid;place-items:center;font-weight:700;color:var(--accent-ink)}
+.faq{max-width:760px}.faq details{border-bottom:1px solid var(--line);padding:6px 0}.faq summary{cursor:pointer;font-weight:600;font-size:16px;padding:12px 0;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.faq summary::after{content:"+";color:var(--muted);font-size:20px}.faq details[open] summary::after{content:"–"}.faq .a{color:var(--ink-2);padding:0 0 14px;font-size:15px}
+.final{background:var(--ink);color:#fff;padding:70px 0;text-align:center}.final h2{color:#fff;margin:0 auto}.final p{color:#B9BDCF;margin:12px 0 24px}
+footer{background:#0B0E1A;color:#9EA3B8;padding:48px 0 30px;font-size:13.5px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:28px}footer h4{color:#fff;font-size:13px;margin-bottom:10px}
+footer ul{list-style:none;padding:0;margin:0}footer li{margin:6px 0}footer a{color:#9EA3B8}footer .bottom{border-top:1px solid #1E2235;margin-top:36px;padding-top:18px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.conf{display:inline-flex;gap:6px;align-items:center}.conf i{width:8px;height:8px;border-radius:50%;background:currentColor;display:inline-block}
+/* ===== App ===== */
+#app{min-height:calc(100vh - 33px);display:grid;grid-template-columns:236px 1fr}
+.side{background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:16px 12px;position:sticky;top:0;height:100vh}
+.side .logo{padding:6px 10px 18px}
+.side nav{display:flex;flex-direction:column;gap:2px}
+.side nav button{display:flex;align-items:center;gap:10px;border:0;background:transparent;padding:9px 11px;border-radius:9px;font-weight:500;color:var(--ink-2);cursor:pointer;text-align:left;font-size:14px;width:100%}
+.side nav button svg{width:17px;height:17px;flex:none;color:var(--muted)}.side nav button:hover{background:var(--surface-2);color:var(--ink)}
+.side nav button.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}.side nav button.on svg{color:var(--accent-ink)}
+.side nav .cnt{margin-left:auto;font-size:11.5px;font-weight:600;color:var(--muted);background:var(--surface-2);padding:1px 7px;border-radius:99px}.side nav button.on .cnt{background:#fff}
+.side nav .cnt.bad{background:var(--bad-soft);color:var(--bad)}
+.wsw{margin-top:auto;border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;cursor:pointer;background:var(--surface);width:100%;text-align:left}
+.wsw:hover{border-color:var(--accent)}.wsw .av{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:13px}
+.wsw b{display:block;font-size:13px}.wsw span{font-size:12px;color:var(--muted)}
+.main{padding:22px 28px 60px;min-width:0}
+.top{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px;padding-right:170px;flex-wrap:wrap}
+.top h2{font-size:24px;letter-spacing:-.03em}.top .sub{color:var(--muted);font-size:13.5px;margin-top:2px}.top .tools{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.iconbtn{width:34px;height:34px;border-radius:9px;border:1px solid var(--line-strong);background:var(--surface);display:inline-grid;place-items:center;cursor:pointer;color:var(--ink-2)}.iconbtn:hover{border-color:var(--accent);color:var(--accent-ink)}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:18px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}.kpi .l{font-size:12px;color:var(--muted);font-weight:500}.kpi .v{font-size:24px;font-weight:800;letter-spacing:-.03em;margin-top:4px}.kpi .d{font-size:12px;margin-top:2px}
+.up{color:var(--good)}.dn{color:var(--bad)}
+.g2{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card h3{font-size:15px;margin-bottom:12px}
+.chart{width:100%;height:180px;display:block}
+.list{display:flex;flex-direction:column}.list .it{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}.list .it:first-child{border-top:0}
+.searchbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.searchbar input,.searchbar select{padding:8px 11px;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface);font-size:13.5px}
+.searchbar input{min-width:220px}
+.empty{text-align:center;padding:48px 20px;color:var(--muted)}.empty svg{width:40px;height:40px;margin-bottom:10px;color:var(--line-strong)}.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.overlay{position:fixed;inset:0;background:rgba(15,18,32,.35);z-index:75;opacity:0;pointer-events:none;transition:.2s}.overlay.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100vw);background:var(--surface);z-index:76;transform:translateX(100%);transition:transform .25s;box-shadow:var(--shadow-lg);overflow-y:auto;display:flex;flex-direction:column}
+.drawer.on{transform:none}.drawer .dh{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;align-items:flex-start;gap:12px;position:sticky;top:0;background:var(--surface);z-index:1}
+.drawer .db{padding:18px 22px;display:flex;flex-direction:column;gap:18px}
+.drawer h3{font-size:17px}.drawer h4{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-bottom:8px;font-weight:600}
+.bars{display:flex;flex-direction:column;gap:6px;font-size:13px}.bars .b{display:grid;grid-template-columns:1fr 120px 60px;gap:10px;align-items:center}.bars .b .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.modal{position:fixed;inset:0;z-index:77;display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:.2s}.modal.on{opacity:1;pointer-events:auto}
+.modal .box{background:var(--surface);border-radius:var(--r-lg);padding:26px;max-width:520px;width:100%;box-shadow:var(--shadow-lg)}
+.modal ol{padding-left:20px;color:var(--ink-2)}.modal li{margin:8px 0}.modal kbd{background:var(--surface-2);border:1px solid var(--line-strong);border-radius:6px;padding:1px 6px;font-size:12px;font-family:var(--mono)}
+.code{background:#14172A;color:#E6E8F2;border-radius:12px;padding:16px;font-family:var(--mono);font-size:12.5px;line-height:1.6;overflow-x:auto;white-space:pre}
+.code .k{color:#F5A45D}.code .s{color:#9ED6A3}
+.grp{margin-bottom:18px}.grp .gh{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}.grp .gh h3{margin:0}
+.altrow{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;align-items:center;gap:10px;font-size:13.5px;margin-top:8px}
+.drop{border:2px dashed var(--line-strong);border-radius:var(--r-lg);padding:40px 20px;text-align:center;cursor:pointer;background:var(--surface)}.drop:hover{border-color:var(--accent);background:var(--accent-soft)}
+.sw{width:38px;height:22px;border-radius:99px;background:var(--line-strong);position:relative;border:0;cursor:pointer;flex:none}.sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s}.sw.on{background:var(--good)}.sw.on::after{left:19px}
+.err{color:var(--bad);font-size:12.5px}
+.counter{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.counter div{background:var(--surface-2);border-radius:10px;padding:12px;text-align:center}.counter b{display:block;font-size:22px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.counter span{font-size:12px;color:var(--muted)}
+.hero>*,.feat>*,.g2>*,.g3>*,.kpis>*,.plans>*,.testi>*,footer .cols>*,.main,.side{min-width:0}
+@media (max-width:980px){.hero{grid-template-columns:1fr;padding-top:44px}.hero h1{font-size:38px}.feat,.feat.rev{grid-template-columns:1fr}.feat.rev>*:first-child{order:0}.plans,.testi,.g3{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr}footer .cols{grid-template-columns:1fr 1fr}
+ #app{grid-template-columns:1fr}.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px;flex-direction:row;align-items:center;gap:8px;overflow-x:auto}.side .logo{padding:0 8px 0 0}.side nav{flex-direction:row;gap:2px}.side nav button{padding:7px 9px;font-size:13px;white-space:nowrap}.side nav button svg{display:none}.wsw{margin-top:0;margin-left:auto;padding:6px 8px}.wsw b,.wsw span{display:none}
+ .main{padding:16px 14px 40px}.top{padding-right:0}.nav .links,.nav .cta .btn.pri{display:none}}
+@media (max-width:560px){.kpis{grid-template-columns:1fr 1fr}.res .stats,.counter{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr}.flow .arr{transform:rotate(90deg);text-align:center}footer .cols{grid-template-columns:1fr}.stores{grid-template-columns:1fr}.hero h1{font-size:32px}.sec h2{font-size:28px}.demoBar .note{display:none}.bars .b{grid-template-columns:1fr 80px 50px}}
+
+/* container side padding must survive a `padding` shorthand on a co-applied class */
+.wrap{padding-inline:24px}
+@media (max-width:560px){.wrap{padding-inline:16px}}
+
+/* ---- mobile menu (shared) ---- */
+.burger{display:none;align-items:center;justify-content:center;width:40px;height:40px;padding:0;margin-left:auto;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer;flex:none}
+.burger:hover{border-color:var(--accent);color:var(--accent-ink)}
+.burger svg{width:20px;height:20px;display:block;pointer-events:none}
+.burger .ic{display:none}.burger .ic.on{display:block}
+.mnav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--shadow-lg);padding:8px 24px 16px;z-index:70;max-height:calc(100vh - 62px);overflow-y:auto}
+.mnav.on{display:block}
+.mnav .mlinks{display:flex;flex-direction:column;gap:2px}
+.mnav .mlinks>*{display:block;width:100%;text-align:left;padding:12px 10px;margin:0;border:0;background:none;font:inherit;font-size:15px;font-weight:600;color:var(--ink);border-radius:10px;cursor:pointer;text-decoration:none}
+.mnav .mlinks>*:hover{background:var(--surface-2);color:var(--ink)}
+.mnav .mcta{display:flex;flex-direction:column;gap:8px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
+.mnav .mcta>*{width:100%;justify-content:center;margin:0}
+@media (max-width:560px){.mnav{padding-left:16px;padding-right:16px}}
+
+/* keep the header actions visible once the burger takes over; drop the secondary on phones */
+.nav.mob .wrap .btn.pri{display:inline-flex}
+.nav.mob .wrap .btn,.nav.mob .wrap .lnk{white-space:nowrap}
+@media (max-width:560px){
+ .nav.mob .wrap{gap:10px;padding-right:16px}
+ .nav.mob .wrap .btn,.nav.mob .wrap .lnk{padding:7px 11px;font-size:13px}
+ .nav.mob .wrap .btn.ghost,.nav.mob .wrap .lnk{display:none}
+}
+
+@media (max-width:560px){
+ .nav.mob .wrap .longLbl{display:none}
+ .switch,#vs,.vs{top:auto;bottom:12px;right:10px}
+}
+</style></head><body>
+<div id="vswitch" role="tablist" aria-label="Switch view"><button id="swSite" class="on" onclick="setView('site')">Website</button><button id="swApp" onclick="setView('app')">App</button></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ================= WEBSITE ================= -->
+<div id="site">
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#site" onclick="setView('site');return false"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.5 1.5"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"/></svg></i>LinkLedger</a>
+  <div class="links"><button onclick="jump('product')">Product</button><button onclick="jump('health')">Link health</button><button onclick="jump('pricing')">Pricing</button><button onclick="jump('faq')">Docs</button></div>
+  <div class="cta"><button class="btn ghost" onclick="setView('app')">Sign in</button><button class="btn pri" onclick="setView('app')">Start free</button></div>
+</div></header>
+
+<section class="wrap hero">
+  <div>
+    <div class="eyebrow">For Amazon Associates publishers · any CMS</div>
+    <h1>Know which article earned it.</h1>
+    <p class="sub">A per-page, per-link click ledger for your Amazon affiliate links. Geo-routing to the right storefront, alerts when a product breaks or goes out of stock, and an earnings reconstruction now that Associates Central won't tell you which article did the work. One snippet or the WordPress plugin.</p>
+    <div class="row wrapg"><button class="btn pri lg" onclick="jump('scan');document.getElementById('scanDomain').focus()">Scan my site's links free</button><button class="btn lg" onclick="setView('app')">See the app</button></div>
+    <p class="small muted" style="margin-top:14px">No account needed for the scan. Free plan covers 1 site and 100 links.</p>
+  </div>
+  <div class="scanbox" id="scan">
+    <h3>Free link scan</h3>
+    <div id="scanForm">
+      <form class="scanform" onsubmit="startScan(event)"><input id="scanDomain" placeholder="yourdomain.com" aria-label="Your domain" autocomplete="off"><button class="btn pri" type="submit">Scan</button></form>
+      <div class="err" id="scanErr" hidden></div>
+      <p class="small muted" style="margin:10px 0 0">We crawl public pages, follow each Amazon link, and check the product page. Nothing is changed on your site.</p>
+    </div>
+    <div id="scanRun" hidden>
+      <div class="steps">
+        <div class="step" id="st0"><span class="dot">1</span><span>Loading an example site: <b class="mono" id="stPages">0</b> pages</span></div>
+        <div class="step" id="st1"><span class="dot">2</span><span>Checking <b class="mono" id="stLinks">0</b> Amazon links</span></div>
+        <div class="step" id="st2"><span class="dot">3</span><span>Matching ASINs to storefronts</span></div>
+      </div>
+      <div class="prog" style="margin-top:14px"><i id="scanBar" style="width:0"></i></div>
+    </div>
+    <div id="scanRes" class="res" hidden>
+      <div class="row between wrapg"><div class="big" id="scanHead"></div><span class="pill m">Example</span></div>
+      <div class="stats"><div><b>1,180</b><span>links</span></div><div><b style="color:var(--bad)">41</b><span>broken</span></div><div><b style="color:var(--warn)">27</b><span>out of stock</span></div><div><b style="color:var(--info)">63</b><span>wrong country store</span></div></div>
+      <div class="tblwrap"><table class="tbl"><thead><tr><th>Page</th><th>Product</th><th>Issue</th></tr></thead><tbody>
+        <tr><td class="mono small">/best-tents-2026</td><td>Ridgeline 2P Tent</td><td><span class="pill r">Broken 404</span></td></tr>
+        <tr><td class="mono small">/headlamps-under-50</td><td>Beacon 400 Headlamp</td><td><span class="pill w">Out of stock</span></td></tr>
+        <tr><td class="mono small">/water-filters-compared</td><td>Cascade Water Filter</td><td><span class="pill i">UK visitors → .com</span></td></tr>
+        <tr><td class="mono small">/pct-gear-list</td><td>Alpen 65L Backpack</td><td><span class="pill i">CA visitors → .com</span></td></tr>
+        <tr><td class="mono small">/camp-stoves-tested</td><td>Ember Titanium Stove</td><td><span class="pill m">Redirect chain (3)</span></td></tr>
+      </tbody></table></div>
+      <div class="row between wrapg" style="margin-top:12px"><span class="small muted">Sample of 5 · full list in the app</span><button class="btn pri" onclick="setView('app','health')">Fix these in LinkLedger</button></div>
+    </div>
+  </div>
+</section>
+
+<div class="proof"><div class="wrap"><span><b>March &amp; April 2026</b> — Associates Central dropped order-level reporting</span><span>·</span><span><b>Topline only</b> — earnings + a click count, no article attribution</span><span>·</span><span><b>Any CMS</b> — one snippet, or the WordPress plugin</span></div></div>
+
+<section class="sec" id="product"><div class="wrap">
+  <h2>Amazon stopped telling you which article earned. LinkLedger keeps the ledger.</h2>
+  <p class="lead">In two changes this spring, Associates Central removed order-level data. Publishers are left with a total and a click count. LinkLedger records every click at the page and link level on your side, so attribution never depends on Amazon's report format again.</p>
+  <div class="feat" style="margin-top:56px">
+    <div><h3>1 · The ledger</h3><p>Every affiliate click is logged against the page it happened on, the link it came from, the visitor's country and the tag that was applied. You get page × link × click, with an earnings estimate per row.</p>
+      <ul><li>Clicks per page, per link, per day, per storefront</li><li>Estimate = clicks × your actual EPC, labelled as such</li><li>Export to CSV whenever you like</li></ul></div>
+    <div class="mock"><div class="mh"><div class="dots"><i></i><i></i><i></i></div>Ledger · trailbound.co · last 28 days</div><div class="mb tblwrap">
+      <table class="tbl"><thead><tr><th>Page</th><th>Link</th><th>Clicks</th><th>Est. earnings</th></tr></thead><tbody>
+      <tr><td class="mono small">/best-backpacking-tents-2026</td><td>Ridgeline 2P Tent <span class="tag">ll.ink/r2pt</span></td><td class="mono">1,284</td><td class="mono">$118.20 <span class="pill m">est.</span></td></tr>
+      <tr><td class="mono small">/best-backpacking-tents-2026</td><td>Summit Trekking Poles <span class="tag">ll.ink/stpl</span></td><td class="mono">402</td><td class="mono">$31.10 <span class="pill m">est.</span></td></tr>
+      <tr><td class="mono small">/ultralight-backpack-guide</td><td>Alpen 65L Backpack <span class="tag">ll.ink/a65b</span></td><td class="mono">961</td><td class="mono">$96.40 <span class="pill m">est.</span></td></tr>
+      <tr><td class="mono small">/headlamps-under-50</td><td>Beacon 400 Headlamp <span class="tag">ll.ink/b400</span></td><td class="mono">713</td><td class="mono">$27.90 <span class="pill m">est.</span></td></tr>
+      <tr><td class="mono small">/water-filters-compared</td><td>Cascade Water Filter <span class="tag">ll.ink/cwf1</span></td><td class="mono">598</td><td class="mono">$41.60 <span class="pill m">est.</span></td></tr>
+      </tbody></table><p class="tiny muted" style="margin:10px 0 0">Estimates use the EPC on your account.</p></div></div>
+  </div>
+  <div class="feat rev" style="margin-top:80px">
+    <div><h3>2 · Geo-routing</h3><p>A UK reader who lands on an amazon.com link bounces, or buys where you have no tag. LinkLedger resolves each click to the visitor's storefront and applies the tag you registered for that store, the way OneLink intends, but per link and with a log.</p>
+      <ul><li>US, UK, CA, DE, AU storefronts, one tag each</li><li>Falls back to your home store when the ASIN doesn't exist locally</li><li>Every routed click shows in the ledger with its country</li></ul></div>
+    <div class="mock geomap"><div class="mh"><div class="dots"><i></i><i></i><i></i></div>Storefront routing · 28 days</div><div class="mb">
+      <svg viewBox="0 0 520 240" aria-label="Stylised map with storefront pins">
+        <g fill="#EEF0F6" stroke="#DDE1EB"><path d="M40 60c30-30 90-40 130-20 20 10 30 40 10 60-20 20-10 50-40 60-40 10-70-10-90-30-20-20-30-50-10-70z"/><path d="M110 150c20-10 50-5 60 15 10 25-10 50-30 60-25 10-45-15-40-40 2-15 0-25 10-35z"/><path d="M250 50c25-20 60-15 80 0 20 10 20 30 5 45-20 15-10 40-40 45-30 5-50-15-55-35-5-20-5-45 10-55z"/><path d="M340 40c40-15 100-10 130 20 10 25-10 50-40 55-30 5-40 30-70 25-30-5-40-40-30-60 3-15 0-30 10-40z"/><path d="M400 160c20-10 50-5 60 10 10 20-5 40-25 45-25 5-45-15-45-30 0-10 0-20 10-25z"/></g>
+        <g font-family="Inter,sans-serif" font-size="11" font-weight="700">
+          <g><circle cx="120" cy="90" r="7" fill="hsl(28 72% 54%)"/><text x="132" y="94" fill="#0F1220">US · 61%</text></g>
+          <g><circle cx="270" cy="70" r="7" fill="hsl(28 72% 54%)"/><text x="282" y="74" fill="#0F1220">UK · 18%</text></g>
+          <g><circle cx="90" cy="45" r="7" fill="hsl(28 72% 54%)"/><text x="102" y="49" fill="#0F1220">CA · 9%</text></g>
+          <g><circle cx="300" cy="100" r="7" fill="hsl(28 72% 54%)"/><text x="312" y="104" fill="#0F1220">DE · 7%</text></g>
+          <g><circle cx="440" cy="185" r="7" fill="hsl(28 72% 54%)"/><text x="452" y="189" fill="#0F1220">AU · 5%</text></g>
+        </g>
+      </svg>
+      <div class="stores">
+        <div class="store"><span class="fl">🇺🇸</span><div><b>amazon.com</b><span class="mono">trailbound-20</span></div><span class="pill g" style="margin-left:auto">on</span></div>
+        <div class="store"><span class="fl">🇬🇧</span><div><b>amazon.co.uk</b><span class="mono">trailbound-21</span></div><span class="pill g" style="margin-left:auto">on</span></div>
+        <div class="store"><span class="fl">🇨🇦</span><div><b>amazon.ca</b><span class="mono">trailboundca-20</span></div><span class="pill g" style="margin-left:auto">on</span></div>
+        <div class="store"><span class="fl">🇩🇪</span><div><b>amazon.de</b><span class="mono">trailbound0e-21</span></div><span class="pill m" style="margin-left:auto">off</span></div>
+      </div></div></div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="health"><div class="wrap">
+  <div class="feat">
+    <div><h3>3 · Link health alerts</h3><p>A daily check follows every link to its Amazon product page. Broken listings, out-of-stock items, redirect chains and links pointing at the wrong country store show up in one email or Slack message, grouped by page so you can fix the article that matters first.</p>
+      <ul><li>Daily on paid plans, weekly on Free</li><li>Replace a product in one click and the short link updates everywhere</li><li>Digest, not a firehose: one message per day</li></ul></div>
+    <div>
+      <div class="mail"><div class="from"><b>LinkLedger</b><span class="muted">alerts@linkledger.example</span><span class="pill r" style="margin-left:auto">6 issues</span></div><div class="body">
+        <p style="margin:0 0 10px"><b>trailbound.co</b> · daily health check, Sep 10</p>
+        <div class="item"><span class="pill r">404</span><div><b>Ridgeline 2P Tent</b> <span class="muted small">B0C7R1DGE2</span><div class="small muted">on /best-backpacking-tents-2026 · 1,284 clicks / 28d</div></div></div>
+        <div class="item"><span class="pill w">OOS</span><div><b>Beacon 400 Headlamp</b> <span class="muted small">B0BE4C0N40</span><div class="small muted">on /headlamps-under-50 · 713 clicks / 28d</div></div></div>
+        <div class="item"><span class="pill i">Store</span><div><b>63 links</b> received UK/CA clicks but point at amazon.com<div class="small muted">Enable geo-routing to fix all at once</div></div></div>
+      </div></div>
+      <div class="slack"><div class="who"><i></i><b>LinkLedger</b> <span class="small">APP · 09:02</span></div><div class="msg">Health check for <b>trailbound.co</b>: <code>2 broken</code> · <code>1 out of stock</code> · <code>3 redirect chains</code>. Top by clicks: <b>Ridgeline 2P Tent</b> (404) on /best-backpacking-tents-2026 → <span style="color:#7FB8FF">Replace product</span></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="recon"><div class="wrap">
+  <div class="feat rev">
+    <div><h3>4 · Earnings reconstruction</h3><p>Upload the earnings CSV that Associates Central still exports. We line up each ordered item with the clicks we logged in the 24-hour window before it, by tag and storefront, and attribute an estimated commission to the article. Each row gets a confidence level so you know how much to trust it.</p>
+      <ul><li>Method: click-time matching, clearly marked as an estimate</li><li>High confidence when one article carried the ASIN; lower when several did</li><li>Never reads your Amazon login; CSV only</li></ul></div>
+    <div class="mock"><div class="mh"><div class="dots"><i></i><i></i><i></i></div>Reconstruction · August 2026</div><div class="mb">
+      <div class="flow"><div class="box"><b>earnings-aug.csv</b><br><span class="muted small">1,412 ordered items</span></div><div class="arr">→</div><div class="box"><b>Click ledger</b><br><span class="muted small">28,640 clicks, by tag + time</span></div><div class="arr">→</div><div class="box"><b>Per-article estimate</b><br><span class="muted small">with confidence</span></div></div>
+      <div class="tblwrap" style="margin-top:14px"><table class="tbl"><thead><tr><th>Article</th><th>Matched</th><th>Est. commission</th><th>Confidence</th></tr></thead><tbody>
+        <tr><td class="mono small">/best-backpacking-tents-2026</td><td class="mono">212 orders</td><td class="mono">$486</td><td><span class="pill g">High</span></td></tr>
+        <tr><td class="mono small">/ultralight-backpack-guide</td><td class="mono">140 orders</td><td class="mono">$338</td><td><span class="pill g">High</span></td></tr>
+        <tr><td class="mono small">/headlamps-under-50</td><td class="mono">96 orders</td><td class="mono">$121</td><td><span class="pill w">Medium</span></td></tr>
+        <tr><td class="mono small">/gifts-for-hikers</td><td class="mono">44 orders</td><td class="mono">$79</td><td><span class="pill m">Low</span></td></tr>
+      </tbody></table></div>
+      <p class="tiny muted" style="margin:10px 0 0"><b>Estimated by click-time matching.</b> Amazon does not expose the referring page; these figures are our reconstruction, not Amazon's report.</p>
+    </div></div>
+  </div>
+</div></section>
+
+<section class="sec alt" id="compare"><div class="wrap">
+  <h2>How it compares</h2><p class="lead">Competitor prices from their public pricing pages, 2026. Feature reads are ours and may be out of date.</p>
+  <div class="tblwrap" style="margin-top:28px"><table class="cmp">
+    <thead><tr><th></th><th class="us">LinkLedger</th><th>Lasso</th><th>AMZ Watcher</th><th>ThirstyAffiliates / Pretty Links</th></tr></thead>
+    <tbody>
+      <tr><td>Price</td><td class="us"><b>Free · $15 · $29</b>/mo</td><td>Free · $19 · $29 · $59/mo</td><td>Behind signup</td><td>Cheaper, WordPress-only plugins</td></tr>
+      <tr><td>Works outside WordPress</td><td class="us y">Yes, one snippet</td><td class="y">Yes</td><td class="y">Yes</td><td class="n">WordPress only</td></tr>
+      <tr><td>Per-page × per-link click ledger</td><td class="us y">Yes</td><td class="n">Partial</td><td class="n">—</td><td class="n">Per link</td></tr>
+      <tr><td>Broken / out-of-stock checks</td><td class="us y">Daily</td><td class="y">Yes</td><td class="y">Yes</td><td class="n">—</td></tr>
+      <tr><td>Geo-routing by storefront</td><td class="us y">Yes, per link log</td><td class="y">Yes</td><td class="n">—</td><td class="n">Add-on</td></tr>
+      <tr><td>Earnings CSV reconstruction</td><td class="us y">Yes, marked estimated</td><td class="n">—</td><td class="n">—</td><td class="n">—</td></tr>
+      <tr><td>Social proof they claim</td><td class="us n">None yet</td><td>"30,000+ creators"</td><td>"1000+ affiliates"</td><td>—</td></tr>
+    </tbody></table></div>
+  <p class="tiny muted" style="margin-top:12px">Competitor prices and features from their public pages, September 2026. ThirstyAffiliates and Pretty Links are WordPress plugins priced below the SaaS tools. Check their current pages before deciding.</p>
+</div></section>
+
+<section class="sec" id="pricing"><div class="wrap">
+  <div class="row between wrapg"><div><h2>Pricing</h2><p class="lead">Start free. Upgrade when you outgrow 100 links.</p></div>
+    <div class="ptoggle"><div class="seg"><button id="pmM" class="on" onclick="setAnnual(false)">Monthly</button><button id="pmA" onclick="setAnnual(true)">Annual −20%</button></div><div class="seg"><button id="pcU" class="on" onclick="setCur('USD')">USD</button><button id="pcG" onclick="setCur('GBP')">GBP</button></div></div></div>
+  <div class="plans" id="plans"></div>
+  <p class="small muted" style="margin-top:14px">Prices exclude VAT where applicable. Annual billed up front.</p>
+</div></section>
+
+<section class="sec" id="faq"><div class="wrap">
+  <h2>Questions</h2>
+  <div class="faq" style="margin-top:22px">
+    <details><summary>Is cloaking affiliate links allowed by Amazon?</summary><div class="a">Our reading of the Associates Operating Agreement: links must not mislead about where they go, your affiliate relationship must be clearly disclosed, and the tag must reach Amazon intact. LinkLedger short links redirect straight to the Amazon product page with your tag, never strip or swap tags, and we show the destination on hover. Many publishers use short links this way, but this is our reading and not legal advice; read the current agreement and decide for your own site.</div></details>
+    <details><summary>How does the earnings reconstruction work, and how accurate is it?</summary><div class="a">You upload the earnings CSV Amazon still exports. For each ordered item we look for clicks on that ASIN, with the same tag and storefront, in the 24 hours before the order date. If one article carried all those clicks the row is High confidence; if several did, we split by click share and mark it Medium or Low. It is an estimate. Amazon does not expose the referring page.</div></details>
+    <details><summary>Does it work without WordPress?</summary><div class="a">Yes. One script tag works on any CMS, static site or Shopify/Webflow theme. The WordPress plugin adds auto-linking and an editor sidebar, but the ledger is the same.</div></details>
+    <details><summary>What counts as a link?</summary><div class="a">One short link pointing at one product. If the same product appears in five articles, that is one link with five pages in the ledger.</div></details>
+    <details><summary>Will short links slow my site down?</summary><div class="a">The redirect is a single 302 served from the edge, typically under 40 ms. The snippet is 3 KB and loads asynchronously.</div></details>
+    <details><summary>Can I export my data or leave?</summary><div class="a">Yes. CSV export of the ledger and health history on every plan, including Free. If you cancel, short links keep redirecting for 90 days so you can swap them out.</div></details>
+  </div>
+</div></section>
+
+<section class="final"><div class="wrap"><h2>Get your attribution back.</h2><p>Scan your site free, then install the snippet in an afternoon.</p><button class="btn pri lg" onclick="setView('app')">Start free</button></div></section>
+<footer><div class="wrap"><div class="cols">
+  <div><div class="logo" style="color:#fff"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.5 1.5"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"/></svg></i>LinkLedger</div><p style="margin-top:10px;max-width:260px">Affiliate link attribution and link health for Amazon-heavy publishers.</p></div>
+  <div><h4>Product</h4><ul><li><a href="#product">Ledger</a></li><li><a href="#health">Link health</a></li><li><a href="#recon">Reconstruction</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+  <div><h4>Install</h4><ul><li><a href="#">Snippet</a></li><li><a href="#">WordPress plugin</a></li><li><a href="#">Shopify</a></li><li><a href="#">Webflow</a></li></ul></div>
+  <div><h4>Resources</h4><ul><li><a href="#faq">Docs</a></li><li><a href="#">Changelog</a></li><li><a href="#">Status</a></li><li><a href="#">API</a></li></ul></div>
+  <div><h4>Company</h4><ul><li><a href="#">About</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#">Contact</a></li></ul></div>
+</div><div class="bottom"><span>© 2026 LinkLedger. Not affiliated with Amazon.</span><span>Amazon and Associates are trademarks of their owner.</span></div></div></footer>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="app" hidden>
+  <aside class="side">
+    <a class="logo" href="#site" onclick="setView('site');return false"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.5 1.5"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"/></svg></i>LinkLedger</a>
+    <nav id="snav" aria-label="App navigation"></nav>
+    <button class="wsw" id="wsw" onclick="switchWs()" aria-label="Switch workspace"></button>
+  </aside>
+  <main class="main">
+    <div class="top"><div><h2 id="ptitle"></h2><div class="sub" id="psub"></div></div><div class="tools" id="ptools"></div></div>
+    <div id="main"></div>
+  </main>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeAll()"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Details"></aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="box" onclick="event.stopPropagation()"></div></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const NOW=new Date(2026,8,10,9,30);
+const S={view:'site',page:'overview',ws:0,cur:'USD',annual:false,q:'',hf:'all',sort:'clicks',dir:-1,drawer:null,pdrawer:null,replace:false,repQ:'',recheck:null,scan:'idle',cnt:null,imp:'idle',impStep:0,alts:null,geoRes:null,inst:null,dismissed:{},slugErr:'',geoErr:''};
+
+/* ---------- workspace data ---------- */
+function rng(seed){let s=seed>>>0;return()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}}
+const PRODS={
+ tb:["Ridgeline 2P Tent","Summit Trekking Poles","Alpen 65L Backpack","Northwind Down Jacket","Cascade Water Filter","Ember Titanium Stove","Trailhead Merino Socks","Beacon 400 Headlamp","Glacier Insulated Bottle 1L","Tundra -10 Sleeping Bag","Fjell Hiking Boots","Stratus Rain Shell","Orbit Camp Chair","Pinnacle GPS Watch","Basecamp Cook Set","Nimbus Sleeping Pad","Ranger First Aid Kit","Lumen Camp Lantern","Meridian Compass","Drybag 20L Set","Kestrel Ultralight Tarp","Boreal Gaiters","Switchback Daypack 22L","Solstice Sun Hat","Granite Bear Canister","Vega Trail Runners","Timber Hatchet","Cinder Fire Starter","Aurora Camp Pillow","Pika Ultralight Spoon"],
+ kc:["Copperline 3L Stockpot","Hearth Cast Iron Skillet 26cm","Loafworks Bread Tin","Whisk & Wonder Stand Mixer","Morningtide Kettle 1.7L","Crumbworks Bench Scraper","Proofed Banneton Set","Siftmaster Flour Sieve","Slate Serving Board","Ember Dutch Oven 5L","Precision Digital Scale","Silicone Baking Mat (2)","Grainstone Pestle & Mortar","Steamline Milk Frother","Orchard Apple Corer","Rollwell Marble Rolling Pin","Tidewater Colander","Cutwell 3-Knife Set","Gloss Pastry Brush","Everwarm Oven Gloves"]};
+const ARTS={
+ tb:["best-backpacking-tents-2026","ultralight-backpack-guide","best-hiking-boots","water-filters-compared","trekking-poles-review","headlamps-under-50","sleeping-bags-for-cold-weather","camp-stoves-tested","rain-jackets-ranked","first-time-backpacking-checklist","best-gps-watches-hikers","merino-socks-review","camp-chairs-worth-carrying","sleeping-pads-compared","insulated-bottles-test","pct-gear-list","day-hike-essentials","winter-hiking-layers","best-camp-cookware","budget-backpacking-kit","hammock-vs-tent","lanterns-for-camping","first-aid-kits-hiking","gifts-for-hikers"],
+ kc:["best-stand-mixers","sourdough-starter-kit","cast-iron-skillet-guide","best-kettles-uk","bread-tins-compared","digital-scales-review","dutch-oven-buying-guide","baking-mats-tested","banneton-guide","coffee-gear-for-beginners","christmas-baking-gifts","stockpots-compared","knife-set-guide","milk-frothers-ranked","pastry-tools-essentials","kitchen-starter-kit"]};
+const STORES=[{c:'US',d:'amazon.com',f:'🇺🇸',n:'United States'},{c:'UK',d:'amazon.co.uk',f:'🇬🇧',n:'United Kingdom'},{c:'CA',d:'amazon.ca',f:'🇨🇦',n:'Canada'},{c:'DE',d:'amazon.de',f:'🇩🇪',n:'Germany'},{c:'AU',d:'amazon.com.au',f:'🇦🇺',n:'Australia'}];
+const HEALTH={ok:['OK','g'],broken:['Broken 404','r'],oos:['Out of stock','w'],redir:['Redirected','m'],wrong:['Wrong store','i']};
+const A36='abcdefghijklmnopqrstuvwxyz0123456789';
+function build(key,name,domain,cur,home,nLinks,seed,tagBase,geoOn,siteId){
+ const r=rng(seed),arts=ARTS[key],prods=PRODS[key];
+ const pages=arts.map((slug,i)=>({id:i,url:'/'+slug,pv:Math.round(1500+r()*r()*55000)}));
+ const links=[];
+ for(let i=0;i<nLinks;i++){
+  const suffix=i>=prods.length?' ('+['Large','2-pack','Blue','v2'][i%4]+')':'';
+  const np=1+Math.floor(r()*3),pg=[];while(pg.length<np){const x=Math.floor(r()*pages.length);if(!pg.includes(x))pg.push(x)}
+  const base=Math.round(15+Math.pow(r(),2.2)*1400);
+  const spark=Array.from({length:28},(_,d)=>Math.max(0,Math.round(base/28*(.55+r()*.9)*(d>20?1.15:1))));
+  const clicks=spark.reduce((a,b)=>a+b,0);
+  let slug='';for(let k=0;k<4;k++)slug+=A36[Math.floor(r()*36)];
+  let asin='B0';for(let k=0;k<8;k++)asin+=A36[Math.floor(r()*36)].toUpperCase();
+  const gh=home==='US'?[.62,.18,.09,.06,.05]:[.14,.68,.05,.08,.05];
+  const geo=gh.map(g=>Math.max(0,g+(r()-.5)*.08));const gs=geo.reduce((a,b)=>a+b,0);
+  const health=[0,7,19,33,47].includes(i)?'broken':[2,9,25,41].includes(i)?'oos':[4,12,29,38,52].includes(i)?'wrong':[5,15,31].includes(i)?'redir':'ok';
+  links.push({id:i,slug,name:prods[i%prods.length]+suffix,asin,pages:pg,clicks,delta:Math.round(-35+r()*80),health,checked:new Date(NOW-(1+r()*30)*36e5),spark,epc:.03+r()*.11,geo:geo.map(g=>g/gs),chain:health==='redir'?3:1});
+ }
+ const tags={};STORES.forEach((s,i)=>tags[s.c]=tagBase[i]);
+ return {key,name,domain,cur,home,pages,links,tags,geo:Object.assign({},geoOn),siteId,fixedWrong:0,lastScan:'6 hours ago',pricesLive:0};
+}
+const WS=[
+ build('tb','Trailbound Outdoors','trailbound.co','USD','US',60,20260910,['trailbound-20','trailbound-21','trailboundca-20','trailbound0e-21','trailbound05-22'],{US:true,UK:true,CA:false,DE:false,AU:false},'tb_8f3a'),
+ build('kc','Kettle & Crumb','kettleandcrumb.co.uk','GBP','UK',38,4471,['kettlecrumb-20','kettlecrumb-21','kettlecrumbca-20','kettlecrumb0e-21','kettlecrumb05-22'],{US:true,UK:true,CA:false,DE:false,AU:false},'kc_2d17')];
+const ws=()=>WS[S.ws];
+const pageStats=()=>{const w=ws();return w.pages.map(p=>{const ls=w.links.filter(l=>l.pages.includes(p.id));let clicks=0,est=0,excl=0;ls.forEach(l=>{const c=l.clicks/l.pages.length;clicks+=c;est+=c*l.epc;if(l.pages.length===1)excl+=c});const top=ls.slice().sort((a,b)=>b.clicks/b.pages.length-a.clicks/a.pages.length)[0];return{...p,links:ls,clicks:Math.round(clicks),est,ctr:clicks/p.pv*1000,top,excl:clicks?excl/clicks:0}})};
+const issues=()=>ws().links.filter(l=>l.health!=='ok');
+
+/* ---------- formatting ---------- */
+const sym=()=>ws().cur==='GBP'?'£':'$';
+const money=(v,d=2)=>sym()+v.toFixed(d).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const num=v=>Math.round(v).toLocaleString('en-US');
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fmtDate(d,t){const s=ws().cur==='GBP'?`${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`:`${MON[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;return t?s+', '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'):s}
+const hp=h=>`<span class="pill ${HEALTH[h][1]}">${HEALTH[h][0]}</span>`;
+const dlt=d=>`<span class="${d>=0?'up':'dn'} mono small">${d>=0?'+':''}${d}%</span>`;
+function spark(arr,w=160,h=36){const m=Math.max(...arr,1);const pts=arr.map((v,i)=>`${(i/(arr.length-1)*w).toFixed(1)},${(h-2-v/m*(h-4)).toFixed(1)}`).join(' ');return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/></svg>`}
+function bars(arr,labels,fmt){const m=Math.max(...arr,1),n=arr.length,W=600,H=180,bw=W/n;return `<svg class="chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="Bar chart">${arr.map((v,i)=>`<rect x="${(i*bw+bw*.15).toFixed(1)}" y="${(H-24-v/m*(H-40)).toFixed(1)}" width="${(bw*.7).toFixed(1)}" height="${(v/m*(H-40)).toFixed(1)}" rx="3" fill="var(--accent)" opacity="${.55+.45*(i/n)}"><title>${labels[i]}: ${fmt(v)}</title></rect>`).join('')}${labels.map((l,i)=>(n>12&&i%7!==0&&i!==n-1)?'':`<text x="${(i*bw+bw/2).toFixed(1)}" y="${H-8}" font-size="10" text-anchor="middle" fill="#6B7189">${l}</text>`).join('')}</svg>`}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2200)}
+
+/* ---------- view / routing ---------- */
+function setView(v,page){S.view=v;if(page)S.page=page;closeAll();const h=v==='app'?'#app':'#site';try{if(location.hash!==h)history.pushState(null,'',h)}catch(e){}render();window.scrollTo(0,0)}
+function jump(id){if(S.view!=='site'){setView('site')}const el=$(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})}
+window.addEventListener('hashchange',()=>{const v=location.hash==='#app'?'app':'site';if(v!==S.view){S.view=v;render()}});
+function go(p){S.page=p;S.q='';S.hf='all';closeAll();render()}
+function switchWs(){S.ws=(S.ws+1)%WS.length;S.imp='idle';S.scan='idle';S.geoRes=null;S.inst=null;closeAll();render();toast('Switched to '+ws().name)}
+function closeAll(){S.drawer=null;S.pdrawer=null;S.replace=false;S.recheck=null;S.slugErr='';$('overlay').classList.remove('on');$('drawer').classList.remove('on');$('modal').classList.remove('on')}
+function openModal(){$('overlay').classList.add('on');$('modal').classList.add('on')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+
+/* ---------- pricing ---------- */
+const TIERS=[{n:'Free',p:0,d:'Try the ledger on one site.',f:['1 site','100 links','Weekly health check','Short links + click ledger','CSV export']},{n:'Creator',p:15,hi:true,d:'For one publisher with a few sites.',f:['3 sites','5,000 links','Daily health checks','Geo-routing, 5 storefronts','Full page × link ledger','Email + Slack alerts']},{n:'Portfolio',p:29,d:'For portfolios and agencies.',f:['Unlimited sites','50,000 links','Daily checks + on-demand scans','Earnings CSV reconstruction','API access','Priority support']}];
+function price(p){let v=p;if(S.cur==='GBP')v=Math.round(v*.8);if(S.annual)v=Math.round(v*.8);return v}
+function renderPlans(){const c=S.cur==='GBP'?'£':'$';$('plans').innerHTML=TIERS.map(t=>`<div class="plan ${t.hi?'hi':''}">${t.hi?'<span class="pill a badge">Most popular</span>':''}<div><h3>${t.n}</h3><p class="muted small" style="margin:4px 0 0">${t.d}</p></div><div class="price">${c}${price(t.p)}<span>/mo${S.annual&&t.p?', billed annually':''}</span></div><ul>${t.f.map(f=>`<li>${f}</li>`).join('')}</ul><button class="btn ${t.hi?'pri':''}" style="margin-top:auto" onclick="setView('app')">${t.p?'Start 14-day trial':'Start free'}</button></div>`).join('');
+ $('pmM').classList.toggle('on',!S.annual);$('pmA').classList.toggle('on',S.annual);$('pcU').classList.toggle('on',S.cur==='USD');$('pcG').classList.toggle('on',S.cur==='GBP')}
+function setAnnual(a){S.annual=a;renderPlans()}function setCur(c){S.cur=c;renderPlans()}
+
+/* ---------- landing scan ---------- */
+function startScan(e){e.preventDefault();let d=$('scanDomain').value.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/\/.*$/,'');const err=$('scanErr');if(!/^(?!-)[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(d)){err.textContent='Enter a domain like trailbound.co';err.hidden=false;return}err.hidden=true;
+ $('scanForm').hidden=true;$('scanRun').hidden=false;const st=[$('st0'),$('st1'),$('st2')];st.forEach(s=>s.className='step');const bar=$('scanBar');const t0=Date.now(),tot=3400;
+ const tick=setInterval(()=>{const t=Date.now()-t0;bar.style.width=Math.min(100,t/tot*100)+'%';if(t<1200){st[0].className='step on';$('stPages').textContent=Math.min(214,Math.round(214*t/1200))}else if(t<2600){st[0].className='step done';st[0].querySelector('.dot').textContent='✓';$('stPages').textContent='214';st[1].className='step on';$('stLinks').textContent=num(Math.min(1180,Math.round(1180*(t-1200)/1400)))}else if(t<tot){st[1].className='step done';st[1].querySelector('.dot').textContent='✓';$('stLinks').textContent='1,180';st[2].className='step on'}else{clearInterval(tick);$('scanRun').hidden=true;$('scanRes').hidden=false;$('scanHead').textContent='Example site · 1,180 links'}},60)}
+
+/* ---------- app: sidebar + header ---------- */
+const ICO={overview:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',links:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.5 1.5"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"/>',pages:'<path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/>',health:'<path d="M3 12h4l2-6 4 12 2-6h6"/>',earnings:'<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5h3.5a1.75 1.75 0 0 1 0 3.5h-2a1.75 1.75 0 0 0 0 3.5h4"/>',geo:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',install:'<path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>'};
+const NAV=[['overview','Overview'],['links','Links'],['pages','Pages'],['health','Health'],['earnings','Earnings'],['geo','Geo-routing'],['install','Install']];
+function renderSide(){const w=ws();const cnt={links:w.links.length,pages:w.pages.length,health:issues().length,geo:Object.values(w.geo).filter(Boolean).length};
+ $('snav').innerHTML=NAV.map(([k,l])=>`<button class="${S.page===k?'on':''}" onclick="go('${k}')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICO[k]}</svg>${l}${cnt[k]!=null?`<span class="cnt ${k==='health'&&cnt[k]?'bad':''}">${cnt[k]}</span>`:''}</button>`).join('');
+ $('wsw').innerHTML=`<span class="av" style="background:${S.ws?'#2E7D6B':'var(--accent)'}">${w.name[0]}</span><div><b>${esc(w.name)}</b><span>${w.domain} · ${w.cur}</span></div><span class="muted" style="margin-left:auto">⇅</span>`}
+function render(){$('site').hidden=S.view!=='site';$('app').hidden=S.view!=='app';$('swSite').classList.toggle('on',S.view==='site');$('swApp').classList.toggle('on',S.view==='app');
+ if(S.view==='site'){renderPlans();return}
+ renderSide();const P=PAGES[S.page];$('ptitle').textContent=P.t;$('psub').innerHTML=P.s();$('ptools').innerHTML=(P.tools?P.tools():'');$('main').innerHTML=P.b()}
+
+/* ---------- pages ---------- */
+const PAGES={};
+PAGES.overview={t:'Overview',s:()=>`${ws().domain} · last 28 days · ${fmtDate(NOW)}`,tools:()=>`<button class="btn sm" onclick="go('health')">Run health scan</button>`,b:()=>{const w=ws(),L=w.links,P=pageStats();const clicks=L.reduce((a,l)=>a+l.clicks,0),est=L.reduce((a,l)=>a+l.clicks*l.epc,0);const days=Array.from({length:28},(_,d)=>L.reduce((a,l)=>a+l.spark[d],0));const lab=days.map((_,i)=>{const d=new Date(NOW-(27-i)*864e5);return MON[d.getMonth()]+' '+d.getDate()});
+ const al=L.filter(l=>l.health!=='ok'&&!S.dismissed[w.key+l.id]).sort((a,b)=>b.clicks-a.clicks).slice(0,6);
+ return `<div class="kpis">
+ <div class="kpi"><div class="l">Clicks · 28d</div><div class="v">${num(clicks)}</div><div class="d up">+8.4% vs prior 28d</div></div>
+ <div class="kpi"><div class="l">Pages with clicks</div><div class="v">${P.filter(p=>p.clicks>0).length}</div><div class="d muted">of ${P.length} tracked</div></div>
+ <div class="kpi"><div class="l">Broken links</div><div class="v" style="color:${L.filter(l=>l.health==='broken').length?'var(--bad)':'inherit'}">${L.filter(l=>l.health==='broken').length}</div><div class="d muted">404 on product page</div></div>
+ <div class="kpi"><div class="l">Out of stock</div><div class="v" style="color:${L.filter(l=>l.health==='oos').length?'var(--warn)':'inherit'}">${L.filter(l=>l.health==='oos').length}</div><div class="d muted">listing live, no stock</div></div>
+ <div class="kpi"><div class="l">Est. earnings · 28d <span class="pill m">estimate</span></div><div class="v">${money(est,0)}</div><div class="d muted">clicks × your EPC</div></div>
+ <div class="kpi"><div class="l">Wrong-store clicks fixed</div><div class="v">${num(w.fixedWrong)}</div><div class="d muted">${w.fixedWrong?'rerouted this session':'enable geo-routing in Health'}</div></div></div>
+ <div class="g2"><div class="card"><h3>Clicks per day · 28 days</h3>${bars(days,lab,v=>num(v)+' clicks')}</div>
+ <div class="card"><h3>Top earning articles <span class="pill m">est.</span></h3><div class="list">${P.slice().sort((a,b)=>b.est-a.est).slice(0,6).map(p=>`<div class="it"><span class="mono small grow" style="overflow:hidden;text-overflow:ellipsis">${p.url}</span><span class="mono">${money(p.est)}</span><button class="btn sm ghost" onclick="openPage(${p.id})">View</button></div>`).join('')}</div></div></div>
+ <div class="card" style="margin-top:16px"><h3>Alerts</h3>${al.length?`<div class="list">${al.map(l=>`<div class="it">${hp(l.health)}<div class="grow"><b>${esc(l.name)}</b> <span class="muted small mono">${l.asin}</span><div class="small muted">on ${l.pages.map(i=>w.pages[i].url).join(', ')} · ${num(l.clicks)} clicks / 28d</div></div><button class="btn sm" onclick="openLink(${l.id})">Open</button><button class="btn sm ghost" onclick="dismiss(${l.id})">Dismiss</button></div>`).join('')}</div>`:`<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><b>All clear</b>No open alerts on ${w.domain}. The next daily check runs at 06:00.</div>`}</div>`}};
+function dismiss(id){S.dismissed[ws().key+id]=true;render();toast('Alert dismissed')}
+
+PAGES.links={t:'Links',s:()=>`${ws().links.length} short links · ${issues().length} with issues`,tools:()=>`<button class="btn sm" onclick="toast('Exported links.csv (sample)')">Export CSV</button><button class="btn sm pri" onclick="toast('Adding links by hand is coming soon')">New link</button>`,b:()=>`<div class="searchbar"><input id="lq" placeholder="Search product, ASIN, slug or page" value="${esc(S.q)}" oninput="S.q=this.value;$('lt').innerHTML=linksTable()" aria-label="Search links"><select aria-label="Health filter" onchange="S.hf=this.value;$('lt').innerHTML=linksTable()">${['all','ok','broken','oos','redir','wrong'].map(h=>`<option value="${h}" ${S.hf===h?'selected':''}>${h==='all'?'All health':HEALTH[h][0]}</option>`).join('')}</select><span class="small muted" id="lcount"></span></div><div class="card" style="padding:0"><div class="tblwrap" id="lt">${linksTable()}</div></div>`};
+function sortBy(k){if(S.sort===k)S.dir*=-1;else{S.sort=k;S.dir=k==='name'?1:-1}$('lt').innerHTML=linksTable()}
+function linksTable(){const w=ws(),q=S.q.trim().toLowerCase();let L=w.links.filter(l=>(S.hf==='all'||l.health===S.hf)&&(!q||l.name.toLowerCase().includes(q)||l.asin.toLowerCase().includes(q)||l.slug.includes(q)||l.pages.some(i=>w.pages[i].url.includes(q))));
+ const key={clicks:l=>l.clicks,delta:l=>l.delta,name:l=>l.name,health:l=>l.health,checked:l=>l.checked}[S.sort];L.sort((a,b)=>(key(a)>key(b)?1:key(a)<key(b)?-1:0)*S.dir);
+ setTimeout(()=>{const c=$('lcount');if(c)c.textContent=L.length+' of '+w.links.length},0);
+ if(!L.length)return `<div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><b>No links match</b>Try a different search or clear the health filter.</div>`;
+ const th=(k,l)=>`<th class="sort" onclick="sortBy('${k}')">${l}${S.sort===k?(S.dir>0?' ↑':' ↓'):''}</th>`;
+ return `<table class="tbl hover"><thead><tr><th>Short link</th>${th('name','Product')}<th>Used on</th>${th('clicks','Clicks 28d')}${th('delta','Δ')}${th('health','Health')}${th('checked','Last checked')}</tr></thead><tbody>${L.map(l=>`<tr onclick="openLink(${l.id})"><td><span class="tag">ll.ink/${l.slug}</span></td><td><b>${esc(l.name)}</b><div class="tiny muted mono">${l.asin}</div></td><td class="small">${l.pages.length===1?`<span class="mono">${w.pages[l.pages[0]].url}</span>`:`<span class="mono">${w.pages[l.pages[0]].url}</span> <span class="pill m">+${l.pages.length-1}</span>`}</td><td class="mono">${num(l.clicks)}</td><td>${dlt(l.delta)}</td><td>${hp(l.health)}</td><td class="small muted">${fmtDate(l.checked,true)}</td></tr>`).join('')}</tbody></table>`}
+
+PAGES.pages={t:'Pages',s:()=>`${ws().pages.length} articles with affiliate links · pageviews come from the LinkLedger snippet`,tools:()=>`<button class="btn sm" onclick="toast('Exported pages.csv (sample)')">Export CSV</button>`,b:()=>{const P=pageStats().sort((a,b)=>b.clicks-a.clicks);return `<div class="card" style="padding:0"><div class="tblwrap"><table class="tbl hover"><thead><tr><th>URL</th><th>Links</th><th>Clicks 28d</th><th>CTR <span class="tiny" title="Clicks per 1,000 pageviews">/1k pv</span></th><th>Est. earnings</th><th>Top link</th></tr></thead><tbody>${P.map(p=>`<tr onclick="openPage(${p.id})"><td class="mono small">${p.url}</td><td class="mono">${p.links.length}</td><td class="mono">${num(p.clicks)}</td><td class="mono">${p.ctr.toFixed(1)}</td><td class="mono">${money(p.est)} <span class="pill m">est.</span></td><td class="small">${p.top?esc(p.top.name):'—'}</td></tr>`).join('')}</tbody></table></div></div><p class="tiny muted" style="margin-top:10px">CTR = affiliate clicks per 1,000 pageviews. Pageviews are counted by the LinkLedger snippet, not by your analytics tool, so they can differ slightly.</p>`}};
+
+PAGES.health={t:'Link health',s:()=>`${issues().length} open issues · last scan ${ws().lastScan}`,b:()=>{const w=ws(),L=w.links;const g=h=>L.filter(l=>l.health===h).sort((a,b)=>b.clicks-a.clicks);const c=S.cnt;
+ const panel=`<div class="card" style="margin-bottom:18px"><div class="row between wrapg"><div><h3 style="margin:0">Scan ${w.domain}</h3><div class="small muted">Follows every short link to its product page on each enabled storefront.</div></div><button class="btn pri" onclick="runScan()" ${S.scan==='running'?'disabled':''}>${S.scan==='running'?'Scanning…':S.scan==='done'?'Run again':'Run scan'}</button></div>
+ ${S.scan!=='idle'?`<div class="prog" style="margin-top:14px"><i style="width:${c.p}%"></i></div><div class="counter"><div><b>${num(c.pages)}</b><span>pages crawled</span></div><div><b>${num(c.links)}</b><span>links checked</span></div><div><b>${c.issues}</b><span>issues found</span></div><div><b>${c.stores}</b><span>storefronts</span></div></div>`:''}</div>`;
+ if(S.scan==='running')return panel;
+ const grp=(h,title,hint,act)=>{const ls=g(h);return `<div class="grp"><div class="gh">${hp(h)}<h3>${title}</h3><span class="muted small">${ls.length} · ${hint}</span>${act||''}</div><div class="card" style="padding:0">${ls.length?`<div class="tblwrap"><table class="tbl"><tbody>${ls.map(l=>`<tr><td><b>${esc(l.name)}</b><div class="tiny muted mono">${l.asin} · ll.ink/${l.slug}</div></td><td class="small mono">${l.pages.map(i=>w.pages[i].url).join('<br>')}</td><td class="mono">${num(l.clicks)} clicks</td><td style="text-align:right">${h==='broken'?`<button class="btn sm pri" onclick="openLink(${l.id},true)">Replace</button>`:h==='oos'?`<button class="btn sm" onclick="S.alts=S.alts===${l.id}?null:${l.id};render()">Suggest alternatives</button>`:h==='redir'?`<button class="btn sm" onclick="fixRedir(${l.id})">Point at final URL</button>`:`<span class="tiny muted">${l.pages.length} page${l.pages.length>1?'s':''} · ${Math.round((1-l.geo[STORES.findIndex(s=>s.c===w.home)])*100)}% non-${w.home} clicks</span>`}</td></tr>${S.alts===l.id&&h==='oos'?`<tr><td colspan="4" style="background:var(--surface-2)">${alts(l).map(a=>`<div class="altrow"><b>${esc(a.n)}</b><span class="muted mono small">${a.a}</span><span class="pill g">In stock</span><span class="mono small">${money(a.p)}</span><button class="btn sm pri" style="margin-left:auto" onclick="useAlt(${l.id},'${esc(a.n)}','${a.a}')">Use this</button></div>`).join('')}</td></tr>`:''}`).join('')}</tbody></table></div>`:`<div class="empty" style="padding:24px"><b>Nothing here</b>No ${title.toLowerCase()} in the last scan.</div>`}</div></div>`};
+ const wrongStores=[...new Set(g('wrong').flatMap(l=>STORES.filter((s,i)=>s.c!==w.home&&l.geo[i]>.04&&!w.geo[s.c]).map(s=>s.c)))];
+ return panel+grp('broken','Broken','product page returns 404')+grp('oos','Out of stock','listing is live but unavailable')+grp('wrong','Wrong store','visitors from other countries sent to '+STORES.find(s=>s.c===w.home).d,g('wrong').length?`<button class="btn sm pri" style="margin-left:auto" onclick="fixWrong()">Enable geo-routing${wrongStores.length?' for '+wrongStores.join(', '):''}</button>`:'')+grp('redir','Redirect chains','2+ hops before the product page')}};
+function runScan(){S.scan='running';S.cnt={p:0,pages:0,links:0,issues:0,stores:0};const w=ws(),n=issues().length,t0=Date.now();render();const iv=setInterval(()=>{const t=Math.min(1,(Date.now()-t0)/4000),c=S.cnt;c.p=t*100;c.pages=Math.round(w.pages.length*Math.min(1,t*2));c.links=Math.round(w.links.length*Math.max(0,Math.min(1,(t-.3)/.6)));c.issues=Math.round(n*Math.max(0,Math.min(1,(t-.4)/.55)));c.stores=Math.min(Object.values(w.geo).filter(Boolean).length,Math.floor(t*6));if(t>=1){clearInterval(iv);S.scan='done';w.lastScan='just now';w.links.forEach(l=>l.checked=new Date(NOW));toast(`Scan complete · ${n} issue${n===1?'':'s'}`)}render()},120)}
+function alts(l){const P=PRODS[ws().key],base=l.name.replace(/\s*\(.*\)$/,'');const r=rng(l.id*7+3);return [base+' (2026 model)',base+' Lite',P[(l.id+5)%P.length]].map((n,i)=>({n,a:'B0'+Array.from({length:8},()=>A36[Math.floor(r()*36)].toUpperCase()).join(''),p:Math.round(19+r()*140)+.99}))}
+function useAlt(id,n,a){replaceWith(id,n,a);S.alts=null;render()}
+function replaceWith(id,n,a){const l=ws().links.find(x=>x.id===id);l.name=n;l.asin=a;l.health='ok';l.chain=1;l.checked=new Date(NOW);toast('Replaced with '+n+' · short link updated everywhere')}
+function fixRedir(id){const l=ws().links.find(x=>x.id===id);l.health='ok';l.chain=1;render();toast('ll.ink/'+l.slug+' now points at the final URL')}
+function fixWrong(){const w=ws();let n=0;w.links.filter(l=>l.health==='wrong').forEach(l=>{STORES.forEach((s,i)=>{if(s.c!==w.home&&l.geo[i]>.04)w.geo[s.c]=true});n+=Math.round(l.clicks*(1-l.geo[STORES.findIndex(s=>s.c===w.home)]));l.health='ok'});w.fixedWrong+=n;render();toast(`Geo-routing enabled · ${num(n)} clicks/28d now reach the right store`)}
+
+PAGES.earnings={t:'Earnings',s:()=>`Reconstructed from the Amazon earnings CSV · <b>estimated by click-time matching</b>`,tools:()=>S.imp==='done'?`<button class="btn sm" onclick="S.imp='idle';render()">Clear import</button>`:'',b:()=>{const P=pageStats(),tot=P.reduce((a,p)=>a+p.est,0);const months=['Apr','May','Jun','Jul','Aug','Sep'],mv=[.62,.71,.66,.8,.93,.36].map(f=>tot*f);
+ const chart=`<div class="card"><h3>Estimated commission by month <span class="pill m">estimate</span></h3>${bars(mv,months,v=>money(v,0))}<p class="tiny muted" style="margin:8px 0 0">September is month-to-date. Amounts are clicks × your EPC until a CSV is imported for that month.</p></div>`;
+ if(S.imp==='idle')return `<div class="drop" onclick="importCsv()" role="button" tabindex="0" onkeydown="if(event.key==='Enter')importCsv()"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg><h3 style="margin:8px 0 4px">Import Amazon earnings report</h3><p class="muted small" style="margin:0">Drop the CSV from Associates Central → Reports → Earnings, or click to choose. We never ask for your Amazon login.</p></div><div style="margin-top:16px">${chart}</div>`;
+ if(S.imp==='running'){const steps=['Reading earnings-aug-2026.csv (1,412 ordered items)','Matching each order to clicks in the 24h before it, by tag and storefront','Splitting shared ASINs by click share and scoring confidence'];return `<div class="card"><div class="steps">${steps.map((s,i)=>`<div class="step ${i<S.impStep?'done':i===S.impStep?'on':''}"><span class="dot">${i<S.impStep?'✓':i+1}</span><span>${s}</span></div>`).join('')}</div><div class="prog" style="margin-top:14px"><i style="width:${(S.impStep+.5)/3*100}%"></i></div></div>`}
+ const rows=P.slice().sort((a,b)=>b.est-a.est);const conf=p=>p.excl>.7?['High','g']:p.excl>.4?['Medium','w']:['Low','m'];
+ return `<div class="card" style="margin-bottom:16px;background:var(--info-soft);border-color:transparent;color:var(--info)"><b>Estimated by click-time matching.</b> earnings-aug-2026.csv · 1,412 ordered items · 1,296 matched to a logged click (92%). Amazon does not expose the referring page, so these are our estimates, not Amazon's report.</div>
+ <div class="card" style="padding:0;margin-bottom:16px"><div class="tblwrap"><table class="tbl"><thead><tr><th>Article</th><th>Clicks</th><th>Matched orders</th><th>Est. commission</th><th>Confidence</th></tr></thead><tbody>${rows.map(p=>{const c=conf(p);return `<tr><td class="mono small">${p.url}</td><td class="mono">${num(p.clicks)}</td><td class="mono">${Math.round(p.clicks*.074)}</td><td class="mono">${money(p.est*1.08)}</td><td><span class="pill ${c[1]}">${c[0]}</span></td></tr>`}).join('')}</tbody></table></div></div>
+ <p class="tiny muted" style="margin:0 0 16px">High = one article carried every matched click for the ASIN. Medium = split by click share across 2–3 articles. Low = 4+ articles or clicks outside the 24h window.</p>${chart}`}};
+function importCsv(){S.imp='running';S.impStep=0;render();toast('Selected earnings-aug-2026.csv (sample)');const iv=setInterval(()=>{S.impStep++;if(S.impStep>=3){clearInterval(iv);S.imp='done';toast('Matched 1,296 of 1,412 orders')}render()},800)}
+
+PAGES.geo={t:'Geo-routing',s:()=>`Send each click to the visitor's storefront with the tag you registered there`,b:()=>{const w=ws(),L=w.links;const share=STORES.map((s,i)=>L.reduce((a,l)=>a+l.clicks*l.geo[i],0));const tot=share.reduce((a,b)=>a+b,0);
+ return `<div class="card" style="padding:0;margin-bottom:16px"><div class="tblwrap"><table class="tbl"><thead><tr><th>Storefront</th><th>Tag</th><th>Visitor clicks 28d</th><th>Routing</th><th>Status</th></tr></thead><tbody>${STORES.map((s,i)=>`<tr><td><span style="font-size:18px;margin-right:8px">${s.f}</span><b>${s.d}</b><div class="tiny muted">${s.n}${s.c===w.home?' · home store':''}</div></td><td><input class="mono" style="padding:6px 9px;border:1px solid var(--line-strong);border-radius:8px;font-size:12.5px;width:170px" value="${w.tags[s.c]}" aria-label="Tag for ${s.d}" onchange="ws().tags['${s.c}']=this.value.trim();toast('Tag saved for ${s.d}')"></td><td class="mono">${num(share[i])} <span class="muted small">(${Math.round(share[i]/tot*100)}%)</span></td><td><button class="sw ${w.geo[s.c]?'on':''}" role="switch" aria-checked="${w.geo[s.c]}" aria-label="Toggle routing for ${s.d}" onclick="toggleGeo('${s.c}')" ${s.c===w.home?'disabled':''}></button></td><td>${w.geo[s.c]?'<span class="pill g">Routing</span>':`<span class="pill m">Falls back to ${STORES.find(x=>x.c===w.home).d}</span>`}</td></tr>`).join('')}</tbody></table></div></div>
+ <div class="g2"><div class="card"><h3>Test a route</h3><form class="row wrapg" style="align-items:flex-end" onsubmit="geoTest(event)"><div class="field grow"><label>ASIN</label><input id="gAsin" placeholder="B0C7R1DGE2" value="${esc(L[0].asin)}"></div><div class="field"><label>Visitor country</label><select id="gC">${STORES.map(s=>`<option value="${s.c}">${s.f} ${s.n}</option>`).join('')}<option value="FR">🇫🇷 France (no storefront)</option></select></div><button class="btn pri" type="submit">Resolve</button></form>${S.geoErr?`<div class="err" style="margin-top:8px">${S.geoErr}</div>`:''}${S.geoRes?`<div style="margin-top:14px"><div class="small muted">Resolved URL</div><div class="code" style="margin-top:6px;white-space:normal;word-break:break-all">${S.geoRes.url}</div><div class="small" style="margin-top:8px">${S.geoRes.note}</div></div>`:''}</div>
+ <div class="card"><h3>How it works</h3><p class="small" style="margin:0 0 8px">The short link is a single 302. At the edge we read the visitor's country, pick the enabled storefront, and rewrite <span class="tag">/dp/ASIN?tag=…</span> with that store's tag. Disabled storefronts fall back to your home store, with the home tag intact.</p><p class="small muted" style="margin:0">Amazon's own OneLink does something similar for image and text links on the .com program; LinkLedger does it per short link and logs the country of every click, so wrong-store traffic shows up in Health.</p></div></div>`}};
+function toggleGeo(c){const w=ws();w.geo[c]=!w.geo[c];render();toast(`${STORES.find(s=>s.c===c).d} routing ${w.geo[c]?'on':'off'}`)}
+function geoTest(e){e.preventDefault();const w=ws(),a=$('gAsin').value.trim().toUpperCase(),c=$('gC').value;if(!/^B0[A-Z0-9]{8}$/.test(a)){S.geoErr='ASINs start with B0 and are 10 characters.';S.geoRes=null;render();return}S.geoErr='';const st=STORES.find(s=>s.c===c),home=STORES.find(s=>s.c===w.home);const on=st&&w.geo[c];const use=on?st:home;S.geoRes={url:`https://www.${use.d}/dp/${a}?tag=${w.tags[use.c]}`,note:on?`Routed to ${st.f} ${st.d} with tag <span class="tag">${w.tags[st.c]}</span>.`:st?`${st.d} routing is off, so this visitor falls back to ${home.d}. <a href="#" onclick="toggleGeo('${c}');return false">Enable ${st.d}</a>`:`No storefront for this country; falls back to ${home.d} with the home tag.`};render()}
+
+PAGES.install={t:'Install',s:()=>`Site ID <span class="tag">${ws().siteId}</span> · one snippet, or the WordPress plugin`,b:()=>{const w=ws();const snip=`<script async src="https://cdn.linkledger.example/ll.js"\n  data-site="${w.siteId}"\n  data-domain="${w.domain}"><\/script>`;
+ return `<div class="g2"><div class="card"><div class="row between"><h3 style="margin:0">Snippet (any CMS)</h3><button class="btn sm" onclick="copySnip()">Copy</button></div><div class="code" id="snip" style="margin-top:12px">${esc(snip).replace(/(data-\w+)=/g,'<span class="k">$1</span>=').replace(/"([^"]+)"/g,'"<span class="s">$1</span>"')}</div><p class="small muted" style="margin:10px 0 0">Paste before <span class="tag">&lt;/head&gt;</span>. The script counts pageviews, rewrites your existing Amazon links to ll.ink short links on click (the visible href stays unchanged), and logs the click with page, link and country.</p>
+ <div class="row wrapg" style="margin-top:14px"><button class="btn pri" onclick="testInstall()" ${S.inst==='running'?'disabled':''}>${S.inst==='running'?'Checking…':'Test install'}</button>${S.inst==='done'?`<span class="pill g" style="white-space:normal">Snippet detected on ${w.domain} · v1.4.2 · last ping 3s ago</span>`:S.inst==='running'?`<span class="small muted">Fetching ${w.domain} and looking for ll.js…</span>`:''}</div></div>
+ <div class="card"><h3>WordPress plugin</h3><p class="small" style="margin:0 0 10px">Same ledger, plus auto-linking of product names, an editor sidebar showing clicks per link, and health warnings in the post list.</p><div class="row wrapg"><button class="btn" onclick="toast('Downloaded linkledger.zip (sample)')">Download plugin</button><span class="small muted">Requires WP 6.4+ · connect with site ID <span class="tag">${w.siteId}</span></span></div>
+ <h3 style="margin-top:20px">Shopify / Webflow</h3><ol class="small" style="margin:0;padding-left:18px;color:var(--ink-2)"><li>Shopify: Online Store → Themes → Edit code → <span class="tag">theme.liquid</span>, paste the snippet before <span class="tag">&lt;/head&gt;</span>.</li><li>Webflow: Project settings → Custom code → Head code, paste, publish.</li><li>Click <b>Test install</b> here. Clicks appear in the ledger within a minute.</li></ol></div></div>`}};
+function copySnip(){const t=$('snip').innerText;if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast('Snippet copied'),()=>toast('Copy blocked by browser; select the text'));else toast('Select the text to copy')}
+function testInstall(){S.inst='running';render();setTimeout(()=>{S.inst='done';render();toast('Snippet detected · v1.4.2')},1600)}
+
+/* ---------- drawers ---------- */
+function openLink(id,rep){S.pdrawer=null;S.drawer=id;S.replace=!!rep;S.repQ='';S.recheck=null;S.slugErr='';renderDrawer();$('overlay').classList.add('on');$('drawer').classList.add('on');if(rep)setTimeout(()=>{const i=$('repQ');if(i)i.focus()},250)}
+function openPage(id){S.drawer=null;S.pdrawer=id;renderDrawer();$('overlay').classList.add('on');$('drawer').classList.add('on')}
+function renderDrawer(){const w=ws(),D=$('drawer');
+ if(S.pdrawer!=null){const p=pageStats().find(x=>x.id===S.pdrawer);const m=Math.max(...p.links.map(l=>l.clicks/l.pages.length),1);D.innerHTML=`<div class="dh"><div class="grow"><h3 class="mono" style="font-size:15px">${p.url}</h3><div class="small muted">${num(p.pv)} pageviews · ${num(p.clicks)} clicks · CTR ${p.ctr.toFixed(1)}/1k · ${money(p.est)} <span class="pill m">est.</span></div></div><button class="iconbtn" aria-label="Close" onclick="closeAll()">✕</button></div><div class="db"><div><h4>Links on this page · ${p.links.length}</h4><div class="bars">${p.links.slice().sort((a,b)=>b.clicks/b.pages.length-a.clicks/a.pages.length).map(l=>{const c=l.clicks/l.pages.length;return `<div class="b"><span class="t"><a href="#" onclick="openLink(${l.id});return false">${esc(l.name)}</a> ${l.health!=='ok'?hp(l.health):''}</span><span class="heat"><i style="width:${c/m*100}%"></i></span><span class="mono small" style="text-align:right">${num(c)}</span></div>`}).join('')}</div></div><p class="tiny muted" style="margin:0">Clicks for links shared across pages are split evenly across those pages.</p></div>`;return}
+ const l=w.links.find(x=>x.id===S.drawer);if(!l)return;
+ const rc=S.recheck;const res={broken:['r','Still 404 · product page not found'],oos:['w','Listing live · still out of stock'],ok:['g','200 OK · in stock · '+money(24+l.id*1.7)],wrong:['i','200 OK · storefront mismatch for non-'+w.home+' visitors'],redir:['m','Resolved via '+l.chain+' redirects · final 200']}[l.health];
+ D.innerHTML=`<div class="dh"><div class="grow"><h3>${esc(l.name)}</h3><div class="small muted mono">${l.asin} · ${STORES.find(s=>s.c===w.home).d}</div><div style="margin-top:8px">${hp(l.health)} <span class="small muted">last checked ${fmtDate(l.checked,true)}</span></div></div><button class="iconbtn" aria-label="Close" onclick="closeAll()">✕</button></div>
+ <div class="db">
+ <div><h4>Short link</h4><form class="row wrapg" onsubmit="saveSlug(event,${l.id})"><span class="mono muted">ll.ink/</span><input id="slug" class="mono" value="${l.slug}" aria-label="Slug" style="padding:7px 10px;border:1px solid var(--line-strong);border-radius:8px;width:130px"><button class="btn sm" type="submit">Save slug</button><button class="btn sm ghost" type="button" onclick="toast('Copied ll.ink/${l.slug}')">Copy</button></form>${S.slugErr?`<div class="err" style="margin-top:6px">${S.slugErr}</div>`:'<div class="tiny muted" style="margin-top:6px">3–24 chars, a–z, 0–9 and hyphens.</div>'}</div>
+ <div class="row wrapg"><button class="btn" onclick="recheck(${l.id})" ${rc&&rc.state==='running'?'disabled':''}>${rc&&rc.state==='running'?'Checking…':'Re-check now'}</button><button class="btn ${S.replace?'':'pri'}" onclick="S.replace=!S.replace;renderDrawer()">${S.replace?'Cancel replace':'Replace product'}</button></div>
+ ${rc&&rc.state==='running'?`<div class="prog"><i style="width:${rc.p}%"></i></div>`:rc&&rc.state==='done'?`<div class="card" style="padding:10px 14px;background:var(--${{g:'good',r:'bad',w:'warn',i:'info',m:'surface-2'}[res[0]]}-soft);border-color:transparent"><span class="pill ${res[0]}">Result</span> ${res[1]}</div>`.replace('var(--surface-2-soft)','var(--surface-2)'):''}
+ ${S.replace?`<div class="card" style="background:var(--surface-2);border-color:transparent"><h4>Replace with another product</h4><input id="repQ" placeholder="Search Amazon by name or ASIN" value="${esc(S.repQ)}" oninput="S.repQ=this.value;$('repRes').innerHTML=repResults(${l.id})" style="width:100%;padding:9px 12px;border:1px solid var(--line-strong);border-radius:9px"><div id="repRes">${repResults(l.id)}</div></div>`:''}
+ <div><h4>Clicks · 28 days</h4><div class="row wrapg">${spark(l.spark,220,44)}<div><div style="font-size:22px;font-weight:800;letter-spacing:-.02em">${num(l.clicks)}</div><div class="small">${dlt(l.delta)} <span class="muted">vs prior 28d · est. ${money(l.clicks*l.epc)}</span></div></div></div></div>
+ <div><h4>Per page</h4><div class="bars">${l.pages.map(i=>`<div class="b"><span class="t mono"><a href="#" onclick="openPage(${i});return false">${w.pages[i].url}</a></span><span class="heat"><i style="width:${100/l.pages.length}%"></i></span><span class="mono small" style="text-align:right">${num(l.clicks/l.pages.length)}</span></div>`).join('')}</div></div>
+ <div><h4>Visitor country</h4><div class="bars">${STORES.map((s,i)=>`<div class="b"><span class="t">${s.f} ${s.d} ${w.geo[s.c]?'<span class="pill g">routed</span>':s.c!==w.home?'<span class="pill m">→ '+STORES.find(x=>x.c===w.home).d+'</span>':''}</span><span class="heat"><i style="width:${l.geo[i]*100}%"></i></span><span class="mono small" style="text-align:right">${Math.round(l.geo[i]*100)}%</span></div>`).join('')}</div></div>
+ </div>`}
+function repResults(id){const l=ws().links.find(x=>x.id===id),q=S.repQ.trim();const cap=s=>s.replace(/\b\w/g,c=>c.toUpperCase());const r=rng(q.length*13+id);const names=q?[cap(q)+' Pro',cap(q)+' Lite',cap(q)+' Classic 2-pack']:alts(l).map(a=>a.n);return `<div style="margin-top:8px">${names.map(n=>{const a='B0'+Array.from({length:8},()=>A36[Math.floor(r()*36)].toUpperCase()).join('');return `<div class="altrow" style="background:var(--surface)"><b>${esc(n)}</b><span class="muted mono small">${a}</span><span class="pill g">In stock</span><span class="mono small">${money(Math.round(19+r()*140)+.99)}</span><button class="btn sm pri" style="margin-left:auto" onclick="chooseRep(${id},'${esc(n)}','${a}')">Choose</button></div>`}).join('')}</div>`}
+function chooseRep(id,n,a){replaceWith(id,n,a);S.replace=false;renderDrawer();render()}
+function recheck(id){const l=ws().links.find(x=>x.id===id);S.recheck={state:'running',p:0};renderDrawer();const t0=Date.now();const iv=setInterval(()=>{const t=Math.min(1,(Date.now()-t0)/1500);S.recheck.p=t*100;if(t>=1){clearInterval(iv);S.recheck={state:'done'};l.checked=new Date(NOW);render();toast('Re-checked ll.ink/'+l.slug)}renderDrawer()},100)}
+function saveSlug(e,id){e.preventDefault();const v=$('slug').value.trim().toLowerCase();const l=ws().links.find(x=>x.id===id);if(!/^[a-z0-9-]{3,24}$/.test(v)){S.slugErr='Slug must be 3–24 characters: a–z, 0–9, hyphens.';renderDrawer();return}if(ws().links.some(x=>x.slug===v&&x.id!==id)){S.slugErr='That slug is already used by another link.';renderDrawer();return}l.slug=v;S.slugErr='';renderDrawer();render();toast('Slug saved · old slug redirects for 90 days')}
+
+/* ---------- boot ---------- */
+S.view=location.hash==='#app'?'app':'site';try{if(!location.hash)history.replaceState(null,'','#site')}catch(e){}render();
+</script><script>
+/* ---- shared mobile menu: adapts to each page's own nav breakpoint ---- */
+(function(){
+  var nav=document.querySelector('#site .nav')||document.querySelector('header.nav')||document.querySelector('.nav');
+  if(!nav)return;
+  var wrap=nav.querySelector('.wrap'); if(!wrap)return;
+  var links=wrap.querySelector('.links')||wrap.querySelector('nav'); if(!links)return;
+  var ctaBox=wrap.querySelector('.right,.cta');
+  var ctas=ctaBox?[].slice.call(ctaBox.children):[].slice.call(wrap.children).filter(function(n){
+    return n!==links&&n.classList&&n.classList.contains('btn');});
+  [].slice.call(nav.querySelectorAll('.burger')).forEach(function(b){b.remove();});
+  var burger=document.createElement('button');
+  burger.className='burger';burger.type='button';
+  burger.setAttribute('aria-label','Open menu');
+  burger.setAttribute('aria-expanded','false');
+  burger.setAttribute('aria-controls','mnav');
+  burger.innerHTML='<svg class="ic mi on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'+
+    '<svg class="ic mx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  (ctaBox||wrap).appendChild(burger);
+  var panel=document.createElement('div');
+  panel.className='mnav';panel.id='mnav';
+  nav.appendChild(panel);
+  function fill(){
+    var l=document.createElement('div');l.className='mlinks';
+    [].slice.call(links.children).forEach(function(n){var c=n.cloneNode(true);c.removeAttribute('id');l.appendChild(c);});
+    var c2=document.createElement('div');c2.className='mcta';
+    ctas.forEach(function(n){if(n===burger)return;var c=n.cloneNode(true);c.removeAttribute('id');
+      if(!c.classList.contains('btn'))c.className='btn';c2.appendChild(c);});
+    panel.innerHTML='';panel.appendChild(l);if(c2.children.length)panel.appendChild(c2);
+  }
+  function open(){fill();panel.classList.add('on');burger.setAttribute('aria-expanded','true');
+    burger.setAttribute('aria-label','Close menu');
+    burger.querySelector('.mi').classList.remove('on');burger.querySelector('.mx').classList.add('on');}
+  function close(){panel.classList.remove('on');burger.setAttribute('aria-expanded','false');
+    burger.setAttribute('aria-label','Open menu');
+    burger.querySelector('.mx').classList.remove('on');burger.querySelector('.mi').classList.add('on');}
+  burger.addEventListener('click',function(e){e.stopPropagation();
+    panel.classList.contains('on')?close():open();});
+  panel.addEventListener('click',function(e){if(e.target.closest('a,button'))setTimeout(close,0);});
+  document.addEventListener('click',function(e){
+    if(panel.classList.contains('on')&&!panel.contains(e.target)&&e.target!==burger)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('on')){close();burger.focus();}});
+  function sync(){var hidden=getComputedStyle(links).display==='none';
+    burger.style.display=hidden?'inline-flex':'none';
+    nav.classList.toggle('mob',hidden);
+    if(!hidden)close();}
+  addEventListener('resize',sync);addEventListener('orientationchange',sync);
+  addEventListener('hashchange',close);
+  if(window.ResizeObserver)new ResizeObserver(sync).observe(document.documentElement);
+  sync();
+})();
+</script>
+</body></html>

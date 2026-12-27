@@ -1,0 +1,542 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acquirely</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Shared light-theme design system for the web-products batch (Sep 2026).
+   Inline this block into each single-file prototype. Accent hue is overridden per product via --h. */
+:root{
+  color-scheme:light;
+  --h:245; /* accent hue: koala 245 indigo, empire 262 violet, others set per product */
+  --accent:hsl(var(--h) 72% 54%);--accent-ink:hsl(var(--h) 60% 38%);--accent-soft:hsl(var(--h) 90% 96%);
+  --accent-2:hsl(calc(var(--h) + 40) 80% 60%);
+  --bg:#F7F8FB;--surface:#FFFFFF;--surface-2:#F1F3F8;--ink:#0F1220;--ink-2:#3B4055;--muted:#6B7189;
+  --line:#E5E8F0;--line-strong:#CDD2DF;--on-accent:#FFFFFF;
+  --good:#127A55;--good-soft:#E3F5EC;--warn:#9A5B00;--warn-soft:#FFF1D6;--bad:#B4311F;--bad-soft:#FCE6E1;--info:#2452A8;--info-soft:#E4ECFB;
+  --shadow:0 1px 2px rgba(15,18,32,.04),0 10px 30px rgba(15,18,32,.06);--shadow-lg:0 2px 4px rgba(15,18,32,.05),0 24px 60px rgba(15,18,32,.12);
+  --r:12px;--r-lg:18px;--font:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}html{font-size:15px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{background:var(--surface);color:var(--ink);border-color:var(--line-strong)}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:var(--ink);-webkit-box-shadow:0 0 0 100px var(--surface) inset}
+h1,h2,h3,h4{margin:0;letter-spacing:-.02em;font-weight:700;line-height:1.15}
+a{color:var(--accent-ink);text-decoration:none}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 15px;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{border-color:var(--accent);color:var(--accent-ink)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.btn.pri:hover{background:var(--accent-ink);border-color:var(--accent-ink);color:#fff}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--ink-2)}.btn.ghost:hover{background:var(--surface-2);color:var(--ink)}
+.btn.lg{padding:13px 22px;font-size:16px;border-radius:12px}.btn.sm{padding:6px 11px;font-size:12.5px;border-radius:8px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.pill.a{background:var(--accent-soft);color:var(--accent-ink)}.pill.g{background:var(--good-soft);color:var(--good)}.pill.w{background:var(--warn-soft);color:var(--warn)}.pill.r{background:var(--bad-soft);color:var(--bad)}.pill.m{background:var(--surface-2);color:var(--muted)}.pill.i{background:var(--info-soft);color:var(--info)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;font-weight:600;color:var(--ink-2)}
+.field input,.field select,.field textarea{padding:10px 12px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);font-size:14px}
+.field textarea{min-height:110px;resize:vertical;line-height:1.5}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 16px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:.2s;z-index:80;pointer-events:none;box-shadow:var(--shadow-lg)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.demoBar{background:var(--ink);color:#fff;font-size:12.5px;padding:7px 16px;text-align:center}.demoBar b{color:hsl(var(--h) 90% 78%)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+/* ===== Acquirely ===== */
+:root{--h:262}
+.demoBar{padding-right:170px}
+.switch{position:fixed;top:6px;right:12px;z-index:95;display:flex;background:var(--surface);border:1px solid var(--line-strong);border-radius:999px;padding:3px;box-shadow:var(--shadow)}
+.switch button{border:0;background:transparent;padding:5px 13px;border-radius:999px;font-weight:600;font-size:12.5px;cursor:pointer;color:var(--muted)}.switch button.on{background:var(--ink);color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.sb{justify-content:space-between}.grow{flex:1}
+.muted{color:var(--muted)}.small{font-size:12.5px}.tiny{font-size:11.5px}.b{font-weight:600}.good{color:var(--good)}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;color:var(--accent-ink);font-weight:700;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+.sec{padding:76px 0}.sec h2{font-size:34px;max-width:680px}.sec .lead{color:var(--ink-2);font-size:17px;max-width:620px;margin:12px 0 0}
+.sec.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.center{text-align:center}.center h2,.center .lead{margin-left:auto;margin-right:auto}
+/* site */
+.topstrip{background:var(--accent-soft);color:var(--accent-ink);font-size:12.5px;text-align:center;padding:6px 10px;font-weight:600}
+.nav{position:sticky;top:0;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:40}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;letter-spacing:-.02em;color:var(--ink);background:none;border:0;cursor:pointer;padding:0}
+.logo i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:grid;place-items:center;color:#fff;font-style:normal;font-size:14px;font-weight:800}
+.nav nav{display:flex;gap:2px;flex:1}.nav nav button{border:0;background:transparent;padding:8px 10px;border-radius:8px;font-weight:500;color:var(--ink-2);cursor:pointer;font-size:13.5px}.nav nav button:hover{background:var(--surface-2);color:var(--ink)}
+.hero{padding:76px 0 56px;background:radial-gradient(1000px 500px at 80% -10%,hsl(var(--h) 90% 94%),transparent 60%),radial-gradient(700px 400px at 0% 100%,hsl(calc(var(--h) + 40) 90% 95%),transparent 60%)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero h1{font-size:52px;letter-spacing:-.035em;margin:14px 0 18px}.hero h1 em{font-style:normal;color:var(--accent-ink)}
+.hero p{font-size:18px;color:var(--ink-2);max-width:560px;margin:0 0 24px}
+.search{display:flex;background:var(--surface);border:1px solid var(--line-strong);border-radius:14px;padding:6px;box-shadow:var(--shadow);max-width:560px;margin-bottom:16px}
+.search input{flex:1;border:0;background:transparent;padding:10px 12px;font-size:15px;min-width:0}.search input:focus{outline:0}
+.mock{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);padding:18px;position:relative}
+.mock .float{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;box-shadow:var(--shadow-lg);font-size:13px;font-weight:600;display:flex;gap:8px;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0 0 22px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}.stat b{display:block;font-size:26px;letter-spacing:-.03em}.stat span{color:var(--muted);font-size:13px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:18px 0 60px}.chip{display:inline-flex;gap:6px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.chip svg{color:var(--good)}
+/* listing card */
+.lc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px;display:flex;flex-direction:column;gap:12px;cursor:pointer;transition:.15s;text-align:left;font:inherit;color:inherit}
+.lc:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px);border-color:var(--line-strong)}
+.lc h3{font-size:17px}.lc .meta{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.kv{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 14px}.kv div{font-size:12px;color:var(--muted)}.kv b{display:block;font-size:14px;color:var(--ink);font-family:var(--mono);font-weight:500}
+.price{border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;align-items:flex-end}.price b{font-size:20px;letter-spacing:-.02em}.price span{font-size:11.5px;color:var(--muted);display:block;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.cat{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:.15s}.cat:hover{border-color:var(--accent);box-shadow:var(--shadow)}
+.cat i{width:42px;height:42px;border-radius:11px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;font-style:normal;flex-shrink:0}.cat b{display:block}.cat span{font-size:12.5px;color:var(--muted)}
+.tabs{display:inline-flex;background:var(--surface-2);border-radius:10px;padding:3px;gap:2px}.tabs button{border:0;background:transparent;padding:7px 16px;border-radius:8px;font-weight:600;cursor:pointer;color:var(--muted);font-size:13.5px}.tabs button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px}.step i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--accent);color:#fff;font-style:normal;font-weight:800;font-size:13px;margin-bottom:12px}.step b{display:block;margin-bottom:6px;font-size:15px}.step p{margin:0;color:var(--muted);font-size:13.5px}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:34px 0}.feat:nth-child(even) .fm{order:-1}.feat h3{font-size:24px;margin:10px 0 10px}.feat p{color:var(--ink-2);margin:0 0 14px}
+.fm{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px;box-shadow:var(--shadow)}
+.srcrow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.srcrow:last-child{border:0}
+.vgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}.vgrid div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;gap:10px;align-items:center;font-weight:600;font-size:14px}.vgrid svg{color:var(--good);flex-shrink:0}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:26px 0 34px}.tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font-size:14px;font-weight:600;display:flex;gap:10px;align-items:center;cursor:pointer;text-align:left;font-family:inherit;color:inherit}.tool:hover{border-color:var(--accent)}.tool i{width:32px;height:32px;border-radius:9px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;font-style:normal;flex-shrink:0}
+.calc{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px;box-shadow:var(--shadow)}
+.calc .form{display:grid;grid-template-columns:1fr 1fr;gap:14px}.calc .form .full{grid-column:1/-1}
+.result{background:var(--accent-soft);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;justify-content:center;gap:8px}.result .big{font-size:40px;font-weight:800;letter-spacing:-.03em;color:var(--accent-ink)}
+.err{color:var(--bad);font-size:12.5px;font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line);font-weight:700}td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}tr:last-child td{border:0}
+.fees{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}.fees .card h3{font-size:19px;margin-bottom:6px}
+.tq{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px}.tq p{margin:0 0 16px;font-size:15px;color:var(--ink-2)}.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent-soft),hsl(calc(var(--h) + 40) 90% 90%));display:grid;place-items:center;font-weight:700;color:var(--accent-ink);font-size:13px;flex-shrink:0}
+.faq{max-width:760px;margin:26px auto 0}.faq details{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-bottom:10px;padding:0 18px}.faq summary{cursor:pointer;font-weight:600;padding:15px 0;list-style:none;display:flex;justify-content:space-between}.faq summary::after{content:"+";color:var(--muted)}.faq details[open] summary::after{content:"–"}.faq details p{margin:0 0 16px;color:var(--ink-2);font-size:14.5px}
+.cta{background:linear-gradient(135deg,hsl(var(--h) 70% 22%),hsl(calc(var(--h) + 30) 60% 30%));color:#fff;border-radius:24px;padding:56px 40px;text-align:center}.cta h2{color:#fff;font-size:34px;margin:0 auto}.cta p{color:hsl(var(--h) 60% 85%);font-size:17px;margin:12px auto 24px;max-width:560px}
+.news{display:flex;gap:10px;max-width:480px;margin:18px auto 0}.news input{flex:1;padding:11px 14px;border:1px solid var(--line-strong);border-radius:10px;min-width:0}
+footer{background:var(--surface);border-top:1px solid var(--line);padding:50px 0 30px;font-size:14px}.fcols{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:24px}.fcols b{display:block;margin-bottom:12px}.fcols button{display:block;background:none;border:0;padding:4px 0;color:var(--muted);cursor:pointer;font-size:14px;text-align:left}.fcols button:hover{color:var(--ink)}
+/* app */
+#site,#app{display:none}#site.on{display:block}#app.on{display:flex;min-height:calc(100vh - 32px)}
+.side{width:238px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;padding:18px 14px}
+.side nav{display:flex;flex-direction:column;gap:2px;margin-top:18px}.side nav button{display:flex;align-items:center;gap:10px;border:0;background:transparent;padding:9px 11px;border-radius:9px;font-weight:500;font-size:14px;cursor:pointer;color:var(--ink-2);text-align:left;width:100%}.side nav button:hover{background:var(--surface-2)}.side nav button.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}.side nav button .n{margin-left:auto;font-size:11.5px;background:var(--surface-2);color:var(--muted);border-radius:999px;padding:1px 8px;font-weight:600}
+.persona{margin-top:auto;border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;gap:10px;align-items:center;background:var(--bg);cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit}.persona b{display:block;font-size:13.5px}.persona span{font-size:12px;color:var(--muted)}
+.main{flex:1;min-width:0;padding:24px 30px 60px}
+.phead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px;flex-wrap:wrap}.phead h1{font-size:26px}.phead p{margin:3px 0 0;color:var(--muted);font-size:14px}
+.help{width:32px;height:32px;border-radius:50%;border:1px solid var(--line-strong);background:var(--surface);cursor:pointer;font-weight:700;color:var(--muted)}
+.mkt{display:grid;grid-template-columns:240px 1fr;gap:22px;align-items:start}.filters{position:sticky;top:20px;display:flex;flex-direction:column;gap:12px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.empty{text-align:center;padding:50px 20px;color:var(--muted);border:1px dashed var(--line-strong);border-radius:var(--r-lg)}.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:6px}
+.skel{height:220px;border-radius:var(--r-lg);background:linear-gradient(90deg,var(--surface-2),#fff,var(--surface-2));background-size:200% 100%;animation:sh 1.2s infinite}@keyframes sh{to{background-position:-200% 0}}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.det{display:grid;grid-template-columns:1fr 340px;gap:22px;align-items:start}.det .stack{display:flex;flex-direction:column;gap:16px}
+.fin{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.fin div{background:var(--surface-2);border-radius:10px;padding:12px 14px}.fin span{font-size:11.5px;color:var(--muted);display:block;font-weight:600}.fin b{font-size:18px;letter-spacing:-.02em;font-family:var(--mono);font-weight:500}
+.chart{width:100%;height:120px;display:block}.chart rect{fill:var(--accent)}.chart polyline{fill:none;stroke:var(--accent-2);stroke-width:2.5}
+.ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink-2)}.ul li{margin:4px 0}
+.offer{position:sticky;top:20px}.offer .big{font-size:28px;font-weight:800;letter-spacing:-.03em}
+.ov{position:fixed;inset:0;background:rgba(15,18,32,.38);z-index:60;display:none}.ov.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(500px,100%);background:var(--surface);z-index:70;transform:translateX(100%);transition:.25s;overflow:auto;padding:24px;box-shadow:var(--shadow-lg)}.drawer.on{transform:none}
+.modal{position:fixed;inset:0;z-index:70;display:none;place-items:center;padding:20px}.modal.on{display:grid}.box{background:var(--surface);border-radius:var(--r-lg);padding:26px;max-width:540px;width:100%;box-shadow:var(--shadow-lg);max-height:90vh;overflow:auto}
+.x{border:0;background:var(--surface-2);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px}
+.msg{max-width:85%;padding:10px 13px;border-radius:12px;font-size:14px;margin:6px 0;background:var(--surface-2)}.msg.me{background:var(--accent-soft);color:var(--accent-ink);margin-left:auto}.msg small{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.tl{list-style:none;padding:0;margin:14px 0}.tl li{display:flex;gap:12px;padding:10px 0;border-left:2px solid var(--line);margin-left:11px;padding-left:20px;position:relative;font-size:14px}.tl li::before{content:"";position:absolute;left:-7px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--line-strong);border:2px solid #fff}.tl li.done::before{background:var(--good)}.tl li.cur::before{background:var(--accent)}
+.wiz{display:flex;gap:6px;margin-bottom:22px}.wiz div{flex:1;height:5px;border-radius:5px;background:var(--line)}.wiz div.on{background:var(--accent)}
+.prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden}.prog i{display:block;height:100%;background:var(--accent);transition:width 1.2s linear}
+.threads{display:grid;grid-template-columns:280px 1fr;gap:16px;min-height:480px}.tlist button{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:12px;margin-bottom:8px;cursor:pointer;font:inherit;color:inherit}.tlist button.on{border-color:var(--accent);background:var(--accent-soft)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}.pc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;cursor:pointer;text-align:left;font:inherit;color:inherit}.pc:hover{box-shadow:var(--shadow)}.pc .th{height:90px;border-radius:9px;background:linear-gradient(135deg,var(--accent-soft),hsl(calc(var(--h) + 40) 90% 92%));margin-bottom:12px;display:grid;place-items:center;font-size:28px}
+.tier{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.tier div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px}
+.trow{cursor:pointer}.trow:hover td{background:var(--surface-2)}
+.rng{display:flex;gap:8px}.rng input{width:100%}
+@media(max-width:960px){.hero .wrap,.calc,.fees,.feat,.det,.threads{grid-template-columns:1fr}.feat:nth-child(even) .fm{order:0}.stats,.tools,.vgrid,.steps,.g4,.tier{grid-template-columns:repeat(2,1fr)}.cats,.g3{grid-template-columns:1fr 1fr}.fcols{grid-template-columns:1fr 1fr}.hero h1{font-size:38px}.nav nav{display:none}.mkt{grid-template-columns:1fr}.filters{position:static}
+#app.on{flex-direction:column}.side{width:100%;height:auto;position:static;padding:12px 14px;flex-direction:row;align-items:center;gap:10px;overflow-x:auto}.side nav{flex-direction:row;margin:0;flex:1}.side nav button{white-space:nowrap;padding:7px 9px;font-size:13px}.side nav .n{display:none}.persona{margin:0;width:auto}.persona span{display:none}.main{padding:18px 16px 50px}.offer{position:static}}
+@media(max-width:600px){.stats,.tools,.vgrid,.steps,.cats,.g2,.g3,.g4,.calc .form,.fin,.tier{grid-template-columns:1fr}.fcols{grid-template-columns:1fr}.hero h1{font-size:32px}.hero{padding:44px 0 30px}.sec{padding:50px 0}.sec h2{font-size:27px}.demoBar{padding-right:16px;font-size:11px}.switch{top:auto;bottom:70px}.side .logo span{display:none}}
+
+/* container side padding must survive a `padding` shorthand on a co-applied class */
+.wrap{padding-inline:24px}
+@media (max-width:560px){.wrap{padding-inline:16px}}
+
+/* ---- mobile menu (shared) ---- */
+.burger{display:none;align-items:center;justify-content:center;width:40px;height:40px;padding:0;margin-left:auto;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer;flex:none}
+.burger:hover{border-color:var(--accent);color:var(--accent-ink)}
+.burger svg{width:20px;height:20px;display:block;pointer-events:none}
+.burger .ic{display:none}.burger .ic.on{display:block}
+.mnav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--shadow-lg);padding:8px 24px 16px;z-index:70;max-height:calc(100vh - 62px);overflow-y:auto}
+.mnav.on{display:block}
+.mnav .mlinks{display:flex;flex-direction:column;gap:2px}
+.mnav .mlinks>*{display:block;width:100%;text-align:left;padding:12px 10px;margin:0;border:0;background:none;font:inherit;font-size:15px;font-weight:600;color:var(--ink);border-radius:10px;cursor:pointer;text-decoration:none}
+.mnav .mlinks>*:hover{background:var(--surface-2);color:var(--ink)}
+.mnav .mcta{display:flex;flex-direction:column;gap:8px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
+.mnav .mcta>*{width:100%;justify-content:center;margin:0}
+@media (max-width:560px){.mnav{padding-left:16px;padding-right:16px}}
+
+/* keep the header actions visible once the burger takes over; drop the secondary on phones */
+.nav.mob .wrap .btn.pri{display:inline-flex}
+.nav.mob .wrap .btn,.nav.mob .wrap .lnk{white-space:nowrap}
+@media (max-width:560px){
+ .nav.mob .wrap{gap:10px;padding-right:16px}
+ .nav.mob .wrap .btn,.nav.mob .wrap .lnk{padding:7px 11px;font-size:13px}
+ .nav.mob .wrap .btn.ghost,.nav.mob .wrap .lnk{display:none}
+}
+
+@media (max-width:560px){
+ .nav.mob .wrap .longLbl{display:none}
+ .switch,#vs,.vs{top:auto;bottom:12px;right:10px}
+}
+</style></head><body>
+<div class="switch" role="tablist"><button id="swSite" onclick="setView('site')">Website</button><button id="swApp" onclick="setView('app')">App</button></div>
+
+<!-- ================= WEBSITE ================= -->
+<div id="site">
+<div class="topstrip">Free valuation in under 60 seconds &nbsp;·&nbsp; Verified &amp; escrow protected</div>
+<header class="nav"><div class="wrap">
+<button class="logo" onclick="go('top')"><i>A</i>Acquirely</button>
+<nav><button onclick="go('top')">Home</button><button onclick="openApp('market')">Marketplace</button><button onclick="openApp('store')">Store</button><button onclick="go('how')">Buy</button><button onclick="go('fees')">Sell</button><button onclick="toast('The blog is coming soon')">Blog</button><button onclick="go('tools')">Tools</button><button onclick="go('why')">About</button><button onclick="go('cta')">Contact</button></nav>
+<button class="btn ghost" onclick="openApp('market')">Sign in</button><button class="btn pri" onclick="openApp('market')">Create account</button>
+</div></header>
+
+<section class="hero" id="top"><div class="wrap">
+<div><span class="eyebrow">The curated marketplace for digital assets</span>
+<h1>Buy &amp; sell online businesses with <em>verified data</em></h1>
+<p>Every listing is vetted. Every revenue number is verified. Every buyer is pre-qualified. No guesswork, just real businesses with real financials.</p>
+<div class="search"><input id="heroQ" placeholder="Search listings: SaaS, newsletter, pet supplies…" aria-label="Search listings" onkeydown="if(event.key==='Enter')heroSearch()"><button class="btn pri" onclick="heroSearch()">Search</button></div>
+<div class="row"><button class="btn pri lg" onclick="openApp('market')">Browse marketplace</button><button class="btn lg" onclick="go('tools')">Free valuation</button></div>
+</div>
+<div class="mock" id="heroMock"></div>
+</div></section>
+
+<section><div class="wrap">
+<div class="chips" id="chips"></div>
+</div></section>
+
+<section class="sec alt" id="featured" style="padding-top:60px"><div class="wrap">
+<div class="row sb"><div><span class="eyebrow">Featured listings</span><h2>Vetted businesses, live now</h2></div><button class="btn" onclick="openApp('market')">View all 12 listings →</button></div>
+<div class="lgrid" id="featGrid" style="margin-top:26px"></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<span class="eyebrow">Browse by category</span><h2>Find the asset type that fits your playbook</h2>
+<div class="cats" id="cats" style="margin-top:26px"></div>
+</div></section>
+
+<section class="sec alt" id="how"><div class="wrap center">
+<span class="eyebrow">How it works</span><h2>Four steps, whichever side of the table you're on</h2>
+<div style="margin-top:20px" class="tabs"><button id="tabB" class="on" onclick="setHow('buyers')">For buyers</button><button id="tabS" onclick="setHow('sellers')">For sellers</button></div>
+<div class="steps" id="steps" style="text-align:left"></div>
+</div></section>
+
+<section class="sec" id="why"><div class="wrap">
+<span class="eyebrow">Why Acquirely</span><h2>Verified, not "as reported by the seller"</h2>
+<div id="feats"></div>
+<h3 style="font-size:22px;margin-top:20px">What we verify</h3>
+<div class="vgrid" id="vgrid"></div>
+</div></section>
+
+<section class="sec alt" id="tools"><div class="wrap">
+<span class="eyebrow">Free tools</span><h2>Eight calculators, no signup</h2>
+<p class="lead">Start with the website valuation calculator below — it's the same formula our brokers use to set an asking price.</p>
+<div class="tools" id="toolGrid"></div>
+<div class="calc">
+<div><h3 style="font-size:20px;margin-bottom:14px">Website valuation calculator</h3>
+<div class="form">
+<div class="field full"><label>Website URL</label><input id="cUrl" placeholder="https://saltmarshrecipes.com"></div>
+<div class="field"><label>Monthly revenue (USD)</label><input id="cRev" type="number" value="8200" min="0"></div>
+<div class="field"><label>Monthly expenses (USD)</label><input id="cExp" type="number" value="1100" min="0"></div>
+<div class="field"><label>Monthly traffic (visits)</label><input id="cTr" type="number" value="31000" min="0"></div>
+<div class="field"><label>Business age (months)</label><input id="cAge" type="number" value="48" min="0"></div>
+<div class="field full"><label>Asset type</label><select id="cType"><option>Content site</option><option>SaaS</option><option>eCommerce</option><option>Agency</option><option>Amazon FBA</option><option>Mobile app</option></select></div>
+<div class="full row"><button class="btn pri" onclick="calc()">Calculate valuation</button><span class="muted small">Free · no signup · under 60 seconds</span></div>
+<div id="cErr" class="err full"></div>
+</div></div>
+<div class="result" id="cRes"><span class="muted b">Your estimate will appear here</span><span class="small muted">Fill in the numbers and hit calculate.</span></div>
+</div>
+</div></section>
+
+<section class="sec" id="fees"><div class="wrap">
+<div class="row sb"><div><span class="eyebrow">Fees</span><h2>Buyers pay nothing. Sellers pay on success only.</h2></div>
+<div class="tabs"><button id="curU" class="on" onclick="setSiteCur('USD')">USD</button><button id="curG" onclick="setSiteCur('GBP')">GBP</button></div></div>
+<div class="fees" id="feesBox"></div>
+<div class="card" style="margin-top:18px"><h3 style="font-size:17px;margin-bottom:10px">How it compares</h3><div style="overflow-x:auto" id="cmp"></div><p class="small muted" style="margin:10px 0 0">Competitor fees as listed on their pricing pages, September 2026.</p></div>
+</div></section>
+
+<section class="sec center"><div class="wrap">
+<span class="eyebrow">FAQ</span><h2>Common questions</h2>
+<div class="faq" id="faq" style="text-align:left"></div>
+</div></section>
+
+<section class="sec alt center"><div class="wrap">
+<h2>What's your business actually worth?</h2><p class="lead">Free, no signup, under 60 seconds. Our valuation uses the same multiples brokers use.</p>
+<div class="row" style="justify-content:center;margin-top:20px"><button class="btn pri lg" onclick="go('tools')">Get my free valuation</button></div>
+<div style="margin-top:56px"><h3 style="font-size:22px">New listings every week</h3><p class="muted" style="margin:6px 0 0">Get the freshest verified listings in your inbox every Tuesday.</p>
+<div class="news"><input id="nlEmail" placeholder="you@company.com" aria-label="Email"><button class="btn pri" onclick="subscribe()">Subscribe</button></div><div id="nlErr" class="err" style="margin-top:6px"></div></div>
+</div></section>
+
+<section class="sec" id="cta"><div class="wrap"><div class="cta"><h2>Ready to build your digital empire?</h2><p>Buy and sell online businesses on verified data, with escrow on every deal.</p>
+<div class="row" style="justify-content:center"><button class="btn lg" style="background:#fff;border-color:#fff;color:var(--ink)" onclick="openApp('market')">Browse marketplace</button><button class="btn lg" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.4)" onclick="openApp('sell')">List your business</button></div></div></div></section>
+
+<footer><div class="wrap"><div class="fcols">
+<div><button class="logo"><i>A</i>Acquirely</button><p class="muted small" style="max-width:260px">A curated marketplace for buying and selling online businesses with verified financials and escrow on every transaction.</p></div>
+<div><b>Marketplace</b><button onclick="openApp('market')">Browse listings</button><button onclick="openApp('market')">Buy a website</button><button onclick="openApp('sell')">Sell your asset</button><button onclick="go('tools')">Valuation tool</button><button onclick="go('tools')">Free tools</button></div>
+<div><b>Resources</b><button>Blog</button><button onclick="go('faq')">Buyer FAQs</button><button onclick="go('faq')">Seller FAQs</button><button onclick="go('cta')">Support</button></div>
+<div><b>Company</b><button onclick="go('why')">About</button><button onclick="go('cta')">Contact</button><button>Privacy</button><button>Terms</button></div>
+<div><b>Account</b><button onclick="openApp('market')">Sign in</button><button onclick="openApp('market')">Create account</button></div>
+</div><p class="muted tiny" style="margin-top:30px">© 2026 Acquirely. All rights reserved.</p></div></footer>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="app">
+<aside class="side"><button class="logo" onclick="setView('site')"><i>A</i><span>Acquirely</span></button><nav id="snav"></nav>
+<button class="persona" id="persona" onclick="switchPersona()" aria-label="Switch persona"></button></aside>
+<main class="main" id="main"></main>
+</div>
+
+<div class="ov" id="ov" onclick="closeAll()"></div>
+<div class="drawer" id="drawer" role="dialog"></div>
+<div class="modal" id="modal" role="dialog"><div class="box" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- data ---------- */
+const FLAG={US:'🇺🇸 US',UK:'🇬🇧 UK',CA:'🇨🇦 CA',AU:'🇦🇺 AU',DE:'🇩🇪 DE',IE:'🇮🇪 IE',NL:'🇳🇱 NL'};
+const TYPES=['SaaS','eCommerce','Content site','Newsletter','Affiliate site','Mobile app','Amazon FBA','Domain'];
+const L=[
+{id:1,n:'Northlane Pet Supply',t:'eCommerce',i:'Pets',c:'US',age:44,dr:31,team:2,rev:486000,pr:118000,tr:42000,price:355000,mode:'fixed',ver:1,views:1840,w:63,subs:12400,hrs:15,tt:'14 days',trend:.06,d:'Direct-to-consumer store for premium pet food and accessories on Shopify. 61% repeat-purchase rate; subscription box launched in 2025 now 28% of revenue.',a:['Shopify store & custom theme','Supplier contracts (3)','Email list (12.4k)','Instagram (18k followers)','Domain & brand assets'],s:{n:'Dana K.',since:2019,deals:1},src:[['Organic search',38],['Paid social',27],['Email',21],['Direct',14]]},
+{id:2,n:'quietledger.app',t:'SaaS',i:'Finance',c:'UK',age:29,dr:24,team:1,rev:138000,pr:104000,tr:9800,price:372000,mode:'auction',bids:7,inc:5000,ends:'2d 14h',ver:1,views:2310,w:97,subs:3100,hrs:8,tt:'7 days',trend:.12,d:'Bookkeeping SaaS for freelancers with 1,140 paying subscribers at $12/mo. Churn 2.1%. Built on Rails + Postgres, Stripe billing.',a:['Source code & repo','Stripe account (1,140 subs)','Domain quietledger.app','Help centre & docs','Twitter/X (4.2k)'],s:{n:'Tom H.',since:2021,deals:0},src:[['Organic search',44],['Referral',22],['Product Hunt',19],['Direct',15]]},
+{id:3,n:'Saltmarsh Recipes',t:'Content site',i:'Food',c:'US',age:61,dr:47,team:1,rev:92000,pr:81000,tr:310000,price:245000,mode:'fixed',ver:1,views:1520,w:58,subs:24800,hrs:6,tt:'10 days',trend:.03,d:'Coastal cooking blog with 640 recipes. Revenue is 78% display ads (Mediavine-style network), 22% affiliate. Two freelance writers on retainer.',a:['WordPress site & 640 articles','Ad network account','Email list (24.8k)','Pinterest (61k)','Recipe photo library'],s:{n:'Elena V.',since:2018,deals:2},src:[['Organic search',71],['Pinterest',18],['Email',7],['Direct',4]]},
+{id:4,n:'The Ferncourt Brief',t:'Newsletter',i:'Marketing',c:'CA',age:26,dr:18,team:1,rev:64000,pr:55000,tr:12000,price:145000,mode:'auction',bids:4,inc:2500,ends:'5d 2h',ver:1,views:980,w:41,subs:21400,hrs:5,tt:'5 days',trend:.15,d:'Weekly B2B marketing newsletter with 21.4k subscribers, 46% open rate. Revenue from sponsorships ($1,800/slot) and a paid tier.',a:['Beehiiv account & list','Sponsor pipeline (11 booked)','Domain & brand','Archive (104 issues)'],s:{n:'Noah P.',since:2022,deals:0},src:[['Referral',41],['LinkedIn',33],['Organic search',16],['Direct',10]]},
+{id:5,n:'trekbase.io',t:'Affiliate site',i:'Outdoors',c:'AU',age:38,dr:39,team:1,rev:71000,pr:63000,tr:128000,price:185000,mode:'fixed',ver:1,views:1120,w:37,subs:6200,hrs:4,tt:'7 days',trend:.05,d:'Hiking gear review site. 92% revenue from Amazon Associates plus two direct affiliate deals. 310 published reviews.',a:['WordPress site','Affiliate accounts','Email list (6.2k)','YouTube (9k subs)'],s:{n:'Liam O.',since:2020,deals:1},src:[['Organic search',84],['YouTube',9],['Direct',7]]},
+{id:6,n:'Lumen Focus Timer',t:'Mobile app',i:'Productivity',c:'DE',age:33,dr:12,team:1,rev:58000,pr:44000,tr:22000,price:128000,mode:'auction',bids:3,inc:2500,ends:'1d 6h',ver:1,views:870,w:29,subs:0,hrs:6,tt:'5 days',trend:.09,d:'iOS and Android pomodoro app, 4.7★ with 2,900 reviews. Revenue split: subscriptions 70%, lifetime unlock 30%.',a:['App Store & Play listings','Flutter source code','RevenueCat account','Landing site'],s:{n:'Mara S.',since:2021,deals:0},src:[['App Store search',58],['Organic search',22],['Referral',20]]},
+{id:7,n:'Halberd Kitchen Tools',t:'Amazon FBA',i:'Home',c:'US',age:52,dr:9,team:3,rev:612000,pr:142000,tr:18000,price:390000,mode:'fixed',ver:1,views:1430,w:52,subs:0,hrs:20,tt:'21 days',trend:.02,d:'Private-label kitchen tools brand with 14 SKUs, 4.6★ average. Trademarked, Brand Registry, 2 suppliers in Vietnam.',a:['Amazon Seller Central account','Trademark & Brand Registry','Supplier relationships','Inventory (~$38k at cost)','Product photography'],s:{n:'Chris B.',since:2019,deals:1},src:[['Amazon organic',66],['Amazon PPC',30],['External',4]]},
+{id:8,n:'driftcodes.com',t:'Domain',i:'Tech',c:'US',age:120,dr:15,team:0,rev:1200,pr:1200,tr:900,price:24000,mode:'fixed',ver:0,views:410,w:12,subs:0,hrs:0,tt:'2 days',trend:0,d:'Aged brandable .com registered 2016. Currently parked. Suits a developer tools or coupon brand.',a:['Domain (registrar transfer)','Logo files'],s:{n:'Priya D.',since:2016,deals:4},src:[['Type-in',100]]},
+{id:9,n:'Marrowbyte Analytics',t:'SaaS',i:'Analytics',c:'IE',age:41,dr:33,team:2,rev:214000,pr:152000,tr:15400,price:590000,mode:'fixed',ver:1,views:2740,w:118,subs:2400,hrs:12,tt:'14 days',trend:.1,d:'Privacy-first web analytics for agencies. 380 accounts, ARPA $47, net revenue retention 108%. One part-time support engineer stays on.',a:['Source code (Go + React)','Stripe account','Customer contracts','Docs & marketing site','Support engineer contract'],s:{n:'Sean M.',since:2020,deals:0},src:[['Organic search',39],['Word of mouth',31],['Content',20],['Paid',10]]},
+{id:10,n:'Oakhollow Gardens',t:'Content site',i:'Home & Garden',c:'UK',age:74,dr:41,team:1,rev:47000,pr:41000,tr:195000,price:108000,mode:'auction',bids:2,inc:2500,ends:'3d 20h',ver:0,views:640,w:22,subs:8900,hrs:5,tt:'7 days',trend:.01,d:'UK gardening blog with 410 articles. Display ads 70%, affiliate 30%. Seasonal traffic peaking Apr–Jul.',a:['WordPress site','Ad network account','Email list (8.9k)'],s:{n:'Tom H.',since:2021,deals:0},src:[['Organic search',88],['Pinterest',8],['Direct',4]]},
+{id:11,n:'Pixel Pantry Printables',t:'eCommerce',i:'Crafts',c:'US',age:22,dr:14,team:1,rev:39000,pr:33000,tr:27000,price:84000,mode:'fixed',ver:0,views:530,w:18,subs:4100,hrs:3,tt:'3 days',trend:.2,d:'Digital planner and printable store on Etsy plus own Shopify site. 1,900 products, zero inventory.',a:['Etsy shop (11k sales)','Shopify store','Design source files (Canva/Figma)','Email list (4.1k)'],s:{n:'Jess T.',since:2023,deals:0},src:[['Etsy search',62],['Pinterest',24],['Organic',14]]},
+{id:12,n:'Kestrel Cycling Deals',t:'Affiliate site',i:'Sports',c:'NL',age:30,dr:27,team:1,rev:52000,pr:45000,tr:88000,price:96000,mode:'auction',bids:5,inc:2500,ends:'4d 9h',ver:1,views:760,w:31,subs:5600,hrs:4,tt:'5 days',trend:.07,d:'Cycling gear deals aggregator with 5.6k email subscribers and daily deal feed. Affiliate deals with 6 EU retailers.',a:['Site & deal scraper','Affiliate accounts (6)','Email list (5.6k)','Telegram channel (3k)'],s:{n:'Bram V.',since:2022,deals:0},src:[['Organic search',52],['Email',28],['Telegram',20]]}];
+L.forEach(l=>{l.cur=l.mode==='auction'?l.price:0;l.m=series(l.rev,l.trend,l.id);l.tm=series(l.tr*12,l.trend*.6,l.id+7)});
+function series(total,trend,seed){const b=total/12,a=[];for(let i=0;i<12;i++){const w=Math.sin(seed*3.1+i*1.7)*.09;a.push(Math.round(b*(1+(i-5.5)*trend/6+w)))}return a}
+const PR=[{id:1,n:'Shopify → Sheets order sync',cat:'n8n workflows',p:29,e:'🔁',sales:312,tier:'Gold',d:'Pushes every new order into a Google Sheet with margin columns. 6 nodes, tested on n8n 1.x.'},
+{id:2,n:'Newsletter sponsor CRM',cat:'Notion templates',p:19,e:'📬',sales:508,tier:'Elite',d:'Pipeline board, rate card and invoice tracker for sponsorship sales.'},
+{id:3,n:'Due diligence checklist kit',cat:'Notion templates',p:39,e:'🔍',sales:271,tier:'Gold',d:'112-point checklist across finance, traffic, legal and tech. Includes red-flag scoring.'},
+{id:4,n:'Stripe MRR dashboard (Next.js)',cat:'Code kits',p:59,e:'📈',sales:144,tier:'Silver',d:'Drop-in MRR, churn and cohort dashboard. Bring your own Stripe key.'},
+{id:5,n:'Lead enrichment pipeline',cat:'n8n workflows',p:34,e:'🧩',sales:198,tier:'Gold',d:'Webhook → enrich → score → Slack. Swap the enrichment API in one node.'},
+{id:6,n:'Content site P&L tracker',cat:'Notion templates',p:15,e:'🧾',sales:623,tier:'Elite',d:'Monthly P&L with ad-network import and 12-month rollup, the same layout buyers expect.'},
+{id:7,n:'SaaS onboarding email kit',cat:'Code kits',p:24,e:'✉️',sales:97,tier:'Bronze',d:'7 React Email templates with copy for trial, activation and win-back.'},
+{id:8,n:'Affiliate link rotator',cat:'Code kits',p:19,e:'🔗',sales:210,tier:'Silver',d:'Lightweight PHP/JS rotator with click logging and geo fallback.'}];
+const PERS={buyer:{n:'Priya N.',role:'Buyer',cur:'USD',c:'US',email:'priya@northwindcapital.example'},seller:{n:'Tom H.',role:'Seller',cur:'GBP',c:'UK',email:'tom@quietledger.app'}};
+const S={view:'site',page:'market',persona:'buyer',cur:'USD',siteCur:'USD',listing:null,how:'buyers',loaded:false,
+f:{q:'',t:'',i:'',pmin:'',pmax:'',rev:'',ver:'',sort:'latest'},saved:[],
+deals:[{id:1,lid:9,amt:560000,kind:'Offer',st:'Countered',counter:575000,at:'2026-09-06'},{id:2,lid:3,amt:245000,kind:'Buy now',st:'In escrow',dd:0,at:'2026-09-02'},{id:3,lid:5,amt:170000,kind:'Offer',st:'Accepted',at:'2026-09-08'}],
+myL:[{lid:2,st:'Live',at:'2026-08-21'},{lid:10,st:'Live',at:'2026-08-29'}],
+offers:[{id:1,lid:2,buyer:'Marcus L.',amt:372000,st:'Pending',at:'2026-09-09'},{id:2,lid:2,buyer:'Aisha R.',amt:355000,st:'Pending',at:'2026-09-08'},{id:3,lid:10,buyer:'Jonas W.',amt:98000,st:'Declined',at:'2026-09-05'}],
+threads:[{id:1,who:'Dana K.',re:'Northlane Pet Supply',msgs:[{me:1,t:'Hi Dana — can you share the supplier contract terms before I make an offer?',at:'Sep 8'},{me:0,t:'Happy to. They are 12-month rolling with 30-day notice. Full copies unlock after the NDA.',at:'Sep 8'}]},
+{id:2,who:'Sean M.',re:'Marrowbyte Analytics',msgs:[{me:1,t:'Is the support engineer willing to stay on post-transfer?',at:'Sep 6'},{me:0,t:'Yes, 6-month contract at current rate, extendable.',at:'Sep 6'},{me:0,t:'Countered your offer at $575k — happy to discuss.',at:'Sep 7'}]},
+{id:3,who:'Acquirely broker',re:'Escrow: Saltmarsh Recipes',msgs:[{me:0,t:'Escrow is funded. Due diligence window opens today for 7 days.',at:'Sep 3'}]}],
+thread:1,store:{cat:'All',pid:null},nda:{},sell:{step:0,conn:{},d:{name:'',url:'',type:'Content site',ind:'',country:'US',age:24,rev:'',exp:'',months:null,mode:'fixed',price:'',reserve:''}},dl:null,counterId:null};
+/* ---------- utils ---------- */
+const $=s=>document.querySelector(s);const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function money(n,cur){cur=cur||S.cur;if(cur==='GBP')n=Math.round(n*.8);const s=cur==='GBP'?'£':'$';if(Math.abs(n)>=1e6)return s+(n/1e6).toFixed(2).replace(/\.?0+$/,'')+'M';if(Math.abs(n)>=1e4)return s+Math.round(n/1e3)+'k';return s+n.toLocaleString('en-US')}
+function full(n,cur){cur=cur||S.cur;if(cur==='GBP')n=Math.round(n*.8);return(cur==='GBP'?'£':'$')+Math.round(n).toLocaleString('en-US')}
+const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fd(s){const d=new Date(s+'T00:00:00');return S.cur==='GBP'?`${d.getDate()} ${MO[d.getMonth()]} ${d.getFullYear()}`:`${MO[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`}
+const today='2026-09-10';
+const num=n=>n.toLocaleString('en-US');
+const ck='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+const shield='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/><path d="m9 12 2 2 4-4"/></svg>';
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)}
+function bars(a,h=110){const mx=Math.max(...a)||1;return `<svg class="chart" viewBox="0 0 300 ${h}" preserveAspectRatio="none">${a.map((v,i)=>`<rect x="${i*25+3}" y="${h-4-v/mx*(h-10)}" width="19" height="${v/mx*(h-10)}" rx="3"><title>${MO[(i+9)%12]}: ${full(v)}</title></rect>`).join('')}</svg>`}
+function line(a,h=110){const mx=Math.max(...a)||1,mn=Math.min(...a);const pts=a.map((v,i)=>`${i*27+4},${h-6-(v-mn)/(mx-mn||1)*(h-14)}`).join(' ');return `<svg class="chart" viewBox="0 0 300 ${h}" preserveAspectRatio="none"><polyline points="${pts}"/></svg>`}
+const MULT={'Content site':[25,35],'SaaS':[35,50],'eCommerce':[25,35],'Agency':[15,25],'Amazon FBA':[20,30],'Mobile app':[25,40],'Newsletter':[25,35],'Affiliate site':[25,35],'Domain':[10,20]};
+function valuation(rev,exp,tr,age,type){const net=rev-exp;if(!(net>0))return null;let[lo,hi]=MULT[type]||[20,30];let adj=1;const notes=[];if(age>=36){adj+=.1;notes.push('+10% age ≥ 36 months')}if(net/rev>=.4){adj+=.1;notes.push('+10% margin ≥ 40%')}if(tr<5000){adj-=.1;notes.push('−10% traffic under 5,000/mo')}lo=+(lo*adj).toFixed(1);hi=+(hi*adj).toFixed(1);const m=(lo+hi)/2;return{net,lo:net*lo,hi:net*hi,pt:net*m,m,mlo:lo,mhi:hi,notes}}
+/* ---------- view ---------- */
+function setView(v,push=true){S.view=v;$('#site').classList.toggle('on',v==='site');$('#app').classList.toggle('on',v==='app');$('#swSite').classList.toggle('on',v==='site');$('#swApp').classList.toggle('on',v==='app');try{if(push&&location.hash!=='#'+v)history.pushState(null,'','#'+v)}catch(e){}if(v==='app')renderApp();window.scrollTo(0,0)}
+function openApp(page){S.page=page;S.listing=null;setView('app')}
+function go(id){setView('site');setTimeout(()=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'})},30)}
+window.addEventListener('hashchange',()=>setView(location.hash==='#app'?'app':'site',false));
+function heroSearch(){S.f.q=$('#heroQ').value.trim();openApp('market')}
+/* ---------- site render ---------- */
+function card(l,site){const cur=site?'USD':S.cur;return `<button class="lc" onclick="openListing(${l.id})">
+<div class="row sb"><span class="pill a">${l.t}</span><span class="badges">${l.ver?`<span class="pill g">${ck} Verified</span>`:'<span class="pill m">Basic</span>'}${l.mode==='auction'?'<span class="pill w">Auction</span>':''}</span></div>
+<div><h3>${esc(l.n)}</h3><div class="meta"><span>${FLAG[l.c]}</span><span>${Math.floor(l.age/12)}y ${l.age%12}m old</span><span>DR ${l.dr}</span><span>Team ${l.team||'solo'}</span></div></div>
+<div class="kv"><div>12-mo revenue<b>${money(l.rev,cur)}</b></div><div>12-mo profit<b>${money(l.pr,cur)}</b></div><div>Monthly traffic<b>${num(l.tr)}</b></div><div>Margin<b>${l.rev?Math.round(l.pr/l.rev*100):0}%</b></div></div>
+<div class="price"><div><span>${l.mode==='auction'?'Current bid':'Buy now'}</span><b>${full(l.mode==='auction'?l.cur:l.price,cur)}</b></div>${l.mode==='auction'?`<span class="tiny muted">${l.bids} bids · ends ${l.ends}</span>`:`<span class="tiny muted">${(l.price/(l.pr||1)).toFixed(1)}× profit</span>`}</div></button>`}
+function renderSite(){
+$('#heroMock').innerHTML=`<div class="row sb" style="margin-bottom:12px"><div><div class="small muted">Listing #2 · SaaS · ${FLAG.UK}</div><b style="font-size:18px">quietledger.app</b></div><span class="pill w">Auction · ends 2d 14h</span></div>
+<div class="badges" style="margin-bottom:14px"><span class="pill g">${ck} Revenue verified</span><span class="pill g">${ck} Traffic confirmed</span><span class="pill g">${ck} Seller ID verified</span><span class="pill i">${shield} Escrow</span></div>
+<div class="small muted b">12-month revenue · Stripe connected</div>${bars(L[1].m,90)}
+<div class="fin" style="margin-top:12px"><div><span>Monthly revenue</span><b>$11.5k</b></div><div><span>Profit margin</span><b>75%</b></div><div><span>Current bid</span><b>$372k</b></div></div>
+<div class="float" style="top:-18px;right:-14px"><span class="pill g">${ck}</span> GA4 · Stripe · ID checks passed</div>
+<div class="float" style="bottom:-16px;left:-14px">🔒 Funds held in escrow until transfer</div>`;
+$('#chips').innerHTML=['Verified listings only','GA4-connected revenue','Escrow protected','Dedicated broker support'].map(c=>`<span class="chip">${ck}${c}</span>`).join('');
+$('#featGrid').innerHTML=L.slice(0,6).map(l=>card(l,true)).join('');
+const cats=[['SaaS & Software','SaaS','⚙️'],['Amazon FBA','Amazon FBA','📦'],['eCommerce','eCommerce','🛒'],['Content Sites','Content site','📰'],['Newsletters','Newsletter','📬'],['Affiliate Sites','Affiliate site','🔗'],['Social Media','','📣'],['Mobile Apps','Mobile app','📱'],['Digital Products','','🧩']];
+$('#cats').innerHTML=cats.map(c=>{const n=L.filter(l=>l.t===c[1]).length;return `<button class="cat" onclick="S.f.t='${c[1]}';openApp('market')"><i>${c[2]}</i><div><b>${c[0]}</b><span>${n?n+' live listing'+(n>1?'s':''):'Coming soon'}</span></div></button>`}).join('');
+setHow(S.how);
+const feats=[['Verified financials','Sellers connect GA4, Stripe, PayPal or Shopify. We read the numbers straight from the source — the seller never types them in.',`<div class="small muted b" style="margin-bottom:6px">Connected sources</div>${[['Stripe','1,140 subscriptions · $11.5k MRR'],['Google Analytics 4','9.8k monthly visits'],['PayPal','$412 last 30 days'],['Shopify','Not applicable']].map((s,i)=>`<div class="srcrow"><span><b>${s[0]}</b><br><span class="muted small">${s[1]}</span></span>${i<3?`<span class="pill g">${ck} Verified</span>`:'<span class="pill m">—</span>'}</div>`).join('')}`],
+['Pre-screened buyers','Every buyer passes ID verification and proof-of-funds before they can bid or unlock financials. No tyre-kickers.',`<div class="small muted b" style="margin-bottom:8px">Buyer profile · Priya N.</div><div class="badges"><span class="pill g">${ck} ID verified</span><span class="pill g">${ck} Proof of funds $750k</span><span class="pill g">${ck} 2 closed deals</span></div><ul class="tl"><li class="done">Government ID checked</li><li class="done">Bank statement reviewed</li><li class="done">NDA signed</li><li class="cur">Financials unlocked</li></ul>`],
+['Full due diligence','Every listing ships with a 12-month P&L, traffic reports and trend analysis prepared by our analysts — before you make an offer.',`<div class="small muted b">Saltmarsh Recipes · 12-month revenue</div>${bars(L[2].m,90)}<div class="small muted b" style="margin-top:8px">Monthly traffic</div>${line(L[2].tm,70)}`],
+['Done-with-you migration','A dedicated broker runs the transfer: domains, hosting, accounts and payouts, with escrow released only when you confirm.',`<ul class="tl" style="margin:0"><li class="done">Escrow funded</li><li class="done">Due diligence (7 days)</li><li class="cur">Assets transferred — you confirm</li><li>Escrow released · 30-day support starts</li></ul>`]];
+$('#feats').innerHTML=feats.map(f=>`<div class="feat"><div><span class="eyebrow">${ck}</span><h3>${f[0]}</h3><p>${f[1]}</p></div><div class="fm">${f[2]}</div></div>`).join('');
+$('#vgrid').innerHTML=['Revenue data','Traffic analytics','Profit margins','Business age','Seller identity','Growth trends','Monetization','Migration plan'].map(v=>`<div>${ck}${v}</div>`).join('');
+$('#toolGrid').innerHTML=[['Website valuation calculator','🧮'],['SaaS valuation','⚙️'],['Content site valuation','📰'],['eCommerce valuation','🛒'],['Domain appraisal','🌐'],['Profit calculator','💹'],['Due diligence checklist','✅'],['Buying ROI calculator','📊']].map((t,i)=>`<button class="tool" onclick="pickTool(${i})"><i>${t[1]}</i>${t[0]}</button>`).join('');
+renderFees();
+$('#faq').innerHTML=[['How do you verify revenue?','Sellers connect Stripe, PayPal, Shopify or their ad network via read-only OAuth. We pull 12 months of transactions and reconcile them against the P&L. Listings that cannot connect a source are marked Basic.'],['What does it cost to buy?','Nothing. Buyers pay no fee. Escrow costs 0.5–1% of the deal value and can be split by agreement.'],['What are seller fees?','Listing is free. A success fee is charged only when the deal closes: 8% under $50k, 6% from $50k–$250k, 4% above $250k.'],['How does escrow work?','The buyer funds escrow, the seller transfers assets, the buyer confirms within the due-diligence window, and funds are released. Disputes go to our broker team.'],['How long does a sale take?','Domains and small assets close in 2–5 days; SaaS and FBA brands typically take 2–4 weeks with migration.'],['Can I sell an unverified business?','Yes, as a Basic listing. Basic listings get fewer views and no featured placement, so we recommend connecting at least one revenue source.']].map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+}
+function setHow(h){S.how=h;$('#tabB').classList.toggle('on',h==='buyers');$('#tabS').classList.toggle('on',h==='sellers');const st=h==='buyers'?[['Browse verified listings','Filter by type, revenue and price. Every badge is backed by a connected data source.'],['Review & analyze','Unlock the P&L, traffic reports and 12-month trends after a one-click NDA.'],['Make an offer','Bid in an auction or make an offer on a fixed-price listing. Sellers respond within 48 hours.'],['Secure escrow & transfer','Fund escrow, complete due diligence, confirm the transfer. Funds release when you say so.']]:[['Free valuation','Get a price range in 60 seconds from the same multiples our brokers use.'],['List & get matched','Connect your sources, and we match you with pre-qualified buyers in your category.'],['We filter & negotiate','Your broker screens offers, handles questions and negotiates on your behalf.'],['Close & get paid','Escrow releases to your payout method as soon as the buyer confirms the transfer.']];$('#steps').innerHTML=st.map((s,i)=>`<div class="step"><i>${i+1}</i><b>${s[0]}</b><p>${s[1]}</p></div>`).join('')}
+function setSiteCur(c){S.siteCur=c;$('#curU').classList.toggle('on',c==='USD');$('#curG').classList.toggle('on',c==='GBP');renderFees()}
+function renderFees(){const c=S.siteCur,m=n=>money(n,c);$('#feesBox').innerHTML=`<div class="card"><span class="pill a">Buyers</span><h3 style="margin-top:10px">Free. Always.</h3><p class="muted" style="margin:0 0 12px">No membership, no bidding fee, no closing fee.</p><table><tr><td>Browse & unlock financials</td><td class="b good">Free</td></tr><tr><td>Bid or make offers</td><td class="b good">Free</td></tr><tr><td>Escrow fee</td><td>0.5–1% of deal value</td></tr><tr><td>Broker support & migration</td><td class="b good">Included</td></tr></table></div>
+<div class="card"><span class="pill a">Sellers</span><h3 style="margin-top:10px">Free listing + success fee</h3><p class="muted" style="margin:0 0 12px">You pay only when the deal closes.</p><table><tr><th>Sale price</th><th>Success fee</th></tr><tr><td>Under ${m(50000)}</td><td class="b">8%</td></tr><tr><td>${m(50000)} – ${m(250000)}</td><td class="b">6%</td></tr><tr><td>Over ${m(250000)}</td><td class="b">4%</td></tr><tr><td>Featured listing (optional)</td><td>from ${full(49,c)}</td></tr></table></div>`;
+$('#cmp').innerHTML=`<table><tr><th>Platform</th><th>Seller fee</th><th>Listing fee</th><th>Verified data</th><th>Escrow</th></tr><tr><td class="b">Acquirely</td><td>4–8% success fee</td><td class="good b">Free</td><td><span class="pill g">${ck} Source-connected</span></td><td>Included</td></tr><tr><td>Flippa</td><td>10% success fee</td><td>Listing fee</td><td>Partial</td><td>Third party</td></tr><tr><td>Empire Flippers</td><td>15% commission</td><td>Free</td><td>Vetted</td><td>Included</td></tr><tr><td>Acquire.com</td><td>6% closing fee</td><td>Free</td><td>Self-reported</td><td>Third party</td></tr></table>`}
+function pickTool(i){if(i===0){go('tools');return}const types=['','SaaS','Content site','eCommerce'];if(i<4){$('#cType').value=types[i];go('tools');toast(types[i]+' preset applied to the calculator');return}toast('This tool is coming soon')}
+function calc(){const url=$('#cUrl').value.trim(),rev=+$('#cRev').value,exp=+$('#cExp').value,tr=+$('#cTr').value,age=+$('#cAge').value,t=$('#cType').value;const e=$('#cErr');e.textContent='';if(!url){e.textContent='Enter your website URL.';return}if(!(rev>0)){e.textContent='Monthly revenue must be greater than 0.';return}if(exp<0||tr<0||age<0){e.textContent='Numbers cannot be negative.';return}
+const v=valuation(rev,exp,tr,age,t);const r=$('#cRes');if(!v){r.innerHTML='<span class="b" style="color:var(--bad)">No net profit yet</span><span class="small muted">Valuation multiples apply to monthly net profit. Reduce expenses or wait for revenue to exceed costs.</span>';return}
+r.innerHTML=`<span class="small muted b">Estimated value for ${esc(url)}</span><span class="big">${full(v.pt,'USD')}</span><span class="b">Range ${money(v.lo,'USD')} – ${money(v.hi,'USD')}</span><span class="small">${v.m}× monthly net profit of ${full(v.net,'USD')} (${t}: ${v.mlo}–${v.mhi}×)</span>${v.notes.length?`<span class="small muted">Adjustments: ${v.notes.join(' · ')}</span>`:''}<div style="margin-top:8px"><button class="btn pri" onclick="listFromCalc()">List it — start free listing →</button></div>`}
+function listFromCalc(){const d=S.sell.d;d.url=$('#cUrl').value.trim();d.name=d.url.replace(/^https?:\/\//,'').replace(/\/.*$/,'')||'My business';d.type=$('#cType').value;d.rev=+$('#cRev').value;d.exp=+$('#cExp').value;d.age=+$('#cAge').value;d.months=null;S.sell.step=0;S.persona='seller';S.cur='GBP';openApp('sell');toast('Valuation carried into your listing')}
+function subscribe(){const v=$('#nlEmail').value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){$('#nlErr').textContent='Enter a valid email address.';return}$('#nlErr').textContent='';$('#nlEmail').value='';toast('Subscribed — first digest lands Tuesday')}
+/* ---------- app ---------- */
+const PAGES=[['market','Marketplace',()=>L.length],['deals','My deals',()=>S.persona==='buyer'?S.deals.length:0],['sell','Sell',()=>''],['mylist','My listings',()=>S.persona==='seller'?S.myL.length:0],['msgs','Messages',()=>S.threads.length],['store','Store',()=>PR.length],['account','Account',()=>'']];
+function nav(p){S.page=p;S.listing=null;renderApp()}
+function renderApp(){const P=PERS[S.persona];$('#snav').innerHTML=PAGES.map(p=>`<button class="${S.page===p[0]||(p[0]==='market'&&S.page==='listing')?'on':''}" onclick="nav('${p[0]}')">${p[1]}${p[2]()!==''?`<span class="n">${p[2]()}</span>`:''}</button>`).join('');
+$('#persona').innerHTML=`<span class="av">${P.n.split(' ').map(w=>w[0]).join('')}</span><div><b>${P.role}: ${P.n}</b><span>${P.cur} · ${FLAG[P.c]} · click to switch</span></div>`;
+const R={market:pgMarket,listing:pgListing,deals:pgDeals,sell:pgSell,mylist:pgMyList,msgs:pgMsgs,store:pgStore,account:pgAccount};$('#main').innerHTML=R[S.page]()}
+function head(t,sub,tools=''){return `<div class="phead"><div><h1>${t}</h1><p>${sub}</p></div><div class="row">${tools}</div></div>`}
+function switchPersona(){S.persona=S.persona==='buyer'?'seller':'buyer';S.cur=PERS[S.persona].cur;toast(`Switched to ${PERS[S.persona].role}: ${PERS[S.persona].n} (${S.cur})`);renderApp()}
+/* marketplace */
+function filtered(){const f=S.f;let a=L.filter(l=>(!f.q||(l.n+' '+l.t+' '+l.i+' '+l.d).toLowerCase().includes(f.q.toLowerCase()))&&(!f.t||l.t===f.t)&&(!f.i||l.i===f.i)&&(!f.pmin||l.price>=+f.pmin)&&(!f.pmax||l.price<=+f.pmax)&&(!f.rev||l.rev/12>=+f.rev)&&(!f.ver||(f.ver==='v'?l.ver:!l.ver)));const s={latest:(a,b)=>b.id-a.id,views:(a,b)=>b.views-a.views,price:(a,b)=>a.price-b.price,rev:(a,b)=>b.rev-a.rev}[f.sort];return a.sort(s)}
+function setF(k,v){S.f[k]=v;renderApp()}
+function pgMarket(){const f=S.f;const opt=(arr,cur)=>arr.map(o=>`<option value="${o[0]}" ${cur===o[0]?'selected':''}>${o[1]}</option>`).join('');const inds=[...new Set(L.map(l=>l.i))].sort();
+if(!S.loaded){S.loaded=true;setTimeout(renderApp,900);return head('Marketplace','Loading verified listings…')+`<div class="lgrid">${'<div class="skel"></div>'.repeat(6)}</div>`}
+const res=filtered();
+return head('Marketplace',`${res.length} of ${L.length} listings`,`<button class="btn" onclick="saveSearch()">🔔 Save search &amp; alert me</button>`)+
+(S.saved.length?`<div class="row" style="margin:-8px 0 14px">${S.saved.map((s,i)=>`<span class="pill a">🔔 ${esc(s)} <button class="x" style="width:18px;height:18px;font-size:11px;margin-left:4px" onclick="S.saved.splice(${i},1);renderApp()" aria-label="Remove saved search">×</button></span>`).join('')}</div>`:'')+
+`<div class="mkt"><div class="filters">
+<div class="field"><label>Search</label><input value="${esc(f.q)}" placeholder="Name, type, keyword" oninput="S.f.q=this.value;renderApp();this.focus()"></div>
+<div class="field"><label>Asset type</label><select onchange="setF('t',this.value)"><option value="">All types</option>${opt(TYPES.map(t=>[t,t]),f.t)}</select></div>
+<div class="field"><label>Industry</label><select onchange="setF('i',this.value)"><option value="">All industries</option>${opt(inds.map(t=>[t,t]),f.i)}</select></div>
+<div class="field"><label>Asking price (USD)</label><div class="rng"><input type="number" placeholder="Min" value="${f.pmin}" onchange="setF('pmin',this.value)"><input type="number" placeholder="Max" value="${f.pmax}" onchange="setF('pmax',this.value)"></div></div>
+<div class="field"><label>Monthly revenue</label><select onchange="setF('rev',this.value)">${opt([['','Any'],['1000','$1k+'],['5000','$5k+'],['10000','$10k+'],['25000','$25k+']],f.rev)}</select></div>
+<div class="field"><label>Verification</label><select onchange="setF('ver',this.value)">${opt([['','All'],['v','Verified only'],['b','Basic']],f.ver)}</select></div>
+<div class="field"><label>Sort</label><select onchange="setF('sort',this.value)">${opt([['latest','Latest'],['views','Most viewed'],['price','Price low → high'],['rev','Highest revenue']],f.sort)}</select></div>
+<button class="btn ghost sm" onclick="S.f={q:'',t:'',i:'',pmin:'',pmax:'',rev:'',ver:'',sort:'latest'};renderApp()">Reset filters</button></div>
+<div>${res.length?`<div class="lgrid">${res.map(l=>card(l)).join('')}</div>`:`<div class="empty"><b>No listings match these filters</b>Try widening the price range or clearing the asset type.<div style="margin-top:12px"><button class="btn" onclick="S.f={q:'',t:'',i:'',pmin:'',pmax:'',rev:'',ver:'',sort:'latest'};renderApp()">Clear filters</button></div></div>`}</div></div>`}
+function saveSearch(){const f=S.f;const parts=[f.t||'All types',f.i,f.pmin||f.pmax?`${f.pmin?money(+f.pmin,'USD'):'$0'}–${f.pmax?money(+f.pmax,'USD'):'any'}`:'',f.rev?`≥${money(+f.rev,'USD')}/mo`:'',f.ver==='v'?'verified':'',f.q?`"${f.q}"`:''].filter(Boolean).join(' · ');S.saved.push(parts);toast('Saved — we will email you when a match goes live');renderApp()}
+/* listing detail */
+function openListing(id){S.listing=id;S.page='listing';if(S.view!=='app')setView('app');else renderApp();window.scrollTo(0,0)}
+function pgListing(){const l=L.find(x=>x.id===S.listing);const un=S.nda[l.id];const mr=l.rev/12,mp=l.pr/12;const mult=(l.mode==='auction'?l.cur:l.price)/(l.pr||1);
+const blur=un?'':'filter:blur(5px);user-select:none';
+return `<button class="btn ghost sm" onclick="nav('market')">← Back to marketplace</button>
+<div class="phead" style="margin-top:12px"><div><div class="row" style="margin-bottom:6px"><span class="pill a">${l.t}</span><span class="muted small">${l.i} · ${FLAG[l.c]} · listed ${fd('2026-08-2'+(l.id%9+1))}</span></div><h1>${esc(l.n)}</h1>
+<div class="badges" style="margin-top:10px">${l.ver?`<span class="pill g">${ck} Revenue verified</span><span class="pill g">${ck} Traffic confirmed</span>`:'<span class="pill m">Basic listing · self-reported</span>'}<span class="pill g">${ck} Seller ID verified</span><span class="pill i">${shield} Escrow protected</span><span class="pill i">30-day support</span></div></div></div>
+<div class="det"><div class="stack">
+<div class="card"><div class="row sb"><h3 style="font-size:17px">Financial overview</h3>${un?`<span class="pill g">${ck} Full financials unlocked</span>`:`<button class="btn sm pri" onclick="ndaModal(${l.id})">🔒 Unlock full financials</button>`}</div>
+<div class="fin" style="margin-top:14px"><div><span>Monthly revenue</span><b>${money(mr)}</b></div><div><span>Monthly profit</span><b>${money(mp)}</b></div><div><span>12-mo revenue</span><b>${money(l.rev)}</b></div><div><span>Annual profit</span><b>${money(l.pr)}</b></div><div><span>${l.mode==='auction'?'Current bid':'Asking price'}</span><b>${money(l.mode==='auction'?l.cur:l.price)}</b></div><div><span>Multiple</span><b>${mult.toFixed(1)}× profit</b></div></div>
+<div class="grid g2" style="margin-top:16px"><div><div class="small muted b">12-month revenue${l.ver?' · source-connected':''}</div><div style="${blur}">${bars(l.m)}</div></div><div><div class="small muted b">Monthly traffic</div><div style="${blur}">${line(l.tm)}</div></div></div>${un?'':'<p class="tiny muted" style="margin:6px 0 0">Charts, P&amp;L and source exports are behind a one-click NDA.</p>'}</div>
+<div class="card"><h3 style="font-size:17px">Traffic &amp; audience</h3><div class="fin" style="margin-top:12px"><div><span>Pageviews / mo</span><b>${num(Math.round(l.tr*1.9))}</b></div><div><span>Unique visitors</span><b>${num(l.tr)}</b></div><div><span>Email subscribers</span><b>${num(l.subs)}</b></div></div><div style="margin-top:14px" class="small muted b">Top sources</div>${l.src.map(s=>`<div class="row" style="margin-top:6px"><span style="width:130px" class="small">${s[0]}</span><div class="prog grow"><i style="width:${s[1]}%"></i></div><span class="small mono" style="width:36px;text-align:right">${s[1]}%</span></div>`).join('')}</div>
+<div class="card"><h3 style="font-size:17px">Operations</h3><div class="fin" style="margin-top:12px"><div><span>Team size</span><b>${l.team||'Solo'}</b></div><div><span>Business age</span><b>${Math.floor(l.age/12)}y ${l.age%12}m</b></div><div><span>Country</span><b>${FLAG[l.c]}</b></div><div><span>Hours / week</span><b>${l.hrs}</b></div><div><span>Transfer time</span><b>${l.tt}</b></div><div><span>Domain rating</span><b>${l.dr}</b></div></div></div>
+<div class="card"><h3 style="font-size:17px">About this business</h3><p style="margin:10px 0 0;color:var(--ink-2)">${l.d}</p></div>
+<div class="card"><h3 style="font-size:17px">Assets included</h3><ul class="ul" style="margin-top:10px">${l.a.map(a=>`<li>${ck} ${a}</li>`).join('')}</ul></div>
+</div>
+<div class="stack"><div class="card offer">${l.mode==='auction'?`<span class="small muted b">Current bid</span><div class="big">${full(l.cur)}</div><div class="row small muted" style="margin:4px 0 12px"><span>${l.bids} bids</span>·<span>ends in ${l.ends}</span>·<span>increment ${full(l.inc)}</span></div><div class="field"><label>Your bid (${S.cur})</label><input id="bidIn" type="number" placeholder="${Math.round((l.cur+l.inc)*(S.cur==='GBP'?.8:1))}"></div><div id="bidErr" class="err" style="margin-top:6px"></div><button class="btn pri" style="width:100%;justify-content:center;margin-top:10px" onclick="placeBid(${l.id})">Place bid</button>`:
+`<span class="small muted b">Buy now</span><div class="big">${full(l.price)}</div><div class="small muted" style="margin:4px 0 12px">${mult.toFixed(1)}× annual profit · ${l.views} views · ${l.w} watching</div><div class="field"><label>Your offer (${S.cur})</label><input id="bidIn" type="number" placeholder="${Math.round(l.price*.9*(S.cur==='GBP'?.8:1))}"></div><div id="bidErr" class="err" style="margin-top:6px"></div><div class="grid g2" style="margin-top:10px;gap:8px"><button class="btn" onclick="makeOffer(${l.id},false)">Make offer</button><button class="btn pri" onclick="makeOffer(${l.id},true)">Buy now</button></div>`}
+<p class="tiny muted" style="margin:12px 0 0">${shield} Funds are held in escrow until you confirm the transfer. Buyers pay no fee.</p></div>
+<div class="card"><div class="row"><span class="av">${l.s.n.split(' ').map(w=>w[0]).join('')}</span><div><b>${l.s.n}</b><div class="small muted">Seller since ${l.s.since} · ${l.s.deals} closed deal${l.s.deals===1?'':'s'}</div></div></div><div class="badges" style="margin:10px 0"><span class="pill g">${ck} ID verified</span><span class="pill g">${ck} Responds in ~4h</span></div><button class="btn" style="width:100%;justify-content:center" onclick="askSeller(${l.id})">💬 Ask a question</button></div>
+</div></div>`}
+function ndaModal(id){modal(`<div class="row sb"><h3>Non-disclosure agreement</h3><button class="x" onclick="closeAll()" aria-label="Close">×</button></div><p class="muted small" style="margin:10px 0">By unlocking the full financials for <b>${esc(L.find(l=>l.id===id).n)}</b> you agree not to share the P&amp;L, source exports or seller identity with third parties for 24 months, and not to contact suppliers, customers or staff without the seller's consent.</p><div class="card" style="background:var(--surface-2);font-size:13px;max-height:120px;overflow:auto">1. Confidential information includes all financial statements, analytics exports, customer data and operating procedures disclosed via Acquirely.<br>2. The buyer will use the information solely to evaluate the acquisition.<br>3. This agreement is governed by the laws of the seller's jurisdiction.<br>4. Acquirely records the acceptance timestamp and buyer ID.</div><label class="row" style="margin:14px 0;cursor:pointer"><input type="checkbox" id="ndaCk" onchange="$('#ndaGo').disabled=!this.checked"> <span class="small">I have read and accept the NDA as ${PERS[S.persona].n}</span></label><div class="row" style="justify-content:flex-end"><button class="btn" onclick="closeAll()">Cancel</button><button class="btn pri" id="ndaGo" disabled onclick="acceptNda(${id})">Continue</button></div>`)}
+function acceptNda(id){$('#mbox').innerHTML='<div class="center" style="padding:20px"><b>Recording acceptance…</b><div class="prog" style="margin-top:14px"><i id="ndaP" style="width:0"></i></div></div>';setTimeout(()=>{$('#ndaP').style.width='100%'},30);setTimeout(()=>{S.nda[id]=true;closeAll();toast('Financials unlocked · NDA recorded');renderApp()},1300)}
+function bidVal(){const v=+$('#bidIn').value;return S.cur==='GBP'?v/.8:v}
+function placeBid(id){const l=L.find(x=>x.id===id);const v=bidVal();const e=$('#bidErr');if(!(v>0)){e.textContent='Enter a bid amount.';return}if(v<l.cur+l.inc){e.textContent=`Bid must be at least ${full(l.cur+l.inc)} (current bid + ${full(l.inc)} increment).`;return}l.cur=Math.round(v);l.bids++;addDeal(l,v,'Bid');toast(`Bid of ${full(v)} placed — you are the highest bidder`);renderApp()}
+function makeOffer(id,buy){const l=L.find(x=>x.id===id);const v=buy?l.price:bidVal();const e=$('#bidErr');if(!buy&&!(v>0)){e.textContent='Enter an offer amount.';return}if(!buy&&v<l.price*.5){e.textContent=`Offers below 50% of asking (${full(l.price*.5)}) are auto-declined.`;return}addDeal(l,v,buy?'Buy now':'Offer');toast(buy?'Buy-now request sent — seller has 48h to accept':`Offer of ${full(v)} submitted`);renderApp()}
+function addDeal(l,v,kind){if(S.persona==='seller'){S.persona='buyer';S.cur='USD';toast('Switched to Buyer: Priya N. to place this')}const d={id:Date.now(),lid:l.id,amt:Math.round(v),kind,st:'Submitted',at:today};S.deals.unshift(d);setTimeout(()=>{d.st=kind==='Bid'?'Submitted':'Accepted';if(kind!=='Bid'){toast(`${l.n}: seller accepted your ${kind.toLowerCase()} — fund escrow in My deals`);if(S.page==='deals')renderApp()}},3000);if(S.page==='listing')return}
+function askSeller(id){const l=L.find(x=>x.id===id);let t=S.threads.find(x=>x.re===l.n);if(!t){t={id:Date.now(),who:l.s.n,re:l.n,msgs:[]};S.threads.unshift(t)}S.thread=t.id;drawer(threadHtml(t,true))}
+function threadHtml(t,inDrawer){return `<div class="row sb"><div><b>${t.who}</b><div class="small muted">Re: ${esc(t.re)}</div></div>${inDrawer?'<button class="x" onclick="closeAll()" aria-label="Close">×</button>':''}</div><div style="margin:14px 0;display:flex;flex-direction:column;min-height:120px">${t.msgs.length?t.msgs.map(m=>`<div class="msg ${m.me?'me':''}">${esc(m.t)}<small>${m.me?'You':t.who} · ${m.at}</small></div>`).join(''):'<div class="empty" style="padding:24px"><b>No messages yet</b>Ask about revenue sources, transfer timing or anything else.</div>'}</div><div class="row"><input id="reply" class="grow" style="padding:10px 12px;border:1px solid var(--line-strong);border-radius:10px;min-width:0" placeholder="Write a message…" onkeydown="if(event.key==='Enter')sendMsg(${t.id},${inDrawer})"><button class="btn pri" onclick="sendMsg(${t.id},${inDrawer})">Send</button></div>`}
+function sendMsg(tid,inDrawer){const t=S.threads.find(x=>x.id===tid);const v=$('#reply').value.trim();if(!v){toast('Type a message first');return}t.msgs.push({me:1,t:v,at:'Sep 10'});const rr=()=>{if(inDrawer)drawer(threadHtml(t,true));else renderApp();const r=$('#reply');if(r)r.focus()};rr();setTimeout(()=>{const canned=['Thanks for the question. The seller dashboard export covers that — I will attach it to your data room tonight.','Good question. Transfer usually takes '+(L.find(l=>l.n===t.re)||{tt:'about a week'}).tt+' including the DNS handover.','Yes — happy to do a 30-min call after you unlock the financials.'];t.msgs.push({me:0,t:canned[t.msgs.length%3],at:'Sep 10'});if(S.thread===tid||inDrawer)rr();toast(`${t.who} replied`)},2000)}
+/* my deals */
+function pgDeals(){if(S.persona!=='buyer')return head('My deals','Offers and bids you have made as a buyer')+'<div class="empty"><b>No deals for this persona</b>Tom H. is a seller. Switch to Buyer: Priya N. at the bottom of the sidebar, or open My listings.</div>';
+const pc={Submitted:'i',Countered:'w',Accepted:'g','In escrow':'a',Transferred:'g'};
+return head('My deals',`${S.deals.length} active · click a row for the escrow timeline`)+(S.deals.length?`<div class="card" style="padding:0;overflow-x:auto"><table><tr><th>Listing</th><th>Type</th><th>Your amount</th><th>Status</th><th>Date</th><th></th></tr>${S.deals.map(d=>{const l=L.find(x=>x.id===d.lid);return `<tr class="trow" onclick="openDeal(${d.id})"><td class="b">${esc(l.n)}<div class="tiny muted">${l.t}</div></td><td>${d.kind}</td><td class="mono">${full(d.amt)}${d.st==='Countered'?`<div class="tiny warn" style="color:var(--warn)">Counter ${full(d.counter)}</div>`:''}</td><td><span class="pill ${pc[d.st]}">${d.st}</span></td><td class="small muted">${fd(d.at)}</td><td><button class="btn sm">Open</button></td></tr>`}).join('')}</table></div>`:'<div class="empty"><b>No deals yet</b>Place a bid or make an offer from any listing.</div>')}
+function openDeal(id){S.dl=id;renderDeal()}
+function renderDeal(){const d=S.deals.find(x=>x.id===S.dl);const l=L.find(x=>x.id===d.lid);const stI={Submitted:0,Countered:0,Accepted:1,'In escrow':2,Transferred:4}[d.st]+(d.dd?1:0);const steps=['Offer accepted','Fund escrow','Due diligence (7 days)','Confirm transfer'];
+let action='';if(d.st==='Submitted')action='<p class="small muted">Waiting for the seller (responds within 48h).</p>';else if(d.st==='Countered')action=`<div class="row"><button class="btn pri" onclick="dealAct('acceptCounter')">Accept counter ${full(d.counter)}</button><button class="btn" onclick="dealAct('decline')">Decline</button></div>`;else if(d.st==='Accepted')action=`<button class="btn pri" onclick="dealAct('fund')">🔒 Fund escrow ${full(d.amt)}</button>`;else if(d.st==='In escrow'&&!d.dd)action='<button class="btn pri" onclick="dealAct(\'dd\')">Start due diligence (7 days)</button>';else if(d.st==='In escrow')action='<button class="btn pri" onclick="dealAct(\'confirm\')">Confirm transfer &amp; release escrow</button>';else action=`<span class="pill g">${ck} Transferred · escrow released · 30-day support active</span>`;
+drawer(`<div class="row sb"><div><b>${esc(l.n)}</b><div class="small muted">${d.kind} · ${full(d.amt)} · ${fd(d.at)}</div></div><button class="x" onclick="closeAll()" aria-label="Close">×</button></div><div style="margin-top:12px"><span class="pill ${ {Submitted:'i',Countered:'w',Accepted:'g','In escrow':'a',Transferred:'g'}[d.st]}">${d.st}</span></div>
+<h4 style="margin-top:18px">Deal timeline</h4><ul class="tl">${steps.map((s,i)=>`<li class="${i<stI?'done':i===stI?'cur':''}">${s}${i<stI?' <span class="pill g">done</span>':''}</li>`).join('')}</ul><div id="dealProg"></div>${action}
+<div class="card" style="margin-top:18px;background:var(--surface-2)"><div class="small b">Escrow summary</div><div class="small muted">Deal value ${full(d.amt)} · escrow fee 0.75% ${full(d.amt*.0075)} · buyer fee $0</div></div>`)}
+function dealAct(a){const d=S.deals.find(x=>x.id===S.dl);if(a==='acceptCounter'){d.amt=d.counter;d.st='Accepted';toast('Counter accepted — fund escrow to proceed')}else if(a==='decline'){d.st='Submitted';S.deals=S.deals.filter(x=>x!==d);toast('Offer withdrawn');closeAll();renderApp();return}else if(a==='fund'){$('#dealProg').innerHTML='<div class="small muted">Transferring to escrow…</div><div class="prog" style="margin:6px 0 12px"><i id="dp" style="width:0"></i></div>';setTimeout(()=>$('#dp').style.width='100%',30);setTimeout(()=>{d.st='In escrow';toast('Escrow funded · seller notified');renderDeal();renderApp()},1400);return}else if(a==='dd'){d.dd=1;toast('Due diligence window opened · 7 days')}else if(a==='confirm'){d.st='Transferred';toast('Transfer confirmed · escrow released to seller')}renderDeal();renderApp()}
+/* sell wizard */
+function sd(k,v){S.sell.d[k]=v}
+function pgSell(){const s=S.sell,d=s.d;const names=['Business basics','Financials','Verify','Price','Review & submit'];
+if(s.step===1&&!d.months){const r=+d.rev||0;d.months=series(r*12,.08,3)}
+const bodies=[()=>`<div class="grid g2"><div class="field"><label>Business name</label><input value="${esc(d.name)}" oninput="sd('name',this.value)" placeholder="Saltmarsh Recipes"></div><div class="field"><label>URL</label><input value="${esc(d.url)}" oninput="sd('url',this.value)" placeholder="https://"></div><div class="field"><label>Asset type</label><select onchange="sd('type',this.value)">${['Content site','SaaS','eCommerce','Agency','Amazon FBA','Mobile app','Newsletter','Affiliate site','Domain'].map(t=>`<option ${d.type===t?'selected':''}>${t}</option>`).join('')}</select></div><div class="field"><label>Industry</label><input value="${esc(d.ind)}" oninput="sd('ind',this.value)" placeholder="Food, Finance, Pets…"></div><div class="field"><label>Country</label><select onchange="sd('country',this.value)">${Object.keys(FLAG).map(c=>`<option value="${c}" ${d.country===c?'selected':''}>${FLAG[c]}</option>`).join('')}</select></div><div class="field"><label>Business age (months)</label><input type="number" value="${d.age}" oninput="sd('age',+this.value)"></div></div>`,
+()=>`<div class="grid g2"><div class="field"><label>Monthly revenue (USD)</label><input type="number" value="${d.rev}" oninput="sd('rev',+this.value);S.sell.d.months=null" placeholder="8200"></div><div class="field"><label>Monthly expenses (USD)</label><input type="number" value="${d.exp}" oninput="sd('exp',+this.value)" placeholder="1100"></div></div><div class="small muted b" style="margin:16px 0 6px">12-month revenue table (auto-filled from monthly revenue — edit any cell)</div><div style="overflow-x:auto"><table><tr>${MO.map((m,i)=>`<th>${MO[(i+9)%12]}</th>`).join('')}</tr><tr>${d.months.map((v,i)=>`<td><input class="mono" style="width:70px;border:1px solid var(--line);border-radius:6px;padding:4px 6px;font-size:12.5px" type="number" value="${v}" onchange="S.sell.d.months[${i}]=+this.value"></td>`).join('')}</tr></table></div><div class="small muted" style="margin-top:8px">12-month total: <b class="mono">${full(d.months.reduce((a,b)=>a+b,0),'USD')}</b></div>`,
+()=>`<p class="muted small" style="margin:0 0 14px">Connect at least one revenue source to earn the <span class="pill g">${ck} Verified</span> badge. Read-only OAuth — we never store credentials.</p><div class="grid g2">${[['stripe','Stripe','Subscriptions & MRR'],['paypal','PayPal','Transactions'],['shopify','Shopify','Orders & payouts'],['ga4','Google Analytics 4','Traffic & sources']].map(c=>{const st=s.conn[c[0]];return `<div class="card row sb"><div><b>${c[1]}</b><div class="small muted">${c[2]}</div></div>${st==='ok'?`<span class="pill g">${ck} Connected</span>`:st==='load'?`<div style="width:90px"><div class="prog"><i id="cp-${c[0]}" style="width:0"></i></div></div>`:`<button class="btn sm" onclick="connect('${c[0]}')">Connect</button>`}</div>`}).join('')}</div>`,
+()=>{const v=valuation(+d.rev,+d.exp,25000,+d.age,d.type);if(v&&!d.price){d.price=Math.round(v.pt/1000)*1000;d.reserve=Math.round(v.lo/1000)*1000}return `<div class="result" style="margin-bottom:16px">${v?`<span class="small b muted">Suggested valuation</span><span class="big">${full(v.pt,'USD')}</span><span class="b">Range ${money(v.lo,'USD')} – ${money(v.hi,'USD')} · ${v.m}× monthly net profit</span>${v.notes.length?`<span class="small muted">${v.notes.join(' · ')}</span>`:''}`:'<b>Add revenue above expenses to get a suggestion.</b>'}</div><div class="tabs" style="margin-bottom:14px"><button class="${d.mode==='fixed'?'on':''}" onclick="sd('mode','fixed');renderApp()">Fixed price</button><button class="${d.mode==='auction'?'on':''}" onclick="sd('mode','auction');renderApp()">Auction</button></div><div class="grid g2"><div class="field"><label>${d.mode==='auction'?'Starting bid (USD)':'Asking price (USD)'}</label><input type="number" value="${d.price}" oninput="sd('price',+this.value)"></div>${d.mode==='auction'?`<div class="field"><label>Reserve price (USD)</label><input type="number" value="${d.reserve}" oninput="sd('reserve',+this.value)"></div>`:''}</div>`},
+()=>{const conn=Object.values(s.conn).filter(x=>x==='ok').length;return `<div class="card" style="background:var(--surface-2)"><div class="grid g2"><div><div class="small muted">Business</div><b>${esc(d.name)}</b><div class="small">${esc(d.url)} · ${d.type} · ${FLAG[d.country]}</div></div><div><div class="small muted">Financials</div><b>${full(+d.rev,'USD')}/mo revenue</b><div class="small">${full(+d.exp,'USD')}/mo expenses · ${Math.round((d.rev-d.exp)/d.rev*100)||0}% margin</div></div><div><div class="small muted">Verification</div>${conn?`<span class="pill g">${ck} ${conn} source${conn>1?'s':''} connected</span>`:'<span class="pill m">Basic listing</span>'}</div><div><div class="small muted">Price</div><b>${full(+d.price,'USD')}</b><div class="small">${d.mode==='auction'?'Auction · reserve '+full(+d.reserve,'USD'):'Fixed price'}</div></div></div></div><p class="small muted" style="margin:12px 0 0">Listing is free. Success fee applies at close (4–8%). Our analysts review within 24h.</p>`}];
+return head('Sell your business',`Step ${s.step+1} of 5 · ${names[s.step]}`)+`<div class="card" style="max-width:820px"><div class="wiz">${names.map((n,i)=>`<div class="${i<=s.step?'on':''}" title="${n}"></div>`).join('')}</div><h3 style="font-size:19px;margin-bottom:14px">${names[s.step]}</h3><div id="wizErr" class="err" style="margin-bottom:10px"></div>${bodies[s.step]()}<div class="row sb" style="margin-top:22px"><button class="btn ghost" ${s.step?'':'disabled'} onclick="S.sell.step--;renderApp()">← Back</button>${s.step<4?`<button class="btn pri" onclick="wizNext()">Continue →</button>`:`<button class="btn pri lg" onclick="submitListing()">Submit listing</button>`}</div></div>`}
+function wizNext(){const d=S.sell.d,e=$('#wizErr');const s=S.sell.step;if(s===0){if(!d.name.trim()){e.textContent='Business name is required.';return}if(!/^https?:\/\/\S+\.\S+/.test(d.url)&&!/^\S+\.\S+$/.test(d.url)){e.textContent='Enter a valid URL (e.g. https://example.com).';return}}if(s===1){if(!(d.rev>0)){e.textContent='Monthly revenue must be greater than 0.';return}if(d.exp<0){e.textContent='Expenses cannot be negative.';return}}if(s===3&&!(d.price>0)){e.textContent='Set a price greater than 0.';return}S.sell.step++;renderApp()}
+function connect(k){S.sell.conn[k]='load';renderApp();setTimeout(()=>{const p=$('#cp-'+k);if(p)p.style.width='100%'},30);setTimeout(()=>{S.sell.conn[k]='ok';toast(k==='ga4'?'GA4 connected · 12 months of traffic imported':`${k[0].toUpperCase()+k.slice(1)} connected · revenue verified`);renderApp()},1600)}
+function submitListing(){const d=S.sell.d;const ver=Object.values(S.sell.conn).some(x=>x==='ok');const id=L.length+1;const rev=d.months.reduce((a,b)=>a+b,0);const l={id,n:d.name,t:d.type,i:d.ind||'General',c:d.country,age:d.age,dr:12,team:1,rev,pr:Math.max(0,rev-d.exp*12),tr:25000,price:d.price,mode:d.mode,bids:0,inc:2500,ends:'7d 0h',ver:ver?1:0,views:0,w:0,subs:0,hrs:5,tt:'7 days',trend:.08,d:`${d.type} listed by ${PERS.seller.n}.`,a:['Domain & site','Accounts & data exports'],s:{n:PERS.seller.n,since:2021,deals:0},src:[['Organic search',60],['Direct',40]],m:d.months.slice(),tm:series(300000,.05,id),cur:d.mode==='auction'?d.price:0};L.push(l);
+const row={lid:id,st:'In review',at:today};S.myL.unshift(row);if(S.persona!=='seller'){S.persona='seller';S.cur='GBP'}S.sell={step:0,conn:{},d:{name:'',url:'',type:'Content site',ind:'',country:'US',age:24,rev:'',exp:'',months:null,mode:'fixed',price:'',reserve:''}};S.page='mylist';renderApp();toast('Submitted · analysts are reviewing your listing');setTimeout(()=>{row.st='Live';l.views=14;l.w=2;toast(`${l.n} is now live on the marketplace`);if(S.page==='mylist')renderApp()},3000)}
+/* my listings */
+function pgMyList(){if(S.persona!=='seller')return head('My listings','Businesses you are selling')+'<div class="empty"><b>Priya has no listings</b>Switch to Seller: Tom H. at the bottom of the sidebar to see the seller side, or list something via Sell.</div>';
+const pc={Live:'g','In review':'w','Under offer':'a',Sold:'m'};return head('My listings',`${S.myL.length} listings · click a row to manage offers`,`<button class="btn pri" onclick="nav('sell')">+ New listing</button>`)+`<div class="card" style="padding:0;overflow-x:auto"><table><tr><th>Listing</th><th>Status</th><th>Views</th><th>Watchers</th><th>Offers</th><th>Price</th><th>Listed</th></tr>${S.myL.map(r=>{const l=L.find(x=>x.id===r.lid);const o=S.offers.filter(x=>x.lid===r.lid);const pend=o.filter(x=>x.st==='Pending').length;return `<tr class="trow" onclick="openMyListing(${r.lid})"><td class="b">${esc(l.n)}<div class="tiny muted">${l.t} · ${l.ver?'Verified':'Basic'}</div></td><td><span class="pill ${pc[r.st]}">${r.st}</span></td><td class="mono">${num(l.views)}</td><td class="mono">${l.w}</td><td>${o.length}${pend?` <span class="pill w">${pend} new</span>`:''}</td><td class="mono">${full(l.mode==='auction'?l.cur:l.price)}</td><td class="small muted">${fd(r.at)}</td></tr>`}).join('')}</table></div>`}
+function openMyListing(lid){S.dl=lid;S.counterId=null;renderMyListing()}
+function renderMyListing(){const lid=S.dl;const l=L.find(x=>x.id===lid);const r=S.myL.find(x=>x.lid===lid);const o=S.offers.filter(x=>x.lid===lid);const pc={Pending:'w',Accepted:'g',Countered:'i',Declined:'m'};
+drawer(`<div class="row sb"><div><b>${esc(l.n)}</b><div class="small muted">${l.t} · ${l.mode==='auction'?'Auction':'Fixed'} · <span class="pill ${ {Live:'g','In review':'w','Under offer':'a'}[r.st]||'m'}">${r.st}</span></div></div><button class="x" onclick="closeAll()" aria-label="Close">×</button></div>
+<div class="fin" style="margin:14px 0"><div><span>Views</span><b>${num(l.views)}</b></div><div><span>Watchers</span><b>${l.w}</b></div><div><span>${l.mode==='auction'?'Current bid':'Asking'}</span><b>${money(l.mode==='auction'?l.cur:l.price)}</b></div></div>
+<h4>Offers (${o.length})</h4>${o.length?o.map(x=>`<div class="card" style="margin-top:10px"><div class="row sb"><div><b>${x.buyer}</b> <span class="pill g">${ck} ID verified</span><div class="small muted">${full(x.amt)}${x.counter?' · countered at '+full(x.counter):''} · ${fd(x.at)}</div></div><span class="pill ${pc[x.st]}">${x.st}</span></div>${x.st==='Pending'?(S.counterId===x.id?`<div class="row" style="margin-top:10px"><input id="cAmt" type="number" class="grow" style="padding:8px 10px;border:1px solid var(--line-strong);border-radius:8px;min-width:0" placeholder="Counter amount (${S.cur})"><button class="btn sm pri" onclick="offerAct(${x.id},'counterGo')">Send</button><button class="btn sm ghost" onclick="S.counterId=null;renderMyListing()">Cancel</button></div><div id="cErr2" class="err" style="margin-top:4px"></div>`:`<div class="row" style="margin-top:10px"><button class="btn sm pri" onclick="offerAct(${x.id},'accept')">Accept</button><button class="btn sm" onclick="S.counterId=${x.id};renderMyListing()">Counter</button><button class="btn sm ghost" onclick="offerAct(${x.id},'decline')">Decline</button></div>`):''}</div>`).join(''):`<div class="empty" style="margin-top:10px;padding:24px"><b>No offers yet</b>${r.st==='In review'?'Offers open once the listing is live.':'Buyers usually make first contact within 3 days.'}</div>`}`)}
+function offerAct(id,a){const x=S.offers.find(o=>o.id===id);const r=S.myL.find(m=>m.lid===x.lid);if(a==='accept'){x.st='Accepted';r.st='Under offer';S.offers.filter(o=>o.lid===x.lid&&o.st==='Pending').forEach(o=>o.st='Declined');toast(`Accepted ${x.buyer}'s offer of ${full(x.amt)} — escrow instructions sent`)}else if(a==='decline'){x.st='Declined';toast('Offer declined')}else if(a==='counterGo'){let v=+$('#cAmt').value;if(S.cur==='GBP')v=v/.8;if(!(v>x.amt)){$('#cErr2').textContent='Counter must be higher than the offer.';return}x.st='Countered';x.counter=Math.round(v);S.counterId=null;toast(`Countered at ${full(v)} — ${x.buyer} notified`)}renderMyListing();renderApp()}
+/* messages */
+function pgMsgs(){const t=S.threads.find(x=>x.id===S.thread)||S.threads[0];S.thread=t.id;return head('Messages',`${S.threads.length} threads · sellers reply within ~4h (2 s in this demo)`)+`<div class="threads"><div class="tlist">${S.threads.map(x=>`<button class="${x.id===t.id?'on':''}" onclick="S.thread=${x.id};renderApp()"><b class="small">${x.who}</b><div class="tiny muted">${esc(x.re)}</div><div class="small" style="margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc((x.msgs[x.msgs.length-1]||{t:'No messages yet'}).t)}</div></button>`).join('')}</div><div class="card">${threadHtml(t,false)}</div></div>`}
+/* store */
+function pgStore(){const cats=['All','n8n workflows','Notion templates','Code kits'];const list=PR.filter(p=>S.store.cat==='All'||p.cat===S.store.cat);const tc={Bronze:'m',Silver:'i',Gold:'w',Elite:'a'};
+return head('Store','Digital downloads from verified sellers · instant delivery',`<div class="tabs">${cats.map(c=>`<button class="${S.store.cat===c?'on':''}" onclick="S.store.cat='${c}';renderApp()">${c}</button>`).join('')}</div>`)+`<div class="pgrid">${list.map(p=>`<button class="pc" onclick="openProduct(${p.id})"><div class="th">${p.e}</div><div class="row sb"><span class="pill a">${p.cat}</span><span class="pill ${tc[p.tier]}">${p.tier} seller</span></div><b style="display:block;margin:8px 0 4px">${p.n}</b><div class="small muted">${p.sales} sales</div><div class="b" style="margin-top:8px;font-size:17px">${full(p.p)}</div></button>`).join('')}</div>
+<h3 style="font-size:17px;margin:28px 0 12px">Seller tiers</h3><div class="tier">${[['Bronze','0–49 sales','85% payout'],['Silver','50–199 sales','88% payout'],['Gold','200–499 sales','90% payout · featured slot'],['Elite','500+ sales','92% payout · homepage placement']].map(t=>`<div><span class="pill ${tc[t[0]]}">${t[0]}</span><div class="b" style="margin-top:8px">${t[1]}</div><div class="muted">${t[2]}</div></div>`).join('')}</div>`}
+function openProduct(id){const p=PR.find(x=>x.id===id);drawer(`<div class="row sb"><span class="pill a">${p.cat}</span><button class="x" onclick="closeAll()" aria-label="Close">×</button></div><div class="th" style="height:140px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;font-size:48px;margin:14px 0">${p.e}</div><h3>${p.n}</h3><p class="muted" style="margin:8px 0 14px">${p.d}</p><div class="fin"><div><span>Price</span><b>${full(p.p)}</b></div><div><span>Sales</span><b>${p.sales}</b></div><div><span>Seller tier</span><b>${p.tier}</b></div></div><ul class="ul" style="margin:14px 0">${['Instant download after purchase','Lifetime updates','7-day refund if it does not run','Licensed for unlimited own projects'].map(x=>`<li>${ck} ${x}</li>`).join('')}</ul><button class="btn pri lg" style="width:100%;justify-content:center" onclick="buyProduct(${p.id})">Buy for ${full(p.p)}</button>`)}
+function buyProduct(id){const p=PR.find(x=>x.id===id);p.sales++;closeAll();toast(`Purchased ${p.n} — download link sent to ${PERS[S.persona].email}`);renderApp()}
+/* account */
+function pgAccount(){const P=PERS[S.persona];return head('Account','Profile, verification and payouts')+`<div class="grid g2" style="max-width:900px"><div class="card"><h3 style="font-size:17px;margin-bottom:12px">Profile</h3><div class="row" style="margin-bottom:14px"><span class="av" style="width:48px;height:48px;font-size:16px">${P.n.split(' ').map(w=>w[0]).join('')}</span><div><b>${P.n}</b><div class="small muted">${P.role} · ${P.email}</div></div></div><div class="field" style="margin-bottom:10px"><label>Display name</label><input value="${P.n}"></div><div class="field" style="margin-bottom:10px"><label>Country</label><input value="${FLAG[P.c]}" readonly></div><div class="field"><label>Currency</label><select onchange="S.cur=this.value;PERS[S.persona].cur=this.value;renderApp()"><option ${S.cur==='USD'?'selected':''}>USD</option><option ${S.cur==='GBP'?'selected':''}>GBP</option></select></div><p class="tiny muted" style="margin:8px 0 0">Dates: ${fd(today)}</p></div>
+<div class="stack" style="display:flex;flex-direction:column;gap:16px"><div class="card"><h3 style="font-size:17px;margin-bottom:12px">Verification</h3>${[['Government ID','ok'],['Email & phone','ok'],[S.persona==='buyer'?'Proof of funds ($750k)':'Business ownership','ok'],['Tax form (W-8/W-9)',S.persona==='buyer'?'ok':'pending']].map(v=>`<div class="srcrow"><span>${v[0]}</span>${v[1]==='ok'?`<span class="pill g">${ck} Verified</span>`:'<span class="pill w">Pending</span>'}</div>`).join('')}</div>
+<div class="card"><h3 style="font-size:17px;margin-bottom:12px">Payout method</h3><div class="srcrow"><span><b>${S.persona==='buyer'?'Bank transfer (ACH)':'Bank transfer (Faster Payments)'}</b><br><span class="small muted">${S.persona==='buyer'?'Chase ····4471':'Monzo ····8820'}</span></span><span class="pill g">${ck} Default</span></div><button class="btn sm" style="margin-top:10px" onclick="toast('Payout settings are coming soon')">Change</button></div></div></div>`}
+/* overlays */
+function drawer(h){$('#drawer').innerHTML=h;$('#drawer').classList.add('on');$('#ov').classList.add('on')}
+function modal(h){$('#mbox').innerHTML=h;$('#modal').classList.add('on');$('#ov').classList.add('on')}
+function closeAll(){$('#drawer').classList.remove('on');$('#modal').classList.remove('on');$('#ov').classList.remove('on')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')closeAll()});
+/* init */
+renderSite();setView(location.hash==='#app'?'app':'site',false);
+</script><script>
+/* ---- shared mobile menu: adapts to each page's own nav breakpoint ---- */
+(function(){
+  var nav=document.querySelector('#site .nav')||document.querySelector('header.nav')||document.querySelector('.nav');
+  if(!nav)return;
+  var wrap=nav.querySelector('.wrap'); if(!wrap)return;
+  var links=wrap.querySelector('.links')||wrap.querySelector('nav'); if(!links)return;
+  var ctaBox=wrap.querySelector('.right,.cta');
+  var ctas=ctaBox?[].slice.call(ctaBox.children):[].slice.call(wrap.children).filter(function(n){
+    return n!==links&&n.classList&&n.classList.contains('btn');});
+  [].slice.call(nav.querySelectorAll('.burger')).forEach(function(b){b.remove();});
+  var burger=document.createElement('button');
+  burger.className='burger';burger.type='button';
+  burger.setAttribute('aria-label','Open menu');
+  burger.setAttribute('aria-expanded','false');
+  burger.setAttribute('aria-controls','mnav');
+  burger.innerHTML='<svg class="ic mi on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'+
+    '<svg class="ic mx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  (ctaBox||wrap).appendChild(burger);
+  var panel=document.createElement('div');
+  panel.className='mnav';panel.id='mnav';
+  nav.appendChild(panel);
+  function fill(){
+    var l=document.createElement('div');l.className='mlinks';
+    [].slice.call(links.children).forEach(function(n){var c=n.cloneNode(true);c.removeAttribute('id');l.appendChild(c);});
+    var c2=document.createElement('div');c2.className='mcta';
+    ctas.forEach(function(n){if(n===burger)return;var c=n.cloneNode(true);c.removeAttribute('id');
+      if(!c.classList.contains('btn'))c.className='btn';c2.appendChild(c);});
+    panel.innerHTML='';panel.appendChild(l);if(c2.children.length)panel.appendChild(c2);
+  }
+  function open(){fill();panel.classList.add('on');burger.setAttribute('aria-expanded','true');
+    burger.setAttribute('aria-label','Close menu');
+    burger.querySelector('.mi').classList.remove('on');burger.querySelector('.mx').classList.add('on');}
+  function close(){panel.classList.remove('on');burger.setAttribute('aria-expanded','false');
+    burger.setAttribute('aria-label','Open menu');
+    burger.querySelector('.mx').classList.remove('on');burger.querySelector('.mi').classList.add('on');}
+  burger.addEventListener('click',function(e){e.stopPropagation();
+    panel.classList.contains('on')?close():open();});
+  panel.addEventListener('click',function(e){if(e.target.closest('a,button'))setTimeout(close,0);});
+  document.addEventListener('click',function(e){
+    if(panel.classList.contains('on')&&!panel.contains(e.target)&&e.target!==burger)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('on')){close();burger.focus();}});
+  function sync(){var hidden=getComputedStyle(links).display==='none';
+    burger.style.display=hidden?'inline-flex':'none';
+    nav.classList.toggle('mob',hidden);
+    if(!hidden)close();}
+  addEventListener('resize',sync);addEventListener('orientationchange',sync);
+  addEventListener('hashchange',close);
+  if(window.ResizeObserver)new ResizeObserver(sync).observe(document.documentElement);
+  sync();
+})();
+</script>
+</body></html>

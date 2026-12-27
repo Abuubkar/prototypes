@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Winback Desk</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{--accent:#825D27;--accent-ink:#5D4119;--accent-soft:#F6EFE4;--bg:#F7F5F3;--surface:#FFFFFF;--surface-2:#FBFAF9;--ink:#221D16;--muted:#71685B;--line:#E6E2DB;--line-strong:#C7BFB3;--on-accent:#FFFFFF;--good:#146B4F;--good-soft:#DCEEE7;--warn:#8A5A00;--warn-soft:#FAEED2;--bad:#A6412C;--bad-soft:#F5E3DE;--info:#2B5390;--info-soft:#E0E8F5;--bar-accent:#DCB57A;--shadow:0 1px 2px rgba(18,20,24,.05),0 14px 40px rgba(18,20,24,.08);--r:12px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#DCB57A;--accent-ink:#EBD2AD;--accent-soft:#443622;--bg:#16130D;--surface:#221D16;--surface-2:#2B251D;--ink:#EEEBE7;--muted:#AEA598;--line:#3C352A;--line-strong:#5C5242;--on-accent:#16130D;--good:#5FC9A6;--good-soft:#0E2E25;--warn:#E3B24C;--warn-soft:#33280D;--bad:#EE9481;--bad-soft:#33170F;--info:#8AA6F0;--info-soft:#18233A;--bar-accent:#825D27;--shadow:0 1px 2px rgba(0,0,0,.5),0 14px 40px rgba(0,0,0,.5);--r:12px}}
+:root[data-theme="dark"]{--accent:#DCB57A;--accent-ink:#EBD2AD;--accent-soft:#443622;--bg:#16130D;--surface:#221D16;--surface-2:#2B251D;--ink:#EEEBE7;--muted:#AEA598;--line:#3C352A;--line-strong:#5C5242;--on-accent:#16130D;--good:#5FC9A6;--good-soft:#0E2E25;--warn:#E3B24C;--warn-soft:#33280D;--bad:#EE9481;--bad-soft:#33170F;--info:#8AA6F0;--info-soft:#18233A;--bar-accent:#825D27;--shadow:0 1px 2px rgba(0,0,0,.5),0 14px 40px rgba(0,0,0,.5);--r:12px}
+
+*{box-sizing:border-box}html{font-size:15px;scrollbar-gutter:stable;overflow-y:scroll}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;letter-spacing:-.015em;margin:0}
+.mono{font-family:"IBM Plex Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+.demoBar{background:var(--ink);color:var(--bg);font-size:12.5px;padding:7px 16px;text-align:center}
+.demoBar b{color:var(--bar-accent)}
+.app{display:grid;grid-template-columns:238px 1fr;min-height:100vh}
+aside{background:var(--surface);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:9px;padding:6px 8px 18px;font-family:"Fraunces",Georgia,serif;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.brand i{width:11px;height:11px;border-radius:50%;background:var(--accent);flex:none}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 10px;border:0;background:none;border-radius:8px;cursor:pointer;color:var(--muted);font-weight:500}
+.nav button:hover{background:var(--surface-2);color:var(--ink)}
+.nav button.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.nav button .n{margin-left:auto;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px}
+.sideFoot{margin-top:auto;font-size:12px;color:var(--muted);padding:8px;border-top:1px solid var(--line)}
+.sideFoot b{display:block;color:var(--ink);font-size:13px}
+main{padding:22px 28px 64px;min-width:0}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{font-size:23px}.top .sub{color:var(--muted);font-size:13px;margin-top:3px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:7px 12px;cursor:pointer;font-weight:600;font-size:13px;color:var(--muted)}
+.seg button.on{background:var(--accent);color:var(--on-accent)}
+.btn{border:1px solid var(--line-strong);background:var(--surface);border-radius:8px;padding:8px 13px;cursor:pointer;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.sm{padding:5px 10px;font-size:12px;white-space:nowrap}
+.btn.ghost{border-color:transparent;background:none;color:var(--accent-ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.nav button:focus-visible,.seg button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin-bottom:16px;box-shadow:var(--shadow)}
+.big{font-family:"Fraunces",Georgia,serif;font-size:58px;font-weight:700;line-height:.9;letter-spacing:-.03em;white-space:nowrap}
+.big.up{color:var(--good)}.big.down{color:var(--bad)}
+.big small{display:block;font-family:"IBM Plex Sans",sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.verdict{font-size:17px;color:var(--ink2);max-width:60ch}.verdict b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.stat .k{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:600}
+.stat .v{font-size:25px;font-weight:700;margin-top:4px;letter-spacing:-.01em}
+.stat .d{font-size:12px;color:var(--muted);margin-top:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.panelHead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.panelHead h3{font-family:"IBM Plex Sans",sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.panelHead .hint{font-size:12.5px;color:var(--muted);font-weight:400}
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:13px 16px;border-bottom:1px solid var(--line);width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0}
+.row:last-child{border-bottom:0}
+button.row{cursor:pointer}button.row:hover{background:var(--surface-2)}
+.row .mark{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none;background:var(--accent-soft);color:var(--accent-ink)}
+.row .mark.g{background:var(--good-soft);color:var(--good)}
+.row .mark.r{background:var(--bad-soft);color:var(--bad)}
+.row .t{display:block;font-weight:600;font-size:14.5px;line-height:1.35}
+.row .s{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.row .amt{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14px;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+.pill.a{background:var(--accent-soft);color:var(--accent-ink)}
+.pill.g{background:var(--good-soft);color:var(--good)}
+.pill.w{background:var(--warn-soft);color:var(--warn)}
+.pill.r{background:var(--bad-soft);color:var(--bad)}
+.pill.m{background:var(--surface-2);color:var(--muted)}
+.scroll{overflow-x:auto}
+.mtx{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
+.mtx th,.mtx td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center}
+.mtx th:first-child,.mtx td:first-child{text-align:left;font-weight:600}
+.mtx thead th{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700}
+.mtx thead th.you{color:var(--bad)}
+.mtx tbody tr:last-child td{border-bottom:0}
+.yes{color:var(--good);font-weight:700}.no{color:var(--bad);font-weight:700}
+.note{background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:11px 13px;font-size:13px;color:var(--muted)}
+.note b{color:var(--ink)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.card h3{font-size:16px;margin-bottom:8px}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.field label{font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select,.field textarea{padding:10px 12px;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface-2);font-size:14.5px}
+.field textarea{min-height:120px;resize:vertical;line-height:1.5}
+.code{background:var(--ink);color:var(--bg);border-radius:9px;padding:12px 14px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;overflow:auto;white-space:pre}
+.msg{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.6;white-space:pre-wrap}
+.msg .sub{font-weight:600;color:var(--ink);display:block;margin-bottom:8px}
+.prog{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.prog .t{width:120px;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog .t i{display:block;height:100%;background:var(--accent)}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;font-size:14px}
+.bar .lab{display:block;font-weight:600}
+.bar .track{display:block;height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:5px}
+.bar .track i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.bar .val{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);white-space:nowrap}
+.over{position:fixed;inset:0;background:rgba(12,14,12,.45);display:none;z-index:40}.over.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--surface);box-shadow:var(--shadow);transform:translateX(100%);transition:transform .22s ease;z-index:50;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+@media (prefers-reduced-motion:reduce){.drawer{transition:none}*{animation-duration:.001ms!important}}
+.dh{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dh h2{font-size:18px;line-height:1.3}.dh .sub{color:var(--muted);font-size:12.5px;margin-top:4px}
+.x{border:0;background:none;font-size:22px;cursor:pointer;color:var(--muted);line-height:1;padding:0}
+.db{padding:18px 22px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:16px}
+.sec h4{font-family:"IBM Plex Sans",sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 9px;font-weight:700}
+.kv{display:grid;grid-template-columns:1fr auto;gap:7px 14px;font-size:14px}
+.kv span:nth-child(odd){color:var(--muted)}.kv span:nth-child(even){text-align:right;font-weight:500}
+.kv .tot{border-top:1px solid var(--line);padding-top:9px;margin-top:4px;font-weight:700}
+.tl{list-style:none;margin:0;padding:0;font-size:13.5px}
+.tl li{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.tl li:last-child{border:0}.tl time{color:var(--muted);min-width:92px}
+.df{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:.2s;z-index:80;pointer-events:none;box-shadow:var(--shadow)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.demo{position:fixed;inset:0;background:var(--bg);z-index:90;display:none;overflow:auto}.demo.on{display:block}
+.demo .in{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.dhead{display:flex;align-items:center;gap:16px;margin-bottom:26px}
+.steps{display:flex;gap:6px;flex:1}.steps span{flex:1;height:5px;border-radius:3px;background:var(--line)}.steps span.on{background:var(--accent)}
+.demo .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--accent-ink);font-weight:700}
+.demo h2{font-size:31px;margin:7px 0 13px;text-wrap:balance}
+.demo p{font-size:16px;max-width:62ch}.demo p.m{color:var(--muted)}
+.demo .say{border-left:3px solid var(--accent);padding:6px 14px;margin:14px 0;color:var(--muted);font-style:italic;max-width:62ch}
+.demo .num3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.demo .num3 div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+.demo .num3 b{display:block;font-size:23px;font-family:"Fraunces",serif}
+.demo .num3 small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.demo .act{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap}
+.assume{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--warn-soft);color:var(--warn);border-radius:4px;padding:2px 6px}
+@media(max-width:960px){.two{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;gap:14px}}
+@media(max-width:860px){.app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ aside{position:static;height:auto;flex-direction:row;align-items:center;gap:10px;padding:10px 12px;overflow-x:auto}
+ .brand{padding:0 8px 0 0;white-space:nowrap}.nav{flex-direction:row}.nav button{white-space:nowrap;font-weight:600}.sideFoot{display:none}
+ main{padding:16px 14px 60px}.demo .num3{grid-template-columns:1fr}}
+@media(max-width:640px){aside{flex-direction:column;align-items:stretch;overflow-x:visible;gap:8px;padding:10px 12px 12px}
+ .brand{padding:2px 2px 0;font-size:18px}
+ .nav{flex-wrap:wrap;gap:6px}
+ .nav button{width:auto;flex:0 0 auto;padding:7px 11px;font-size:13.5px;background:var(--surface-2)}
+ .nav button .n{margin-left:2px}
+ .top h1{font-size:21px}}
+
+
+.seglist{display:grid;gap:12px}
+.segc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:12px 18px;align-items:start}
+.segc h3{font-size:17px}
+.segc .why{grid-column:1/-1;font-size:14px;color:var(--ink2);margin:0}
+.segc .nums{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.segc .nums b{display:block;font-size:19px;color:var(--ink);font-family:"Fraunces",serif}
+.camp{display:grid;grid-template-columns:auto 1fr auto;gap:13px;align-items:start;padding:15px 16px;border-bottom:1px solid var(--line)}
+.camp:last-child{border-bottom:0}
+.camp .dot{width:10px;height:10px;border-radius:50%;margin-top:6px;flex:none}
+.camp .dot.live{background:var(--good)}.camp .dot.draft{background:var(--warn)}.camp .dot.off{background:var(--line-strong)}
+.camp .nm{display:block;font-weight:600;font-size:15px}
+.camp .st{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.camp .acts{display:flex;gap:6px;flex-wrap:wrap}
+
+</style>
+<div class="app">
+ <aside>
+  <div class="brand"><i></i>Winback</div>
+  <nav class="nav"><button class="on" data-v="overview">Overview</button><button data-v="segments">Who went quiet<span class="n" id="nSeg"></span></button><button data-v="campaigns">Campaigns</button><button data-v="install">Install</button></nav>
+  <div class="sideFoot"><b id="sfName"></b><span id="sfMeta"></span></div>
+ </aside>
+ <main>
+  <div class="top">
+   <div><h1 id="title"></h1><div class="sub" id="sub"></div></div>
+   <div class="tools"><div class="seg" role="group" aria-label="Example"><button class="on" data-m="0">Thistle &amp; Thread</button><button data-m="1">Verdant Supply</button></div>
+    <button class="btn" id="btnDemo">&#9654; Run sales demo</button></div>
+  </div>
+
+  <section id="v-overview">
+   <div class="hero"><div class="big up" id="bigNum"></div><div class="verdict" id="verdict"></div></div>
+   <div class="stats" id="stats"></div>
+   <div class="two">
+    <div class="panel"><div class="panelHead"><h3>Came back this week</h3><span class="hint">Orders the agent can be credited with</span></div><div id="recent"></div></div>
+    <div class="panel"><div class="panelHead"><h3>Campaigns</h3><span class="hint" id="liveCount"></span></div><div id="campMini"></div></div>
+   </div>
+  </section>
+  <section id="v-segments" hidden>
+   <div class="seglist" id="segs"></div>
+   <div class="note" style="margin-top:14px">Groups are built from order history alone. Nobody is contacted until you approve the campaign that targets them.</div>
+  </section>
+  <section id="v-campaigns" hidden>
+   <div class="panel"><div class="panelHead"><h3>What the agent wrote</h3><span class="hint">Click a campaign to read the full message</span></div><div id="camps"></div></div>
+   <div class="note" style="margin-top:14px">The agent stops writing to anyone the moment they order, unsubscribe, or reply.</div>
+  </section>
+  <section id="v-install" hidden>
+   <div class="two">
+    <div class="card"><h3>Connect your store</h3>
+     <p style="color:var(--ink2);font-size:14.5px;margin:0 0 14px">Install from the Shopify App Store. The agent reads order history only. It cannot change products, prices or inventory.</p>
+     <div class="code">Shopify &rarr; Apps &rarr; Winback &rarr; Install</div>
+     <button class="btn pri" id="connect" style="margin-top:14px">Connect store</button></div>
+    <div class="card"><h3>Rules it will never break</h3>
+     <div class="field"><label>Most emails per customer per month</label><select><option>1</option><option selected>2</option><option>3</option></select></div>
+     <div class="field"><label>Discounts</label><select><option selected>Never offer one unless I approve it</option><option>Allow up to 10%</option></select></div>
+     <div class="field"><label>Never contact</label><input value="Anyone who ordered in the last 30 days"></div>
+     <button class="btn" id="saveRules">Save rules</button></div>
+   </div>
+  </section>
+ </main>
+</div>
+<div class="over" id="over"></div>
+<aside class="drawer" id="drawer" aria-label="Detail">
+ <div class="dh"><div><h2 id="dTitle"></h2><div class="sub" id="dSub"></div></div><button class="x" id="dX" aria-label="Close">&times;</button></div>
+ <div class="db" id="dBody"></div>
+ <div class="df" id="dFoot"></div>
+</aside>
+<div class="toast" id="toast"></div>
+<div class="demo" id="demo"><div class="in">
+ <div class="dhead"><div class="steps"><span></span><span></span><span></span><span></span></div>
+  <div class="seg" role="group" aria-label="Example"><button class="on" data-m="0">Thistle &amp; Thread</button><button data-m="1">Verdant Supply</button></div></div>
+ <div id="demoBody"></div>
+ <div class="act"><button class="btn" id="dPrev">&larr; Back</button><button class="btn pri" id="dNext">Next &rarr;</button><button class="btn ghost" id="dExit">Exit demo</button></div>
+</div></div>
+<script>
+const DATA=[{"store": "Thistle & Thread", "kind": "Homeware, Edinburgh", "cur": "\u00a3", "plat": "Shopify", "customers": "4,240", "dormant": "3,118", "recovered": "4,180", "recoveredN": "\u00a34,180", "people": "61", "cpr": "\u00a30.34", "open": "38%", "verdict": "You have paid to acquire <b>4,240 customers</b>. <b>3,118</b> of them have not bought in six months. The agent wrote to 640 of them last month and <b>61 came back</b>, worth \u00a34,180.", "segs": [["Lapsed 6 to 12 months", "1,842", "\u00a368", "Bought once or twice, then stopped. Most never opened a second email because you never sent one."], ["One-time buyers", "864", "\u00a341", "Bought a single item and never returned. The largest untouched group in your store."], ["High value, gone quiet", "188", "\u00a3214", "Spent above \u00a3150 and have not been back in eight months. Worth a personal note, not a discount."], ["Abandoned at checkout, never recovered", "224", "\u00a377", "Reached payment and left. No recovery email was ever sent to them."]], "camps": [["Lapsed 6 to 12 months", "live", "Sent to 640 \u00b7 38% opened \u00b7 61 orders \u00b7 \u00a34,180 recovered", "Subject: We kept your favourite in stock\n\nHi {first name},\n\nYou bought the Harris wool throw back in February. It has just come back into stock in three new colours, and the matching cushions are in for the first time.\n\nNo discount, no countdown. Just letting you know.\n\nEmma at Thistle & Thread"], ["One-time buyers", "live", "Sent to 300 \u00b7 31% opened \u00b7 14 orders \u00b7 \u00a3980 recovered", "Subject: What people usually buy next\n\nHi {first name},\n\nYou picked up the linen table runner last year. Most people who buy that end up with the napkins in the same weave, so here they are if you want a look.\n\nEmma at Thistle & Thread"], ["High value, gone quiet", "draft", "Waiting for your approval \u00b7 188 customers", "Subject: A quick thank you\n\nHi {first name},\n\nYou have spent more with us than almost anyone, and I noticed it has been a while. If something went wrong with the last order I would genuinely like to know.\n\nEither way, thank you.\n\nEmma"], ["Checkout abandoners, older than 30 days", "off", "Paused by you on 2 September \u00b7 224 customers", "Subject: Still thinking about it?\n\nHi {first name},\n\nYour basket is still saved. Nothing has gone up in price.\n\nEmma at Thistle & Thread"]], "recent": [["Fiona M.", "Harris wool throw + 2 cushions", "\u00a3186", "2 hours ago"], ["Callum R.", "Linen napkins, set of 6", "\u00a342", "5 hours ago"], ["Priya D.", "Stoneware serving bowl", "\u00a358", "Yesterday"], ["Iain S.", "Harris wool throw", "\u00a3124", "Yesterday"], ["Morag T.", "Linen table runner", "\u00a338", "2 days ago"]]}, {"store": "Verdant Supply", "kind": "Supplements, Austin TX", "cur": "$", "plat": "Shopify", "customers": "11,900", "dormant": "7,410", "recovered": "9,640", "recoveredN": "$9,640", "people": "214", "cpr": "$0.21", "open": "29%", "verdict": "Repeat purchase is the whole business and <b>7,410 customers</b> have stopped. The agent found four groups, wrote to 2,100 of them, and <b>214 reordered</b>, worth $9,640.", "segs": [["Subscription cancelled, never asked why", "1,960", "$54", "Cancelled and were never contacted again. The single biggest recoverable group you have."], ["Ran out and did not reorder", "3,120", "$48", "Bought a 30-day supply more than 60 days ago. They have simply run out and forgotten."], ["One-time buyers", "1,890", "$39", "Tried one product and never came back. No follow-up was ever sent."], ["High value, gone quiet", "440", "$186", "Spent above $150 and have not been back in six months."]], "camps": [["Ran out and did not reorder", "live", "Sent to 1,400 \u00b7 29% opened \u00b7 168 orders \u00b7 $7,180 recovered", "Subject: You are probably out by now\n\nHi {first name},\n\nYou ordered the 30-day magnesium on the 4th. If you took it daily you ran out about three weeks ago.\n\nSame product, same price, one tap to reorder.\n\nVerdant Supply"], ["Subscription cancelled", "live", "Sent to 700 \u00b7 26% opened \u00b7 46 orders \u00b7 $2,460 recovered", "Subject: Can I ask what went wrong?\n\nHi {first name},\n\nYou cancelled your subscription in June and we never asked why. If it was the price, the delivery timing or the product itself, I would like to know.\n\nReply to this and it comes straight to me.\n\nDana, Verdant Supply"], ["One-time buyers", "draft", "Waiting for your approval \u00b7 1,890 customers", "Subject: The one most people try next\n\nHi {first name},\n\nYou tried the magnesium. About two thirds of people who start there add the vitamin D within a couple of months, because they work better together in winter.\n\nDana"], ["High value, gone quiet", "off", "Paused by you on 28 August \u00b7 440 customers", "Subject: A note from Dana\n\nHi {first name},\n\nYou were one of our best customers and I noticed it has been a while.\n\nDana"]], "recent": [["M. Alvarez", "Magnesium, 90-day", "$78", "1 hour ago"], ["J. Okonkwo", "Vitamin D3 + K2", "$34", "4 hours ago"], ["S. Beckett", "Magnesium subscription restarted", "$26/mo", "Yesterday"], ["T. Nguyen", "Electrolyte pack", "$41", "Yesterday"], ["R. Castillo", "Magnesium, 30-day", "$29", "2 days ago"]]}], TITLES={"overview": ["Overview", "Revenue the agent brought back from customers who had stopped buying."], "segments": ["Who went quiet", "The groups the agent found in your customer list, and why each one left."], "campaigns": ["Campaigns", "What the agent wrote and sent. Nothing goes out until you approve it."], "install": ["Install", "One click in Shopify, then set the rules you never want it to break."]}, STEPS=[{"e": "Before", "h": "You already paid for these customers once.", "b": "<p><span data-m=\"store\"></span> has <span data-m=\"customers\"></span> customers. <span data-m=\"dormant\"></span> of them have not bought in six months. Every one was acquired with money that has already been spent.</p><p class=\"m\">Ask the merchant: when did you last email the people who bought once and never came back?</p>"}, {"e": "Problem", "h": "It is the cheapest revenue in the store and nobody has time to build it.", "b": "<div class=\"say\">Observed: the tools that do this are built around flow builders. The recurring complaints about the market leader are a hard learning curve and bills that jump without warning as contact counts grow.</div><p>So the winback flow stays on the to-do list, and the list keeps growing.</p>"}, {"e": "Product", "h": "The agent has already found them and written the emails.", "b": "<p>It reads order history, groups people by why they stopped, drafts a message for each group, and waits. You approve or you do not. Nothing sends on its own.</p><p class=\"m\">Show it live: open <b>Who went quiet</b>, then <b>Campaigns</b> and click the one marked draft to read what it wrote.</p>"}, {"e": "Result", "h": "Illustrative month for this store.", "b": "<div class=\"num3\"><div><b data-m=\"recoveredN\"></b><small>recovered <span class=\"assume\">illustrative</span></small></div><div><b data-m=\"people\"></b><small>customers came back <span class=\"assume\">illustrative</span></small></div><div><b data-m=\"cpr\"></b><small>cost per recovered order <span class=\"assume\">illustrative</span></small></div></div><p>These are planning figures, not a customer result. The honest claim is narrower: every one of these people was already yours, and nobody was writing to them.</p><p class=\"m\">Price to quote: free while it finds the groups, then a share of what it recovers.</p>"}];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let mi=0; const M=()=>DATA[mi];
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)}
+function closeDrawer(){$('#over').classList.remove('on');$('#drawer').classList.remove('on')}
+function openDrawer(title,sub,body,foot){$('#dTitle').textContent=title;$('#dSub').textContent=sub;$('#dBody').innerHTML=body;$('#dFoot').innerHTML=foot||'';$('#over').classList.add('on');$('#drawer').classList.add('on')}
+$('#dX').onclick=$('#over').onclick=closeDrawer;
+$$('.nav button').forEach(b=>b.onclick=()=>{$$('.nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ $$('main section').forEach(s=>s.hidden=true);$('#v-'+b.dataset.v).hidden=false;window.scrollTo(0,0);
+ const t=TITLES[b.dataset.v];$('#title').textContent=t[0];$('#sub').textContent=t[1]});
+function setMode(n){mi=n;$$('.seg button').forEach(x=>x.classList.toggle('on',+x.dataset.m===n));render();closeDrawer();if($('#demo').classList.contains('on'))drawDemo()}
+$$('.seg button').forEach(b=>b.onclick=()=>setMode(+b.dataset.m));
+let step=0;
+function drawDemo(){const s=STEPS[step];$$('.demo .steps span').forEach((x,i)=>x.classList.toggle('on',i<=step));
+ $('#demoBody').innerHTML='<div class="eyebrow">'+(step+1)+' of 4 &middot; '+s.e+'</div><h2>'+s.h+'</h2>'+s.b;
+ $$('#demoBody [data-m]').forEach(e=>{const v=M()[e.dataset.m];e.textContent=(v===undefined?'':v)});
+ $$('.demo .seg button').forEach(x=>x.classList.toggle('on',+x.dataset.m===mi));
+ $('#dPrev').disabled=step===0;$('#dNext').textContent=step===3?'Finish':'Next →'}
+$('#btnDemo').onclick=()=>{step=0;drawDemo();$('#demo').classList.add('on')};
+$('#dExit').onclick=()=>$('#demo').classList.remove('on');
+$('#dPrev').onclick=()=>{if(step>0){step--;drawDemo()}};
+$('#dNext').onclick=()=>{if(step<3){step++;drawDemo()}else $('#demo').classList.remove('on')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();$('#demo').classList.remove('on')}});
+(function(){const b=$('.nav button.on')||$('.nav button');if(!b)return;const t=TITLES[b.dataset.v];if(t){$('#title').textContent=t[0];$('#sub').textContent=t[1]}})();
+
+function render(){const m=M();
+ $('#sfName').textContent=m.store;$('#sfMeta').textContent=m.kind+' · '+m.plat;
+ $('#bigNum').innerHTML=m.recoveredN+'<small>recovered last 30 days</small>';
+ $('#verdict').innerHTML=m.verdict;
+ $('#stats').innerHTML=[['Customers',m.customers,'in your store'],['Gone quiet',m.dormant,'no order in 6 months'],
+   ['Came back',m.people,'last 30 days'],['Open rate',m.open,'across campaigns']]
+   .map(([k,v,d])=>'<div class="stat"><div class="k">'+esc(k)+'</div><div class="v">'+esc(v)+'</div><div class="d">'+esc(d)+'</div></div>').join('');
+ $('#recent').innerHTML=m.recent.map(([n,p,v,t])=>'<div class="row"><span class="mark g">&#10003;</span><span><span class="t">'+esc(n)+'</span><span class="s">'+esc(p)+' · '+esc(t)+'</span></span><span class="amt">'+esc(v)+'</span></div>').join('');
+ const live=m.camps.filter(c=>c[1]==='live').length;
+ $('#liveCount').textContent=live+' of '+m.camps.length+' running';
+ $('#campMini').innerHTML=m.camps.map((c,i)=>campRow(c,i)).join('');
+ $('#camps').innerHTML=m.camps.map((c,i)=>campRow(c,i)).join('');
+ $('#segs').innerHTML=m.segs.map(([n,c,v,w])=>'<div class="segc"><h3>'+esc(n)+'</h3><div class="nums"><span><b>'+esc(c)+'</b>people</span><span><b>'+esc(v)+'</b>avg order</span></div><p class="why">'+esc(w)+'</p></div>').join('');
+ $('#nSeg').textContent=m.segs.length;
+ bindCamps();
+}
+function campRow(c,i){const [n,st,meta]=c;
+ const lab={live:'Running',draft:'Needs approval',off:'Paused'}[st];
+ const pill={live:'g',draft:'w',off:'m'}[st];
+ return '<div class="camp"><span class="dot '+st+'"></span><span><span class="nm">'+esc(n)+'</span><span class="st">'+esc(meta)+'</span></span>'+
+  '<span class="acts"><span class="pill '+pill+'">'+lab+'</span><button class="btn sm" data-camp="'+i+'">Read</button></span></div>';
+}
+function bindCamps(){$$('[data-camp]').forEach(b=>b.onclick=()=>{const c=M().camps[+b.dataset.camp];
+ const foot = c[1]==='draft' ? '<button class="btn pri" id="approve">Approve and start sending</button><button class="btn" id="edit">Edit first</button>'
+   : c[1]==='live' ? '<button class="btn" id="pause">Pause this campaign</button>' : '<button class="btn pri" id="approve">Start it again</button>';
+ openDrawer(c[0], c[2], '<div class="sec"><h4>The message</h4><div class="msg">'+esc(c[3])+'</div></div>'+
+   '<div class="note">Written from this store\'s own order history and product names. Merge fields fill in per customer.</div>', foot);
+ const a=$('#approve'),p=$('#pause'),e=$('#edit');
+ if(a)a.onclick=()=>{c[1]='live';render();closeDrawer();toast('Campaign started. First send goes out tonight.')};
+ if(p)p.onclick=()=>{c[1]='off';render();closeDrawer();toast('Paused. Nobody else will be contacted.')};
+ if(e)e.onclick=()=>toast('Opens the editor with this draft loaded');
+})}
+$('#connect').onclick=()=>toast('Opens the Shopify install screen');
+$('#saveRules').onclick=()=>toast('Rules saved. The agent works inside them.');
+
+render();
+</script>

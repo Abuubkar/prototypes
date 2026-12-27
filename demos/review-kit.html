@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review Kit Desk</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{--accent:#A8334A;--accent-ink:#7C2135;--accent-soft:#F6E0E5;--star:#D99A1E;--bg:#F7F3F4;--surface:#FFFFFF;--surface-2:#FBF7F8;--ink:#221A1C;--muted:#6E6064;--line:#E6DADD;--line-strong:#C9B8BD;--good:#1E7A46;--good-soft:#DDF3E5;--warn:#9A6400;--warn-soft:#FBEFD0;--bad:#B23A3A;--bad-soft:#F8DEDE;--info:#2F5FA8;--info-soft:#DEE8F8;--on-accent:#fff;--shadow:0 18px 50px rgba(34,26,28,.16);--r:12px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#E27A90;--accent-ink:#F2AEBC;--accent-soft:#3E1F27;--star:#F0B84A;--bg:#161113;--surface:#1F181A;--surface-2:#271E21;--ink:#F0E8EA;--muted:#A99A9E;--line:#3A2E32;--line-strong:#524248;--good:#5BC98A;--good-soft:#173324;--warn:#E3B24C;--warn-soft:#3A2D10;--bad:#EF8B8B;--bad-soft:#3E1F1F;--info:#7FA8F0;--info-soft:#1D2C48;--on-accent:#161113;--shadow:0 18px 50px rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{--accent:#E27A90;--accent-ink:#F2AEBC;--accent-soft:#3E1F27;--star:#F0B84A;--bg:#161113;--surface:#1F181A;--surface-2:#271E21;--ink:#F0E8EA;--muted:#A99A9E;--line:#3A2E32;--line-strong:#524248;--good:#5BC98A;--good-soft:#173324;--warn:#E3B24C;--warn-soft:#3A2D10;--bad:#EF8B8B;--bad-soft:#3E1F1F;--info:#7FA8F0;--info-soft:#1D2C48;--on-accent:#161113;--shadow:0 18px 50px rgba(0,0,0,.5)}
+*{box-sizing:border-box}html{font-size:15px;scrollbar-gutter:stable;overflow-y:scroll}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+.mono{font-family:"IBM Plex Mono","SFMono-Regular",Menlo,monospace;font-variant-numeric:tabular-nums}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+aside{background:var(--surface);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 8px 18px;font-weight:800;letter-spacing:-.01em}
+.brand i{width:28px;height:28px;border-radius:8px;background:var(--accent);display:inline-grid;place-items:center;color:var(--on-accent);font-size:15px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 10px;border:0;background:none;border-radius:8px;cursor:pointer;color:var(--muted);font-weight:500}
+.nav button:hover{background:var(--surface-2);color:var(--ink)}.nav button.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.nav button .n{margin-left:auto;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px}
+.side-foot{margin-top:auto;font-size:12px;color:var(--muted);padding:8px}.side-foot .biz{font-weight:600;color:var(--ink)}
+main{padding:22px 28px 60px;min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{margin:0;font-size:22px;letter-spacing:-.01em;text-wrap:balance}.top .sub{color:var(--muted);font-size:13px;margin-top:2px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:7px 11px;cursor:pointer;font-weight:600;font-size:13px;color:var(--muted)}.seg button.on{background:var(--accent);color:var(--on-accent)}
+.btn{border:1px solid var(--line-strong);background:var(--surface);border-radius:8px;padding:8px 13px;cursor:pointer;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--accent)}.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.btn.pri:hover{background:var(--accent-ink)}
+.btn.ghost{border-color:transparent;background:none;color:var(--accent-ink)}.btn.sm{padding:5px 10px;font-size:12px}
+.btn:focus-visible,.nav button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.stat .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.stat .v{font-size:26px;font-weight:700;margin-top:4px;letter-spacing:-.01em}.stat .v .star{color:var(--star);font-size:18px;margin-left:4px}
+.stat .d{font-size:12px;color:var(--muted);margin-top:2px}.stat .d b{color:var(--good);font-weight:600}
+.two{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.card h3{margin:0 0 10px;font-size:15px;display:flex;justify-content:space-between;align-items:center}
+.card h3 small{font-weight:500;color:var(--muted);font-size:12px}
+.chart{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;align-items:end;height:150px;padding-top:8px;border-bottom:1px solid var(--line)}
+.chart .c{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.chart .b{width:100%;border-radius:4px 4px 0 0;background:var(--accent-soft);position:relative}
+.chart .b i{position:absolute;left:0;right:0;bottom:0;border-radius:4px 4px 0 0;background:var(--accent)}
+.chart .c:last-child .b{outline:2px solid var(--accent);outline-offset:1px}
+.chart .l{font-size:11px;color:var(--muted)}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin-top:8px}.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.rev{display:flex;flex-direction:column;gap:10px}
+.rv{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:6px 12px}
+.rv .h{display:flex;gap:10px;align-items:center;font-weight:600}.rv .h .stars{color:var(--star);letter-spacing:1px;font-size:13px}
+.rv .t{grid-column:1/-1;font-size:14px;color:var(--ink)}.rv .m{grid-column:1/-1;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rv.replied .m .rep{color:var(--good);font-weight:600}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.bar{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.bar input[type=search]{flex:1;min-width:180px;padding:8px 11px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface-2)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:1px solid var(--line-strong);background:var(--surface);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;cursor:pointer;color:var(--muted)}.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:10px 14px;border-bottom:1px solid var(--line);font-weight:600}
+.tbl td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle}.tbl tr:last-child td{border-bottom:0}
+.tbl .who{font-weight:600}.tbl .who small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:600;white-space:nowrap}.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.todo{background:var(--surface-2);color:var(--muted)}.pill.sent{background:var(--info-soft);color:var(--info)}.pill.opened{background:var(--warn-soft);color:var(--warn)}.pill.reviewed{background:var(--good-soft);color:var(--good)}
+.scroll{overflow-x:auto}.empty{padding:48px 20px;text-align:center;color:var(--muted)}.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.assets{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.asset{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px}
+.asset .art{background:var(--surface-2);border:1px dashed var(--line-strong);border-radius:10px;min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;gap:6px}
+.asset .art .nm{font-weight:700}.asset .art .qr{width:64px;height:64px;background:
+ repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 12px),repeating-linear-gradient(0deg,var(--ink) 0 6px,transparent 6px 12px);background-blend-mode:multiply;opacity:.8;border-radius:4px}
+.asset .art .cta{font-size:12px;color:var(--muted)}.asset h4{margin:0;font-size:14px}.asset p{margin:0;font-size:12px;color:var(--muted)}
+.asset .row{display:flex;gap:6px;flex-wrap:wrap}
+.stand{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:13px}
+.stand b{font-family:"IBM Plex Mono",monospace;font-weight:600}.stand .ok{margin-left:auto;color:var(--good);font-weight:600}
+.code{background:var(--ink);color:var(--bg);border-radius:8px;padding:12px 14px;font-size:12px;overflow:auto;white-space:pre}
+.hint{font-size:12px;color:var(--muted);margin-top:6px}
+.wprev{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--surface-2)}
+.wprev .row{display:flex;gap:10px;overflow:auto;padding-bottom:4px}
+.wprev .wc{min-width:190px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:12px}
+.wprev .wc .s{color:var(--star);letter-spacing:1px}.wprev .wc b{display:block;margin-top:4px}.wprev .wc p{margin:4px 0 0;color:var(--muted)}
+.wprev.list .row{flex-direction:column}.wprev.list .wc{min-width:0}
+.wprev .badge{display:inline-flex;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;margin-bottom:10px}.wprev .badge .s{color:var(--star)}
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:60;padding:20px;background:rgba(20,10,12,.45)}.modal.on{display:flex}
+.mbox{background:var(--surface);border-radius:14px;box-shadow:var(--shadow);width:min(480px,100%);padding:22px}
+.mbox h3{margin:0 0 4px;font-size:17px}.mbox p{margin:0 0 14px;color:var(--muted);font-size:13px}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}.field label{font-size:12px;color:var(--muted);font-weight:600}
+.field input,.field select,.field textarea{padding:9px 11px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface-2)}.field textarea{min-height:110px;resize:vertical}
+.mact{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+.chan{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.chan button{border:1.5px solid var(--line-strong);background:var(--surface);border-radius:8px;padding:10px;cursor:pointer;font-weight:600;text-align:left}
+.chan button.on{border-color:var(--accent);background:var(--accent-soft)}.chan button small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.warn{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:10px 12px;font-size:12px;font-weight:500}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:.2s;z-index:80;pointer-events:none;box-shadow:var(--shadow)}.toast.on{opacity:1;transform:translate(-50%,0)}
+.assume{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--warn-soft);color:var(--warn);border-radius:4px;padding:2px 6px;vertical-align:middle}
+.demo{position:fixed;inset:0;background:var(--bg);z-index:90;display:none;overflow:auto}.demo.on{display:block}
+.demo .in{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.demo .steps{display:flex;gap:6px;margin-bottom:26px}.demo .dhead{display:flex;align-items:center;gap:16px;margin-bottom:26px}.demo .dhead .steps{flex:1;margin:0}.demo .steps span{flex:1;height:5px;border-radius:3px;background:var(--line)}.demo .steps span.on{background:var(--accent)}
+.demo .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-ink);font-weight:700}
+.demo h2{font-size:30px;margin:6px 0 12px;letter-spacing:-.01em;text-wrap:balance}
+.demo p{font-size:16px;max-width:62ch}.demo p.m{color:var(--muted)}
+.demo .num{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.demo .num div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}.demo .num b{display:block;font-size:24px}.demo .num small{color:var(--muted);font-size:12px}
+.demo .act{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap}.demo .say{border-left:3px solid var(--accent);padding:6px 14px;margin:14px 0;color:var(--muted);font-style:italic;max-width:62ch}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+@media (max-width:860px){.app{grid-template-columns:1fr;grid-template-rows:auto 1fr}aside{position:static;height:auto;flex-direction:row;align-items:center;gap:10px;padding:10px 12px;overflow-x:auto}.brand{padding:0 8px 0 0;white-space:nowrap}.nav{flex-direction:row}.nav button{white-space:nowrap;font-weight:600}.side-foot{display:none}main{padding:16px 14px 60px}.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.assets{grid-template-columns:1fr}.demo .num{grid-template-columns:1fr}.tbl .hide-m{display:none}.chart{grid-template-columns:repeat(8,1fr);gap:4px}}
+
+@media (max-width:560px){
+ .tbl,.tbl tbody{display:block}
+ .tbl thead{display:none}
+ .tbl tr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+ .tbl tr:last-child{border-bottom:0}
+ .tbl td{display:block;border:0;padding:0}
+ .tbl td:first-child{flex:1 1 100%}
+ .tbl td:last-child{margin-left:auto;text-align:right}
+ .tbl .who small{white-space:nowrap}
+ .prog{flex:1;min-width:120px}
+ .btn.sm{white-space:nowrap}
+ .btn:disabled{opacity:.45;cursor:not-allowed}
+}
+</style>
+
+<div class="app">
+ <aside>
+  <div class="brand"><i>★</i>Review Kit</div>
+  <nav class="nav">
+   <button class="on" data-view="overview">Overview</button>
+   <button data-view="requests">Requests <span class="n" id="nTodo">4</span></button>
+   <button data-view="assets">Stand &amp; print</button>
+   <button data-view="widget">Website widget</button>
+  </nav>
+  <div class="side-foot"><div class="biz" id="bizName">Mesa Verde Barbers</div><div id="bizCity">Mesa, AZ</div><div>One-time licence · paid</div></div>
+ </aside>
+ <main>
+  <div class="top">
+   <div><h1 id="title">Overview</h1><div class="sub" id="subtitle">How your reviews are moving, and who to ask next.</div></div>
+   <div class="tools"><div class="seg" role="group" aria-label="Market"><button class="on" data-loc="US">US</button><button data-loc="UK">UK</button></div><button class="btn" id="btnDemo">▶ Run sales demo</button></div>
+  </div>
+
+  <section id="view-overview">
+   <div class="stats">
+    <div class="stat"><div class="k">Google rating</div><div class="v">4.7<span class="star">★</span></div><div class="d">was 4.5 eight weeks ago</div></div>
+    <div class="stat"><div class="k">Reviews</div><div class="v" id="sRev">63</div><div class="d"><b>+19</b> since the stand went in</div></div>
+    <div class="stat"><div class="k">Taps and scans</div><div class="v" id="sTaps">148</div><div class="d">last 8 weeks, stand + cards</div></div>
+    <div class="stat"><div class="k">Requests sent</div><div class="v" id="sReq">41</div><div class="d"><b>17</b> turned into a review</div></div>
+   </div>
+   <div class="two">
+    <div class="card">
+     <h3>Reviews per week <small>last 8 weeks</small></h3>
+     <div class="chart" id="chart"></div>
+     <div class="legend"><span><i style="background:var(--accent-soft)"></i>Taps and scans</span><span><i style="background:var(--accent)"></i>New reviews</span></div>
+     <div class="hint">Stand installed at the start of week 3.</div>
+    </div>
+    <div class="card">
+     <h3>Latest reviews <small>reply from here</small></h3>
+     <div class="rev" id="revList"></div>
+    </div>
+   </div>
+  </section>
+
+  <section id="view-requests" hidden>
+   <div class="panel">
+    <div class="bar">
+     <input type="search" id="q" placeholder="Search customer or job…" aria-label="Search">
+     <div class="chips" id="chips"><button class="chip on" data-f="all">All</button><button class="chip" data-f="todo">To ask</button><button class="chip" data-f="sent">Sent</button><button class="chip" data-f="opened">Opened</button><button class="chip" data-f="reviewed">Reviewed</button></div>
+     <button class="btn" id="addCust">+ Add customer</button>
+    </div>
+    <div class="scroll"><table class="tbl" id="tbl"><thead><tr><th>Customer</th><th class="hide-m">Job</th><th class="hide-m">Finished</th><th>Status</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="empty" id="empty" hidden><b>Nobody to show</b>Clear the search or pick another status.</div>
+   </div>
+   <div class="hint" style="margin-top:10px">Everyone gets the same link to the same Google form. No sorting by how happy they were. That keeps you inside Google's review policy, which was tightened in April 2026.</div>
+  </section>
+
+  <section id="view-assets" hidden>
+   <div class="assets">
+    <div class="asset"><div class="art"><div class="qr"></div><div class="nm" id="aNm1">Mesa Verde Barbers</div><div class="cta">Scan to leave us a Google review</div></div><h4>Counter card, A6</h4><p>Ten per sheet. Reprint any time; the code never changes.</p><div class="row"><button class="btn sm" data-dl="Counter cards (PDF)">Download PDF</button><button class="btn sm ghost" data-dl="Print-shop file">Print-shop file</button></div></div>
+    <div class="asset"><div class="art"><div class="nm" id="aNm2">Mesa Verde Barbers</div><div class="cta">Tap the stand or scan the code</div><div class="qr"></div></div><h4>Window poster, A5</h4><p>Same code, bigger. Goes in the window or by the till.</p><div class="row"><button class="btn sm" data-dl="Poster (PDF)">Download PDF</button></div></div>
+    <div class="asset"><div class="art" style="gap:10px"><div class="stand"><span>Stand 1</span><b>NT-3F9A</b><span class="ok">● Live</span></div><div class="stand"><span>Stand 2</span><b>NT-3F9B</b><span class="ok">● Live</span></div></div><h4>NFC stands</h4><p>Two installed. Each tap opens your Google review form. Link is locked so nobody can rewrite it.</p><div class="row"><button class="btn sm" id="orderStand">Order another stand</button><button class="btn sm ghost" id="testTap">Test link</button></div></div>
+   </div>
+   <div class="card" style="margin-top:14px"><h3>Review link</h3><div class="mono" style="font-size:13px" id="rlink">g.page/r/CQ7xMesaVerdeBarbers/review</div><div class="hint">This is the same link on the stand, the cards, the poster and every request. Copy it into your email signature and receipts.</div><button class="btn sm" id="copyLink" style="margin-top:8px">Copy link</button></div>
+  </section>
+
+  <section id="view-widget" hidden>
+   <div class="two">
+    <div class="card">
+     <h3>Preview</h3>
+     <div class="wprev" id="wprev">
+      <div class="badge"><span class="s">★★★★★</span> 4.7 on Google · <span id="wCount">63</span> reviews</div>
+      <div class="row" id="wRow"></div>
+     </div>
+    </div>
+    <div class="card">
+     <h3>Settings</h3>
+     <div class="field"><label>Layout</label><select id="wLayout"><option value="carousel">Carousel</option><option value="list">List</option></select></div>
+     <div class="field"><label>Show</label><select id="wMin"><option value="4">4 stars and up</option><option value="1" selected>All reviews (recommended)</option></select></div>
+     <div class="warn" id="wWarn" hidden>Hiding low ratings on your own site is allowed. Filtering who gets asked is not. The requests screen never filters.</div>
+     <div class="field"><label>Reviews to show</label><input id="wN" type="number" value="4" min="1" max="12"></div>
+     <h3 style="margin-top:14px">Embed</h3>
+     <div class="code">&lt;script src="https://reviewkit.app/w.js"
+  data-biz="mesa-verde-barbers"&gt;&lt;/script&gt;</div>
+     <button class="btn" id="copyW" style="margin-top:10px">Copy embed code</button>
+    </div>
+   </div>
+  </section>
+ </main>
+</div>
+
+<div class="modal" id="mReq"><div class="mbox">
+ <h3>Ask for a review</h3><p id="mReqSub"></p>
+ <div class="chan"><button class="on" data-ch="WhatsApp">WhatsApp<small>opens a prefilled message</small></button><button data-ch="Email">Email<small>sends from your address</small></button></div>
+ <div class="field"><label>Message</label><textarea id="rMsg"></textarea></div>
+ <div class="mact"><button class="btn" data-close>Cancel</button><button class="btn pri" id="rGo">Send</button></div>
+</div></div>
+
+<div class="modal" id="mReply"><div class="mbox">
+ <h3>Reply on Google</h3><p id="mReplySub"></p>
+ <div class="field"><label>Your reply</label><textarea id="pMsg"></textarea></div>
+ <div class="mact"><button class="btn" data-close>Cancel</button><button class="btn pri" id="pGo">Post reply</button></div>
+</div></div>
+
+<div class="modal" id="mCust"><div class="mbox">
+ <h3>Add a customer</h3><p>From today's jobs. Ask them while the visit is fresh.</p>
+ <div class="field"><label>Name</label><input id="cName" placeholder="Jordan Lee"></div>
+ <div class="field"><label>Job</label><input id="cJob" placeholder="Skin fade"></div>
+ <div class="field"><label>Mobile or email</label><input id="cTo" placeholder="07700 900123"></div>
+ <div class="mact"><button class="btn" data-close>Cancel</button><button class="btn pri" id="cGo">Add to list</button></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<div class="demo" id="demo"><div class="in">
+ <div class="dhead"><div class="steps"><span></span><span></span><span></span><span></span></div><div class="seg" role="group" aria-label="Market"><button class="on" data-loc="US">US</button><button data-loc="UK">UK</button></div></div>
+ <div id="demoBody"></div>
+ <div class="act"><button class="btn" id="dPrev">← Back</button><button class="btn pri" id="dNext">Next →</button><button class="btn ghost" id="dExit">Exit demo</button></div>
+</div></div>
+
+<script>
+const LOC={
+ US:{biz:'Mesa Verde Barbers',city:'Mesa, AZ',cur:'$',price:'$39 one-time',install:'$249 installed',mobile:'(480) 555-01',date:d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'}),
+  cust:[['Jordan Lee','Skin fade'],['Marcus Hill','Beard trim + hot towel'],['Elena Ruiz','Kids cut'],['Dev Patel','Scissor cut'],['Chris Nowak','Skin fade + beard'],['Sofia Marsh','Colour consultation'],['Ben Okafor','Buzz cut'],['Tyler Green','Scissor cut']],
+  rev:[['Jordan L.',5,'Best fade in Mesa, no question. Booked again before I left.'],['Ana R.',4,'Great cut, a little wait on a Saturday.'],['Marcus H.',5,'Hot towel shave was worth every cent.'],['Kim T.',3,'Cut was fine. Music was loud.']]},
+ UK:{biz:'The Corner Barbers',city:'Stockport',cur:'£',price:'£29 one-time',install:'£199 installed',mobile:'07700 9001',date:d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}),
+  cust:[['Jordan Lee','Skin fade'],['Marcus Hill','Beard trim + hot towel'],['Elena Ruiz','Kids cut'],['Dev Patel','Scissor cut'],['Chris Nowak','Skin fade + beard'],['Sofia Marsh','Colour consultation'],['Ben Okafor','Buzz cut'],['Tyler Green','Scissor cut']],
+  rev:[['Jordan L.',5,'Best fade in Stockport, no question. Booked again before I left.'],['Ana R.',4,'Great cut, bit of a wait on a Saturday.'],['Marcus H.',5,'Hot towel shave was worth every penny.'],['Kim T.',3,'Cut was fine. Music was loud.']]}
+};
+let loc='US';
+const now=new Date();const ago=h=>new Date(now.getTime()-h*3600e3);
+const CUST=[{n:0,at:ago(2),s:'todo'},{n:1,at:ago(4),s:'todo'},{n:2,at:ago(6),s:'todo'},{n:3,at:ago(8),s:'todo'},{n:4,at:ago(28),s:'sent'},{n:5,at:ago(30),s:'opened'},{n:6,at:ago(52),s:'reviewed'},{n:7,at:ago(76),s:'reviewed'}];
+const REV=[{i:0,at:ago(20),replied:false},{i:1,at:ago(60),replied:true},{i:2,at:ago(100),replied:true},{i:3,at:ago(140),replied:false}];
+const WEEKS=[[9,1],[11,2],[19,3],[24,3],[21,4],[26,4],[20,3],[18,3]];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let filter='all',query='',cur=null,curRev=null,chan='WhatsApp';
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)}
+function L(){return LOC[loc]}
+function head(){$('#bizName').textContent=L().biz;$('#bizCity').textContent=L().city;$('#aNm1').textContent=L().biz;$('#aNm2').textContent=L().biz;$('#nTodo').textContent=CUST.filter(c=>c.s==='todo').length}
+function chart(){const max=Math.max(...WEEKS.map(w=>w[0]));$('#chart').innerHTML=WEEKS.map((w,i)=>`<div class="c"><div class="b" style="height:${w[0]/max*100}%"><i style="height:${w[1]/w[0]*100}%"></i></div><div class="l">W${i+1}</div></div>`).join('')}
+function reviews(){$('#revList').innerHTML=REV.map(r=>{const [n,s,t]=L().rev[r.i];return `<div class="rv ${r.replied?'replied':''}"><div class="h"><span>${n}</span><span class="stars">${'★'.repeat(s)}${'☆'.repeat(5-s)}</span></div><span style="font-size:12px;color:var(--muted)">${L().date(r.at)}</span><div class="t">${t}</div><div class="m">${r.replied?'<span class="rep">✓ Replied</span>':'<span>No reply yet</span>'}<button class="btn sm" data-reply="${r.i}">${r.replied?'Edit reply':'Reply'}</button></div></div>`}).join('');
+ $$('[data-reply]').forEach(b=>b.onclick=()=>{curRev=REV.find(r=>r.i==b.dataset.reply);const [n,s,t]=L().rev[curRev.i];$('#mReplySub').textContent=`${n} · ${'★'.repeat(s)} · "${t}"`;$('#pMsg').value=s>=4?`Thanks ${n.split(' ')[0]}, see you next time.`:`Thanks for the honest note ${n.split(' ')[0]}. We'll keep the music down. Come back and we'll make it right.`;$('#mReply').classList.add('on')})}
+function rows(){const tb=$('#rows');tb.innerHTML='';const list=CUST.filter(c=>filter==='all'||c.s===filter).filter(c=>L().cust[c.n].join(' ').toLowerCase().includes(query));$('#empty').hidden=list.length>0;$('#tbl').style.display=list.length?'':'none';
+ list.forEach(c=>{const [n,j]=L().cust[c.n];const lbl={todo:'To ask',sent:'Sent',opened:'Opened',reviewed:'Reviewed'}[c.s];const tr=document.createElement('tr');tr.innerHTML=`<td class="who">${n}<small class="mono">${L().mobile}${20+c.n}</small></td><td class="hide-m">${j}</td><td class="hide-m" style="color:var(--muted)">${L().date(c.at)}</td><td><span class="pill ${c.s}">${lbl}</span></td><td style="text-align:right">${c.s==='todo'?`<button class="btn sm pri" data-ask="${c.n}">Ask for a review</button>`:c.s==='reviewed'?'<span style="color:var(--good);font-weight:600;font-size:12px">★ Left a review</span>':`<button class="btn sm" data-ask="${c.n}">Send again</button>`}</td>`;tb.appendChild(tr)});
+ $$('[data-ask]').forEach(b=>b.onclick=()=>{cur=CUST.find(c=>c.n==b.dataset.ask);const [n,j]=L().cust[cur.n];$('#mReqSub').textContent=`${n} · ${j} · ${L().date(cur.at)}`;msg();$('#mReq').classList.add('on')})}
+function msg(){const [n]=L().cust[cur.n];$('#rMsg').value=`Hi ${n.split(' ')[0]}, thanks for coming in today. If you've got 30 seconds, a Google review helps us a lot: g.page/r/CQ7x${L().biz.replace(/\s/g,'')}/review — honest is best, good or bad. ${L().biz}`}
+$$('.chan button').forEach(b=>b.onclick=()=>{$$('.chan button').forEach(x=>x.classList.remove('on'));b.classList.add('on');chan=b.dataset.ch});
+$('#rGo').onclick=()=>{$('#mReq').classList.remove('on');cur.s='sent';head();rows();toast(`${chan} request ${chan==='WhatsApp'?'opened':'sent'} · ${L().cust[cur.n][0]}`)};
+$('#pGo').onclick=()=>{$('#mReply').classList.remove('on');curRev.replied=true;reviews();toast('Reply posted to Google')};
+$('#addCust').onclick=()=>$('#mCust').classList.add('on');
+$('#cGo').onclick=()=>{const n=$('#cName').value.trim(),j=$('#cJob').value.trim();if(!n){toast('Add a name');return}LOC.US.cust.push([n,j||'Visit']);LOC.UK.cust.push([n,j||'Visit']);CUST.unshift({n:LOC.US.cust.length-1,at:new Date(),s:'todo'});$('#mCust').classList.remove('on');$('#cName').value='';$('#cJob').value='';$('#cTo').value='';head();rows();toast('Added. Ask them while it\'s fresh.')};
+$$('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal').classList.remove('on'));
+$$('[data-dl]').forEach(b=>b.onclick=()=>toast(b.dataset.dl+' downloaded'));
+$('#orderStand').onclick=()=>toast('Stand ordered. Arrives in 3–5 days, pre-programmed.');$('#testTap').onclick=()=>toast('Opens your Google review form');
+$('#copyLink').onclick=()=>{navigator.clipboard?.writeText($('#rlink').textContent);toast('Review link copied')};$('#copyW').onclick=()=>toast('Embed code copied');
+function widget(){const min=+$('#wMin').value,n=+$('#wN').value;$('#wWarn').hidden=min===1;$('#wprev').classList.toggle('list',$('#wLayout').value==='list');const list=REV.map(r=>L().rev[r.i]).filter(r=>r[1]>=min).slice(0,n);$('#wRow').innerHTML=list.map(([nm,s,t])=>`<div class="wc"><span class="s">${'★'.repeat(s)}</span><b>${nm}</b><p>${t}</p></div>`).join('')||'<div class="wc">No reviews match. Lower the filter.</div>'}
+['wLayout','wMin','wN'].forEach(id=>$('#'+id).onchange=widget);
+$('#q').oninput=e=>{query=e.target.value.toLowerCase();rows()};
+$$('#chips .chip').forEach(c=>c.onclick=()=>{$$('#chips .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');filter=c.dataset.f;rows()});
+$$('.nav button').forEach(b=>b.onclick=()=>{$$('.nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$$('main section').forEach(s=>s.hidden=true);$('#view-'+b.dataset.view).hidden=false;window.scrollTo(0,0);const t={overview:['Overview','How your reviews are moving, and who to ask next.'],requests:['Requests','Customers from recent jobs. One tap sends the same link to everyone.'],assets:['Stand and print','The physical kit on your counter and in your window.'],widget:['Website widget','Show your Google reviews on your own site.']}[b.dataset.view];$('#title').textContent=t[0];$('#subtitle').textContent=t[1]});
+function setMarket(m){loc=m;$$('.seg button').forEach(x=>x.classList.toggle('on',x.dataset.loc===m));head();rows();reviews();widget();if($('#demo').classList.contains('on'))demo()}
+$$('.seg button').forEach(b=>b.onclick=()=>setMarket(b.dataset.loc));
+const STEPS=[
+ {e:'Before',h:'They know reviews matter. They just never ask.',b:`<p>Walk into <span class="loc-biz"></span>. There's a "find us on Google" sticker from three years ago. The owner says people promise to leave a review and forget by the car park.</p><p class="m">Ask: how many reviews do you have, and how many has the shop two doors down got? Look it up on your phone before you go in.</p>`},
+ {e:'Problem',h:'The tools that fix this cost more per month than the problem.',b:`<p>Review software is priced for chains: hundreds a month, annual contracts, features they'll never open. The cheap end is a plastic card off the internet with no set-up and no follow-through.</p><div class="say">Observed: review-request suites list at $28 to $399 a month. The top-rated free review widget's one-star reviews ask for "a one-time payment… a lifetime license".</div>`},
+ {e:'Product',h:"Tap the stand. That's the whole pitch.",b:`<p>Put the stand on the counter and let the owner tap it with their own phone. Their Google review form opens with their name on it. Then show this screen: the cards, the poster, the requests list, and the widget for their website. One price, no monthly.</p><p class="m">Show it live: open Requests and press "Ask for a review" on the top customer. Then open Stand &amp; print.</p>`},
+ {e:'Result',h:'Illustrative eight weeks for a two-chair barbershop.',b:`<div class="num"><div><b>148</b><small>taps and scans <span class="assume">assumed</span></small></div><div><b>+19</b><small>new Google reviews <span class="assume">assumed</span></small></div><div><b>4.5 → 4.7</b><small>rating <span class="assume">assumed</span></small></div></div><p>Planning numbers, not a customer's results. The honest claim: every tap is a customer who was already going to say something nice and now has somewhere to say it.</p><p class="m">Price to quote: <span class="loc-price"></span> for the kit, or <span class="loc-install"></span> with the stand, cards and poster set up before you leave.</p>`}
+];
+let step=0;
+function demo(){const s=STEPS[step];$$('.demo .steps span').forEach((x,i)=>x.classList.toggle('on',i<=step));$('#demoBody').innerHTML=`<div class="eyebrow">${step+1} of 4 · ${s.e}</div><h2>${s.h}</h2>${s.b}`;$$('.loc-biz').forEach(x=>x.textContent=L().biz);$$('.loc-price').forEach(x=>x.textContent=L().price);$$('.loc-install').forEach(x=>x.textContent=L().install);$('#dPrev').disabled=step===0;$('#dNext').textContent=step===3?'Finish':'Next →'}
+$('#btnDemo').onclick=()=>{step=0;demo();$('#demo').classList.add('on')};$('#dExit').onclick=()=>$('#demo').classList.remove('on');$('#dPrev').onclick=()=>{if(step>0){step--;demo()}};$('#dNext').onclick=()=>{if(step<3){step++;demo()}else $('#demo').classList.remove('on')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$$('.modal').forEach(m=>m.classList.remove('on'));$('#demo').classList.remove('on')}});
+head();chart();reviews();rows();widget();
+</script>

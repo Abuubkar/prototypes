@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LinkLedger</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{--accent:#825127;--accent-ink:#5D3819;--accent-soft:#F6EDE4;--bg:#F7F5F3;--surface:#FFFFFF;--surface-2:#FBFAF9;--ink:#221C16;--muted:#71655B;--line:#E6E0DB;--line-strong:#C7BCB3;--on-accent:#FFFFFF;--good:#146B4F;--good-soft:#DCEEE7;--warn:#8A5A00;--warn-soft:#FAEED2;--bad:#A6412C;--bad-soft:#F5E3DE;--info:#2B5390;--info-soft:#E0E8F5;--bar-accent:#DCA87A;--shadow:0 1px 2px rgba(18,20,24,.05),0 14px 40px rgba(18,20,24,.08);--r:12px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#DCA87A;--accent-ink:#EBCAAD;--accent-soft:#443222;--bg:#16120D;--surface:#221C16;--surface-2:#2B231D;--ink:#EEEAE7;--muted:#AEA298;--line:#3C322A;--line-strong:#5C4E42;--on-accent:#16120D;--good:#5FC9A6;--good-soft:#0E2E25;--warn:#E3B24C;--warn-soft:#33280D;--bad:#EE9481;--bad-soft:#33170F;--info:#8AA6F0;--info-soft:#18233A;--bar-accent:#825127;--shadow:0 1px 2px rgba(0,0,0,.5),0 14px 40px rgba(0,0,0,.5);--r:12px}}
+:root[data-theme="dark"]{--accent:#DCA87A;--accent-ink:#EBCAAD;--accent-soft:#443222;--bg:#16120D;--surface:#221C16;--surface-2:#2B231D;--ink:#EEEAE7;--muted:#AEA298;--line:#3C322A;--line-strong:#5C4E42;--on-accent:#16120D;--good:#5FC9A6;--good-soft:#0E2E25;--warn:#E3B24C;--warn-soft:#33280D;--bad:#EE9481;--bad-soft:#33170F;--info:#8AA6F0;--info-soft:#18233A;--bar-accent:#825127;--shadow:0 1px 2px rgba(0,0,0,.5),0 14px 40px rgba(0,0,0,.5);--r:12px}
+
+*{box-sizing:border-box}html{font-size:15px;scrollbar-gutter:stable;overflow-y:scroll}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;letter-spacing:-.015em;margin:0}
+.mono{font-family:"IBM Plex Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+.demoBar{background:var(--ink);color:var(--bg);font-size:12.5px;padding:7px 16px;text-align:center}
+.demoBar b{color:var(--bar-accent)}
+.app{display:grid;grid-template-columns:238px 1fr;min-height:100vh}
+aside{background:var(--surface);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:9px;padding:6px 8px 18px;font-family:"Fraunces",Georgia,serif;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.brand i{width:11px;height:11px;border-radius:50%;background:var(--accent);flex:none}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 10px;border:0;background:none;border-radius:8px;cursor:pointer;color:var(--muted);font-weight:500}
+.nav button:hover{background:var(--surface-2);color:var(--ink)}
+.nav button.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.nav button .n{margin-left:auto;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px}
+.sideFoot{margin-top:auto;font-size:12px;color:var(--muted);padding:8px;border-top:1px solid var(--line)}
+.sideFoot b{display:block;color:var(--ink);font-size:13px}
+main{padding:22px 28px 64px;min-width:0}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{font-size:23px}.top .sub{color:var(--muted);font-size:13px;margin-top:3px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:7px 12px;cursor:pointer;font-weight:600;font-size:13px;color:var(--muted)}
+.seg button.on{background:var(--accent);color:var(--on-accent)}
+.btn{border:1px solid var(--line-strong);background:var(--surface);border-radius:8px;padding:8px 13px;cursor:pointer;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.sm{padding:5px 10px;font-size:12px;white-space:nowrap}
+.btn.ghost{border-color:transparent;background:none;color:var(--accent-ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.nav button:focus-visible,.seg button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin-bottom:16px;box-shadow:var(--shadow)}
+.big{font-family:"Fraunces",Georgia,serif;font-size:58px;font-weight:700;line-height:.9;letter-spacing:-.03em;white-space:nowrap}
+.big.up{color:var(--good)}.big.down{color:var(--bad)}
+.big small{display:block;font-family:"IBM Plex Sans",sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.verdict{font-size:17px;color:var(--ink2);max-width:60ch}.verdict b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.stat .k{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:600}
+.stat .v{font-size:25px;font-weight:700;margin-top:4px;letter-spacing:-.01em}
+.stat .d{font-size:12px;color:var(--muted);margin-top:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.panelHead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.panelHead h3{font-family:"IBM Plex Sans",sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.panelHead .hint{font-size:12.5px;color:var(--muted);font-weight:400}
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:13px 16px;border-bottom:1px solid var(--line);width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0}
+.row:last-child{border-bottom:0}
+button.row{cursor:pointer}button.row:hover{background:var(--surface-2)}
+.row .mark{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none;background:var(--accent-soft);color:var(--accent-ink)}
+.row .mark.g{background:var(--good-soft);color:var(--good)}
+.row .mark.r{background:var(--bad-soft);color:var(--bad)}
+.row .t{display:block;font-weight:600;font-size:14.5px;line-height:1.35}
+.row .s{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.row .amt{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14px;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+.pill.a{background:var(--accent-soft);color:var(--accent-ink)}
+.pill.g{background:var(--good-soft);color:var(--good)}
+.pill.w{background:var(--warn-soft);color:var(--warn)}
+.pill.r{background:var(--bad-soft);color:var(--bad)}
+.pill.m{background:var(--surface-2);color:var(--muted)}
+.scroll{overflow-x:auto}
+.mtx{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
+.mtx th,.mtx td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center}
+.mtx th:first-child,.mtx td:first-child{text-align:left;font-weight:600}
+.mtx thead th{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700}
+.mtx thead th.you{color:var(--bad)}
+.mtx tbody tr:last-child td{border-bottom:0}
+.yes{color:var(--good);font-weight:700}.no{color:var(--bad);font-weight:700}
+.note{background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:11px 13px;font-size:13px;color:var(--muted)}
+.note b{color:var(--ink)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.card h3{font-size:16px;margin-bottom:8px}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.field label{font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select,.field textarea{padding:10px 12px;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface-2);font-size:14.5px}
+.field textarea{min-height:120px;resize:vertical;line-height:1.5}
+.code{background:var(--ink);color:var(--bg);border-radius:9px;padding:12px 14px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;overflow:auto;white-space:pre}
+.msg{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.6;white-space:pre-wrap}
+.msg .sub{font-weight:600;color:var(--ink);display:block;margin-bottom:8px}
+.prog{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.prog .t{width:120px;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog .t i{display:block;height:100%;background:var(--accent)}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;font-size:14px}
+.bar .lab{display:block;font-weight:600}
+.bar .track{display:block;height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:5px}
+.bar .track i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.bar .val{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);white-space:nowrap}
+.over{position:fixed;inset:0;background:rgba(12,14,12,.45);display:none;z-index:40}.over.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--surface);box-shadow:var(--shadow);transform:translateX(100%);transition:transform .22s ease;z-index:50;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+@media (prefers-reduced-motion:reduce){.drawer{transition:none}*{animation-duration:.001ms!important}}
+.dh{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dh h2{font-size:18px;line-height:1.3}.dh .sub{color:var(--muted);font-size:12.5px;margin-top:4px}
+.x{border:0;background:none;font-size:22px;cursor:pointer;color:var(--muted);line-height:1;padding:0}
+.db{padding:18px 22px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:16px}
+.sec h4{font-family:"IBM Plex Sans",sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 9px;font-weight:700}
+.kv{display:grid;grid-template-columns:1fr auto;gap:7px 14px;font-size:14px}
+.kv span:nth-child(odd){color:var(--muted)}.kv span:nth-child(even){text-align:right;font-weight:500}
+.kv .tot{border-top:1px solid var(--line);padding-top:9px;margin-top:4px;font-weight:700}
+.tl{list-style:none;margin:0;padding:0;font-size:13.5px}
+.tl li{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.tl li:last-child{border:0}.tl time{color:var(--muted);min-width:92px}
+.df{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:.2s;z-index:80;pointer-events:none;box-shadow:var(--shadow)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.demo{position:fixed;inset:0;background:var(--bg);z-index:90;display:none;overflow:auto}.demo.on{display:block}
+.demo .in{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.dhead{display:flex;align-items:center;gap:16px;margin-bottom:26px}
+.steps{display:flex;gap:6px;flex:1}.steps span{flex:1;height:5px;border-radius:3px;background:var(--line)}.steps span.on{background:var(--accent)}
+.demo .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--accent-ink);font-weight:700}
+.demo h2{font-size:31px;margin:7px 0 13px;text-wrap:balance}
+.demo p{font-size:16px;max-width:62ch}.demo p.m{color:var(--muted)}
+.demo .say{border-left:3px solid var(--accent);padding:6px 14px;margin:14px 0;color:var(--muted);font-style:italic;max-width:62ch}
+.demo .num3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.demo .num3 div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+.demo .num3 b{display:block;font-size:23px;font-family:"Fraunces",serif}
+.demo .num3 small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.demo .act{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap}
+.assume{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--warn-soft);color:var(--warn);border-radius:4px;padding:2px 6px}
+@media(max-width:960px){.two{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;gap:14px}}
+@media(max-width:860px){.app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ aside{position:static;height:auto;flex-direction:row;align-items:center;gap:10px;padding:10px 12px;overflow-x:auto}
+ .brand{padding:0 8px 0 0;white-space:nowrap}.nav{flex-direction:row}.nav button{white-space:nowrap;font-weight:600}.sideFoot{display:none}
+ main{padding:16px 14px 60px}.demo .num3{grid-template-columns:1fr}}
+@media(max-width:640px){aside{flex-direction:column;align-items:stretch;overflow-x:visible;gap:8px;padding:10px 12px 12px}
+ .brand{padding:2px 2px 0;font-size:18px}
+ .nav{flex-wrap:wrap;gap:6px}
+ .nav button{width:auto;flex:0 0 auto;padding:7px 11px;font-size:13.5px;background:var(--surface-2)}
+ .nav button .n{margin-left:2px}
+ .top h1{font-size:21px}}
+
+
+.empty{background:var(--surface-2);border:1px dashed var(--line-strong);border-radius:var(--r);padding:36px 20px;text-align:center;color:var(--muted);font-size:13.5px}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:6px;font-family:"Fraunces",Georgia,serif}
+.empty .btn{margin-top:12px}
+.okState{display:flex;gap:11px;align-items:center;background:var(--good-soft);border:1px solid var(--good);border-radius:10px;padding:13px 15px;font-size:14px;color:var(--ink)}
+.okState .tick{width:24px;height:24px;border-radius:50%;background:var(--good);color:var(--surface);display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.bignote{background:var(--warn-soft);border:1px solid var(--warn);border-radius:var(--r);padding:16px 18px;margin-bottom:16px;font-size:14.5px;line-height:1.65}
+.bignote b{font-weight:700}
+.bignote .hd{display:block;font-family:"Fraunces",Georgia,serif;font-size:18px;font-weight:700;margin-bottom:6px}
+.stats.three{grid-template-columns:repeat(3,1fr)}
+.lk{font-family:"IBM Plex Mono",Menlo,monospace;font-size:12.5px;color:var(--accent-ink);white-space:nowrap}
+.asin{display:block;font-size:11.5px;color:var(--muted);font-family:"IBM Plex Mono",Menlo,monospace;margin-top:2px}
+.art{font-size:12.5px;color:var(--muted)}
+#linkTbl tbody tr{cursor:pointer}
+#linkTbl tbody tr:hover{background:var(--surface-2)}
+#linkTbl td{vertical-align:top}
+#linkTbl td:nth-child(3),#linkTbl thead th:nth-child(3){text-align:left}
+.fsel{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.fsel select{padding:6px 9px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface-2);font-size:13px;letter-spacing:0;text-transform:none;font-weight:500;color:var(--ink)}
+.scanBody{padding:16px}
+.scanBody p{margin:0 0 13px;font-size:14px;color:var(--muted);max-width:70ch}
+.cnt{display:inline-block;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin-left:6px;font-size:11px;color:var(--ink)}
+.grps{display:grid;gap:14px;margin-top:14px}
+.est{font-family:"IBM Plex Mono",Menlo,monospace;font-weight:600}
+.hero .big{font-size:52px}
+.verdict .estTag{margin-bottom:9px}
+@media(max-width:960px){.stats.three{grid-template-columns:1fr}}
+
+</style>
+<div class="app">
+ <aside>
+  <div class="brand"><i></i>LinkLedger</div>
+  <nav class="nav"><button class="on" data-v="overview">Overview</button><button data-v="links">Links<span class="n" id="nLinks"></span></button><button data-v="health">Health<span class="n" id="nProb"></span></button><button data-v="earnings">Earnings</button></nav>
+  <div class="sideFoot"><b id="sfName"></b><span id="sfMeta"></span></div>
+ </aside>
+ <main>
+  <div class="top">
+   <div><h1 id="title"></h1><div class="sub" id="sub"></div></div>
+   <div class="tools"><div class="seg" role="group" aria-label="Example"><button class="on" data-m="0">Trailbound Outdoors</button><button data-m="1">Kettle &amp; Crumb</button></div>
+    <button class="btn" id="btnDemo">&#9654; Run sales demo</button></div>
+  </div>
+
+  <section id="v-overview">
+   <div class="hero"><div class="big up" id="bigNum"></div><div class="verdict" id="verdict"></div></div>
+   <div class="stats" id="stats"></div>
+   <div class="two">
+    <div class="panel"><div class="panelHead"><h3>Top earning articles</h3><span class="hint">Estimated, last 28 days</span></div><div id="topArts"></div></div>
+    <div class="panel"><div class="panelHead"><h3>Needs attention</h3><span class="hint" id="attnHint"></span></div><div id="attn"></div>
+     <div style="padding:13px 16px;border-top:1px solid var(--line)"><button class="btn pri" id="goHealth">Open Health and scan</button></div></div>
+   </div>
+   <div class="panel" style="margin-top:16px">
+    <div class="panelHead"><h3>What this costs, and what else is out there</h3><span class="hint">Competitor pricing, 10 September 2026</span></div>
+    <div class="scroll"><table class="mtx">
+     <thead><tr><th>Tool</th><th>Price</th><th>Scale claimed</th><th>Where it runs</th></tr></thead>
+     <tbody>
+      <tr><td>LinkLedger</td><td><span id="ourPrice"></span></td><td>&mdash;</td><td>Any site: snippet or WordPress plugin</td></tr>
+      <tr><td>Lasso</td><td>Free, $19, $29, $59 a month</td><td>30,000+ creators</td><td>WordPress</td></tr>
+      <tr><td>AMZ Watcher</td><td>Behind signup</td><td>1,000+ affiliates</td><td>Any site</td></tr>
+      <tr><td>ThirstyAffiliates</td><td>Cheaper than the above</td><td>&mdash;</td><td>WordPress only</td></tr>
+      <tr><td>Pretty Links</td><td>Cheaper than the above</td><td>&mdash;</td><td>WordPress only</td></tr>
+     </tbody></table></div>
+    <div style="padding:0 16px 16px"><div class="note">From each vendor&rsquo;s own pricing page, <b>10 September 2026</b>. AMZ Watcher publishes no price until you sign up. Our prices are shown in the currency of the example.</div></div>
+   </div>
+  </section>
+
+  <section id="v-links" hidden>
+   <div class="panel">
+    <div class="panelHead"><h3>Cloaked links</h3>
+     <div class="tools">
+      <label class="fsel">Health
+       <select id="fHealth"><option value="all">All</option><option value="ok">OK</option><option value="broken">Broken</option><option value="oos">Out of stock</option><option value="wrong">Wrong store</option></select></label>
+      <span class="hint" id="linkCount"></span></div></div>
+    <div class="scroll" id="linkWrap"><table class="mtx" id="linkTbl">
+     <thead><tr><th>Short link</th><th>Product</th><th>Article</th><th>Clicks 28d</th><th>Health</th></tr></thead>
+     <tbody></tbody></table></div>
+    <div id="linkEmpty" hidden style="padding:16px"></div>
+   </div>
+   <div class="note" style="margin-top:14px">Click any row for its click history, the pages using it and the country split. A cloaked link must keep your Associates tag intact and every page must disclose the affiliate relationship &mdash; that is our reading of the programme rules and the advertising guidance, <b>not legal advice</b>.</div>
+  </section>
+
+  <section id="v-health" hidden>
+   <div class="panel" id="scanPanel"></div>
+   <div class="grps" id="grps"></div>
+  </section>
+
+  <section id="v-earnings" hidden>
+   <div class="bignote" id="earnNote"></div>
+   <div class="stats three" id="earnStats"></div>
+   <div class="panel"><div class="panelHead"><h3>Estimated commission by article</h3><span class="hint">Last 28 days</span></div>
+    <div class="scroll"><table class="mtx">
+     <thead><tr><th>Article</th><th>Clicks 28d</th><th>Est. commission</th><th>Confidence</th></tr></thead>
+     <tbody id="earnRows"></tbody></table></div></div>
+   <div class="panel" style="margin-top:14px"><div class="panelHead"><h3>How the estimate is built</h3><span class="hint">Plain English, no model to take on trust</span></div><div id="method"></div></div>
+  </section>
+ </main>
+</div>
+<div class="over" id="over"></div>
+<aside class="drawer" id="drawer" aria-label="Detail">
+ <div class="dh"><div><h2 id="dTitle"></h2><div class="sub" id="dSub"></div></div><button class="x" id="dX" aria-label="Close">&times;</button></div>
+ <div class="db" id="dBody"></div>
+ <div class="df" id="dFoot"></div>
+</aside>
+<div class="toast" id="toast"></div>
+<div class="demo" id="demo"><div class="in">
+ <div class="dhead"><div class="steps"><span></span><span></span><span></span><span></span></div>
+  <div class="seg" role="group" aria-label="Example"><button class="on" data-m="0">Trailbound Outdoors</button><button data-m="1">Kettle &amp; Crumb</button></div></div>
+ <div id="demoBody"></div>
+ <div class="act"><button class="btn" id="dPrev">&larr; Back</button><button class="btn pri" id="dNext">Next &rarr;</button><button class="btn ghost" id="dExit">Exit demo</button></div>
+</div></div>
+<script>
+const DATA=[{"site": "Trailbound Outdoors", "kind": "Outdoor gear reviews", "domain": "trailbound.co", "plat": "WordPress", "install": "the WordPress plugin", "cur": "$", "store": "amazon.com", "country": "the United States", "geo": ["United States", "United Kingdom", "Canada", "Germany"], "linksN": "412", "articlesN": "148", "clicks28": "9,410", "clicksK": "9,400", "est28S": "$4,880", "matched": 3780, "unmatchedS": "$1,100", "matchPct": "77%", "priceLine": "$15 / $29 a month", "dates": ["Sep 10, 2026", "Sep 8, 2026", "Aug 27, 2026", "Aug 14, 2026"], "weeks": ["Aug 17", "Aug 24", "Aug 31", "Sep 7"], "resA": "$610", "resB": "874", "resC": "77%", "links": [["trailbound.co/go/cirrus-ridge-2p", "Cirrus Ridge 2P Ultralight Tent", "B0C4T7RQ9L", "Best Ultralight Tents Under 3lb", 1240, "ok"], ["trailbound.co/go/northmoor-down-20", "Northmoor 20F Down Sleeping Bag", "B0BQ8H2XKD", "Winter Sleeping Bag Buying Guide", 880, "broken"], ["trailbound.co/go/kestrel-peak-trail", "Kestrel Peak Trail Runner GTX", "B09MZ4T1VW", "Trail Runners vs Hiking Boots", 745, "ok"], ["trailbound.co/go/alderpine-filter", "Alderpine Squeeze Water Filter", "B0D2K9YHR3", "Best Water Filters for Thru-Hiking", 610, "wrong"], ["trailbound.co/go/stonebrook-pad", "Stonebrook Insulated Air Pad", "B08X7NQ2LM", "Sleeping Pads That Survive Winter", 540, "ok"], ["trailbound.co/go/fernhollow-35l", "Fernhollow 35L Fastpack", "B0CJ6R8TQP", "One-Bag Hiking Setups", 495, "oos"], ["trailbound.co/go/glacierline-shell", "Glacierline 3-Layer Rain Shell", "B07YT5KD9X", "Rain Shells We Actually Kept", 430, "ok"], ["trailbound.co/go/pinewatch-stove", "Pinewatch Titanium Canister Stove", "B0BF3W6NHC", "Backpacking Stoves, Weighed", 388, "ok"], ["trailbound.co/go/larkspur-poles", "Larkspur Carbon Trekking Poles", "B09QD1V7ZR", "Do Trekking Poles Actually Help?", 342, "broken"], ["trailbound.co/go/tidefall-headlamp", "Tidefall 400 Lumen Headlamp", "B0DH2X4MRT", "Headlamps for Alpine Starts", 300, "ok"], ["trailbound.co/go/copperbeech-mug", "Copperbeech Double-Wall Camp Mug", "B08L9PK3JN", "Small Kit That Earns Its Weight", 264, "wrong"], ["trailbound.co/go/hollowfield-gaiters", "Hollowfield Alpine Gaiters", "B0C8N5TYVK", "Snow Travel Basics", 210, "ok"], ["trailbound.co/go/wrenmoor-quilt", "Wrenmoor 30F Backpacking Quilt", "B0BM7J4XQD", "Down vs Synthetic: What Actually Matters", 186, "oos"], ["trailbound.co/go/saltmarsh-socks", "Saltmarsh Merino Crew Socks, 3-pack", "B07RC9HW2F", "Socks, Ranked by Blisters", 154, "ok"]], "top": [["Best Ultralight Tents Under 3lb", 1840, 1120], ["Winter Sleeping Bag Buying Guide", 1210, 860], ["Trail Runners vs Hiking Boots", 980, 540], ["Best Water Filters for Thru-Hiking", 760, 430], ["Down vs Synthetic: What Actually Matters", 610, 290]], "earn": [["Best Ultralight Tents Under 3lb", 1840, 1120, "High"], ["Winter Sleeping Bag Buying Guide", 1210, 860, "High"], ["Trail Runners vs Hiking Boots", 980, 540, "Medium"], ["Best Water Filters for Thru-Hiking", 760, 430, "Medium"], ["Sleeping Pads That Survive Winter", 640, 360, "Medium"], ["Down vs Synthetic: What Actually Matters", 610, 290, "Low"], ["Backpacking Stoves, Weighed", 430, 180, "Low"]], "chains": [["trailbound.co/go/kestrel-peak-trail", 3, "Goes through an old short domain, then a retired /out/ path, then Amazon. Two extra hops, roughly 900ms of waiting."], ["trailbound.co/go/glacierline-shell", 2, "Still routed through the 2024 redirect plugin before it reaches /go/. One extra hop."], ["trailbound.co/go/pinewatch-stove", 2, "An old category permalink redirects into this link. One extra hop."]]}, {"site": "Kettle & Crumb", "kind": "Baking equipment reviews", "domain": "kettleandcrumb.co.uk", "plat": "Ghost", "install": "one script tag", "cur": "\u00a3", "store": "amazon.co.uk", "country": "the United Kingdom", "geo": ["United Kingdom", "United States", "Germany", "Canada"], "linksN": "286", "articlesN": "94", "clicks28": "5,180", "clicksK": "5,200", "est28S": "\u00a32,540", "matched": 1980, "unmatchedS": "\u00a3560", "matchPct": "78%", "priceLine": "\u00a315 / \u00a329 a month", "dates": ["10 Sep 2026", "8 Sep 2026", "27 Aug 2026", "14 Aug 2026"], "weeks": ["17 Aug", "24 Aug", "31 Aug", "7 Sep"], "resA": "\u00a3280", "resB": "570", "resC": "78%", "links": [["kettleandcrumb.co.uk/go/ashgrove-mixer", "Ashgrove 5.5L Stand Mixer", "B0C9L2XKTR", "Best Stand Mixers Under \u00a3400", 720, "ok"], ["kettleandcrumb.co.uk/go/thornbury-scales", "Thornbury 0.1g Digital Scales", "B08K4RQ7HN", "Why 0.1g Scales Matter for Bread", 505, "broken"], ["kettleandcrumb.co.uk/go/marlowe-loaf-tin", "Marlowe Non-Stick 2lb Loaf Tin", "B09TZ6MW4D", "Loaf Tins We Keep Reaching For", 462, "ok"], ["kettleandcrumb.co.uk/go/pennyfield-banneton", "Pennyfield Rattan Banneton, 25cm", "B0DK3Y8VQL", "Sourdough Kit for Beginners", 398, "wrong"], ["kettleandcrumb.co.uk/go/bramblewick-casserole", "Bramblewick 24cm Cast Iron Casserole", "B07NX2HD6P", "Cast Iron for Sourdough", 356, "ok"], ["kettleandcrumb.co.uk/go/cloudbank-piping", "Cloudbank 24-Piece Piping Set", "B0BJ9R4TFM", "Piping Sets, Honestly Reviewed", 312, "oos"], ["kettleandcrumb.co.uk/go/greysmith-thermometer", "Greysmith Instant-Read Thermometer", "B08M7QK2WV", "Getting Bread Temperature Right", 288, "ok"], ["kettleandcrumb.co.uk/go/hartfell-mats", "Hartfell Silicone Baking Mats, Pair", "B0CF5T9NRJ", "Baking Mats vs Parchment", 254, "ok"], ["kettleandcrumb.co.uk/go/millbrook-proofer", "Millbrook Folding Dough Proofer", "B0DQ2W7XHC", "Proving in a Cold Kitchen", 226, "broken"], ["kettleandcrumb.co.uk/go/quill-oat-flour", "Quill & Oat Strong White Flour, 16kg", "B09HD4RL8T", "Bulk Flour: Is It Worth It?", 198, "ok"], ["kettleandcrumb.co.uk/go/rookery-lame", "Rookery Bread Lame with Case", "B0BT6K3YQZ", "Scoring Tools That Do Not Rust", 172, "wrong"], ["kettleandcrumb.co.uk/go/stanmere-rack", "Stanmere Three-Tier Cooling Rack", "B07VL8XM5D", "Cooling Racks and Counter Space", 148, "ok"], ["kettleandcrumb.co.uk/go/tealby-tart-tins", "Tealby Loose-Bottom Tart Tins, Set of 3", "B0CN9J2VRK", "Tart Tins for Beginners", 124, "oos"], ["kettleandcrumb.co.uk/go/whitlow-oven-gloves", "Whitlow Double Oven Gloves", "B08R5PW3QH", "Small Kitchen Kit That Lasts", 96, "ok"]], "top": [["Best Stand Mixers Under \u00a3400", 1040, 680], ["Sourdough Kit for Beginners", 820, 410], ["Cast Iron for Sourdough", 640, 360], ["Why 0.1g Scales Matter for Bread", 505, 210], ["Piping Sets, Honestly Reviewed", 410, 180]], "earn": [["Best Stand Mixers Under \u00a3400", 1040, 680, "High"], ["Sourdough Kit for Beginners", 820, 410, "High"], ["Cast Iron for Sourdough", 640, 360, "Medium"], ["Why 0.1g Scales Matter for Bread", 505, 210, "Medium"], ["Piping Sets, Honestly Reviewed", 410, 180, "Low"], ["Loaf Tins We Keep Reaching For", 340, 140, "Low"]], "chains": [["kettleandcrumb.co.uk/go/marlowe-loaf-tin", 3, "Passes through a retired /recommends/ path and an old short domain before Amazon. Two extra hops."], ["kettleandcrumb.co.uk/go/greysmith-thermometer", 2, "Still going through the 2024 redirect service. One extra hop."]]}], TITLES={"overview": ["Overview", "What your Amazon links earned, and which links are quietly earning nothing."], "links": ["Links", "Every cloaked link, the page it lives on, and whether it still works."], "health": ["Health", "Scan every link against Amazon, then fix what comes back."], "earnings": ["Earnings by article", "Reconstructed from click timing, because Amazon no longer tells you."]}, STEPS=[{"e": "Before", "h": "Thousands of clicks a month, and no idea which article pays.", "b": "<p><span data-m=\"site\"></span> sends about <span data-m=\"clicksK\"></span> clicks a month to Amazon from <span data-m=\"articlesN\"></span> articles. The money arrives. Which article earned it does not.</p><p class=\"m\">Ask the publisher: which three articles paid for your month? Until March they could answer that. Now they cannot.</p>"}, {"e": "Problem", "h": "Amazon removed the report the whole business ran on.", "b": "<div class=\"say\">Observed, 3 July 2026 &mdash; trade coverage summarised by Affiverse: Amazon removed order-level detail from Associates Central in two changes, one in March 2026 and one in April 2026. Affiliates are left with a topline earnings figure and a click count that does not say which article or which link produced it.</div><p>Affiverse cites two Reddit threads as the community reaction: <b>&ldquo;PSA: Amazon broke affiliate reports&rdquo;</b> and <b>&ldquo;The state of affiliate programs in 2026&rdquo;</b>.</p><p class=\"m\">The practical damage is not the missing report. It is that nothing can be doubled down on. You cannot commission more of what worked, because you cannot see what worked. And a link that broke in March keeps taking clicks until someone notices the topline sag.</p>"}, {"e": "Product", "h": "Your own ledger, kept on your side of the link.", "b": "<p>Install <span data-m=\"install\"></span>. From then on every Amazon link on the site is cloaked and redirected through your own domain, and every click is written to a ledger with the page it came from, the link it was, the product behind it and the country the visitor was in.</p><p>Visitors land on their own country storefront instead of one they cannot buy from. Broken and out-of-stock products get flagged the day they break, not the month the earnings sag. And the ledger is what lets us reconstruct earnings per article once Amazon&rsquo;s topline lands.</p><p class=\"m\">A cloaked link must keep your Associates tag intact and the page must disclose the affiliate relationship &mdash; that is our reading of the programme rules and the advertising guidance, not legal advice.</p><p class=\"m\">Show it live: open <b>Health</b> and press <b>Run scan</b>.</p>"}, {"e": "Result", "h": "Illustrative month for this publisher.", "b": "<div class=\"num3\"><div><b data-m=\"resA\"></b><small>a month the dead links were losing <span class=\"assume\">illustrative</span></small></div><div><b data-m=\"resB\"></b><small>clicks a month routed to the right country store <span class=\"assume\">illustrative</span></small></div><div><b data-m=\"resC\"></b><small>of earnings now attributable to an article <span class=\"assume\">illustrative</span></small></div></div><p>These are planning figures, not a customer result. The honest claim is narrower and stronger: the broken links, the out-of-stock products and the wrong-store clicks are <b>observable facts about the site</b>, checkable in an afternoon. The earnings split is an <b>estimate</b>, and we label it as one on every screen.</p><p class=\"m\">Price to quote: <span data-m=\"priceLine\"></span> &mdash; <span class=\"assume\">assumed</span>, anchored to Lasso at free/$19/$29/$59 and the WordPress-only plugins, both observed 10 September 2026.</p>"}];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let mi=0; const M=()=>DATA[mi];
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)}
+function closeDrawer(){$('#over').classList.remove('on');$('#drawer').classList.remove('on')}
+function openDrawer(title,sub,body,foot){$('#dTitle').textContent=title;$('#dSub').textContent=sub;$('#dBody').innerHTML=body;$('#dFoot').innerHTML=foot||'';$('#over').classList.add('on');$('#drawer').classList.add('on')}
+$('#dX').onclick=$('#over').onclick=closeDrawer;
+$$('.nav button').forEach(b=>b.onclick=()=>{$$('.nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ $$('main section').forEach(s=>s.hidden=true);$('#v-'+b.dataset.v).hidden=false;window.scrollTo(0,0);
+ const t=TITLES[b.dataset.v];$('#title').textContent=t[0];$('#sub').textContent=t[1]});
+function setMode(n){mi=n;$$('.seg button').forEach(x=>x.classList.toggle('on',+x.dataset.m===n));render();closeDrawer();if($('#demo').classList.contains('on'))drawDemo()}
+$$('.seg button').forEach(b=>b.onclick=()=>setMode(+b.dataset.m));
+let step=0;
+function drawDemo(){const s=STEPS[step];$$('.demo .steps span').forEach((x,i)=>x.classList.toggle('on',i<=step));
+ $('#demoBody').innerHTML='<div class="eyebrow">'+(step+1)+' of 4 &middot; '+s.e+'</div><h2>'+s.h+'</h2>'+s.b;
+ $$('#demoBody [data-m]').forEach(e=>{const v=M()[e.dataset.m];e.textContent=(v===undefined?'':v)});
+ $$('.demo .seg button').forEach(x=>x.classList.toggle('on',+x.dataset.m===mi));
+ $('#dPrev').disabled=step===0;$('#dNext').textContent=step===3?'Finish':'Next →'}
+$('#btnDemo').onclick=()=>{step=0;drawDemo();$('#demo').classList.add('on')};
+$('#dExit').onclick=()=>$('#demo').classList.remove('on');
+$('#dPrev').onclick=()=>{if(step>0){step--;drawDemo()}};
+$('#dNext').onclick=()=>{if(step<3){step++;drawDemo()}else $('#demo').classList.remove('on')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();$('#demo').classList.remove('on')}});
+(function(){const b=$('.nav button.on')||$('.nav button');if(!b)return;const t=TITLES[b.dataset.v];if(t){$('#title').textContent=t[0];$('#sub').textContent=t[1]}})();
+
+const SCANNED={};
+let fHealth='all', scanning=false;
+const HL={ok:['OK','g'],broken:['Broken','r'],oos:['Out of stock','w'],wrong:['Wrong store','a']};
+const CONF={High:'g',Medium:'w',Low:'m'};
+const nf=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const money=(m,n)=>m.cur+nf(n);
+const badLinks=m=>m.links.filter(l=>l[5]!=='ok');
+const byHealth=(m,k)=>m.links.map((l,i)=>[l,i]).filter(p=>p[0][5]===k);
+const clicksOf=a=>a.reduce((s,l)=>s+l[4],0);
+
+function splitFor(m,i){const l=m.links[i],c=l[4];
+ const a=76+(i*7)%14, b=Math.round((100-a)*0.52), d=Math.round((100-a)*0.30), e=100-a-b-d;
+ return [a,b,d,e].map((p,k)=>[m.geo[k],p,Math.round(c*p/100)]);
+}
+function pagesFor(m,i){const l=m.links[i],alt=m.links[(i+5)%m.links.length][3];
+ if(alt===l[3])return [[l[3],l[4]]];
+ const a=Math.round(l[4]*0.72); return [[l[3],a],[alt,l[4]-a]];
+}
+function weeksFor(m,c){const f=[0.19,0.23,0.27,0.31];
+ const v=f.map(x=>Math.round(c*x)), mx=Math.max.apply(null,v);
+ return m.weeks.map((w,k)=>[w,v[k],Math.round(v[k]/mx*100)]);
+}
+function healthNote(m,i){const l=m.links[i],s=splitFor(m,i);
+ if(l[5]==='broken')return 'Amazon returns a Page Not Found for ASIN '+l[2]+'. Every click since '+m.dates[1]+' has earned nothing.';
+ if(l[5]==='oos')return 'The product page loads but there is no Buy Box. Clicks arrive and bounce straight back.';
+ if(l[5]==='wrong')return nf(l[4]-s[0][2])+' of '+nf(l[4])+' clicks came from outside '+m.country+' and were sent to '+m.store+' anyway, where most of them cannot buy.';
+ return 'Live and in stock on all four storefronts checked on '+m.dates[0]+'.';
+}
+function histFor(m,i){const l=m.links[i],d=m.dates;
+ if(l[5]==='broken')return [[d[0],'Checked. Amazon returned Page Not Found for ASIN '+l[2]+'.'],[d[1],'First failure recorded. Clicks since then earned nothing.'],[d[2],'Checked. Product page live and in stock.'],[d[3],'Link created from the article editor.']];
+ if(l[5]==='oos')return [[d[0],'Checked. Page loads, no Buy Box, marked currently unavailable.'],[d[1],'Went out of stock. Third time in eight weeks.'],[d[2],'Back in stock, briefly.'],[d[3],'Link created from the article editor.']];
+ if(l[5]==='wrong')return [[d[0],'Checked. Visitors outside '+m.country+' still landing on '+m.store+'.'],[d[1],'Country routing was never switched on for this link.'],[d[2],'Overseas share of clicks passed 20 per cent.'],[d[3],'Link created from the article editor.']];
+ return [[d[0],'Checked on four storefronts. Live and in stock.'],[d[1],'Amazon price changed. Link unaffected.'],[d[2],'Checked. Live.'],[d[3],'Link created from the article editor.']];
+}
+
+function render(){const m=M();
+ $('#sfName').textContent=m.site;
+ $('#sfMeta').textContent=m.domain+' · '+m.plat;
+ const bad=badLinks(m), wrong=m.links.filter(l=>l[5]==='wrong');
+ $('#nLinks').textContent=m.links.length;
+ $('#nProb').textContent=bad.length+m.chains.length;
+ $('#bigNum').innerHTML=esc(m.est28S)+'<small>estimated earnings · last 28 days</small>';
+ $('#verdict').innerHTML='<span class="pill w estTag">Estimate, not a figure from Amazon</span><br>'+
+  '<b>'+esc(m.site)+'</b> runs <b>'+esc(m.linksN)+'</b> Amazon links across <b>'+esc(m.articlesN)+'</b> articles. '+
+  (bad.length
+   ? 'Of the links we watch, <b>'+bad.length+'</b> are broken, out of stock or pointing at the wrong country store, and they took <b>'+nf(clicksOf(bad))+' clicks</b> in the last 28 days that could not have earned a thing.'
+   : 'Every link we watch is live, in stock and routed to the visitor\'s own country storefront. Nothing is leaking clicks today.');
+ $('#stats').innerHTML=[
+   ['Links tracked',m.linksN,'across '+m.articlesN+' articles'],
+   ['Clicks, 28 days',m.clicks28,'sent on to Amazon'],
+   ['Links with problems',String(bad.length),'broken, out of stock or misrouted'],
+   ['Wrong-store clicks',nf(clicksOf(wrong)),'landed where they cannot buy']]
+   .map(function(r){return '<div class="stat"><div class="k">'+esc(r[0])+'</div><div class="v">'+esc(r[1])+'</div><div class="d">'+esc(r[2])+'</div></div>'}).join('');
+ $('#topArts').innerHTML=m.top.map(function(t,i){
+   return '<div class="row"><span class="mark">'+(i+1)+'</span><span><span class="t">'+esc(t[0])+'</span><span class="s">'+nf(t[1])+' clicks in 28 days</span></span><span class="amt">'+esc(money(m,t[2]))+'</span></div>'}).join('');
+ const attn=[['broken','Broken'],['oos','Out of stock'],['wrong','Wrong store']].map(function(g){
+   const n=m.links.filter(l=>l[5]===g[0]).length;
+   return '<div class="row"><span class="mark '+(n?'r':'g')+'">'+(n?n:'✓')+'</span><span><span class="t">'+g[1]+'</span><span class="s">'+(n?nf(clicksOf(m.links.filter(l=>l[5]===g[0])))+' clicks in 28 days went nowhere useful':'Nothing outstanding')+'</span></span><span class="pill '+(n?HL[g[0]][1]:'g')+'">'+(n?'Needs a fix':'Clear')+'</span></div>'}).join('')+
+   '<div class="row"><span class="mark '+(m.chains.length?'r':'g')+'">'+(m.chains.length||'✓')+'</span><span><span class="t">Redirect chains</span><span class="s">'+(m.chains.length?'Extra hops between the click and Amazon':'Every link reaches Amazon in one hop')+'</span></span><span class="pill '+(m.chains.length?'w':'g')+'">'+(m.chains.length?'Slowing pages':'Clear')+'</span></div>';
+ $('#attn').innerHTML=attn;
+ $('#attnHint').textContent=(bad.length+m.chains.length)+' open';
+ $('#ourPrice').textContent=m.priceLine;
+ renderLinks(); renderHealth(); renderEarnings();
+}
+
+function renderLinks(){const m=M();
+ const rows=m.links.map((l,i)=>[l,i]).filter(p=>fHealth==='all'||p[0][5]===fHealth);
+ $('#linkCount').textContent=rows.length+' of '+m.links.length+' shown';
+ if(!rows.length){
+  $('#linkWrap').hidden=true; $('#linkEmpty').hidden=false;
+  $('#linkEmpty').innerHTML='<div class="empty"><b>Nothing matches that filter</b>No link on '+esc(m.site)+' is currently marked &ldquo;'+esc(HL[fHealth]?HL[fHealth][0]:'')+'&rdquo;. That is either good news or the wrong filter.<br><button class="btn" id="clearF">Show all links</button></div>';
+  $('#clearF').onclick=()=>{fHealth='all';$('#fHealth').value='all';renderLinks()};
+  return;
+ }
+ $('#linkWrap').hidden=false; $('#linkEmpty').hidden=true;
+ $('#linkTbl tbody').innerHTML=rows.map(function(p){const l=p[0],i=p[1],h=HL[l[5]];
+  return '<tr data-lk="'+i+'"><td><span class="lk">'+esc(l[0])+'</span></td>'+
+   '<td style="text-align:left">'+esc(l[1])+'<span class="asin">ASIN '+esc(l[2])+'</span></td>'+
+   '<td><span class="art">'+esc(l[3])+'</span></td>'+
+   '<td class="mono">'+nf(l[4])+'</td>'+
+   '<td><span class="pill '+h[1]+'">'+h[0]+'</span></td></tr>'}).join('');
+ $$('#linkTbl tbody tr').forEach(tr=>tr.onclick=()=>openLink(+tr.dataset.lk));
+}
+
+function openLink(i){const m=M(),l=m.links[i],h=HL[l[5]];
+ const pg=pagesFor(m,i), sp=splitFor(m,i), wk=weeksFor(m,l[4]), hi=histFor(m,i);
+ const body=
+  '<div class="sec"><h4>Status</h4><div class="note"><span class="pill '+h[1]+'">'+h[0]+'</span> &nbsp;'+esc(healthNote(m,i))+'</div></div>'+
+  '<div class="sec"><h4>Clicks, last four weeks</h4><div class="bars">'+
+   wk.map(w=>'<div class="bar"><span><span class="lab">Week of '+esc(w[0])+'</span><span class="track"><i style="width:'+w[2]+'%"></i></span></span><span class="val">'+nf(w[1])+'</span></div>').join('')+'</div></div>'+
+  '<div class="sec"><h4>Pages using this link</h4><div class="kv">'+
+   pg.map(p=>'<span>'+esc(p[0])+'</span><span>'+nf(p[1])+' clicks</span>').join('')+
+   '<span class="tot">Total</span><span class="tot">'+nf(l[4])+' clicks</span></div></div>'+
+  '<div class="sec"><h4>Where the visitor was</h4><div class="kv">'+
+   sp.map(s=>'<span>'+esc(s[0])+'</span><span>'+s[1]+'% · '+nf(s[2])+'</span>').join('')+'</div>'+
+   (l[5]==='wrong'?'<div class="note" style="margin-top:10px">Country routing is off for this link, so all four groups were sent to '+esc(m.store)+'.</div>':'')+'</div>'+
+  '<div class="sec"><h4>History</h4><ul class="tl">'+
+   hi.map(x=>'<li><time>'+esc(x[0])+'</time><span>'+esc(x[1])+'</span></li>').join('')+'</ul></div>'+
+  '<div class="note">The redirect keeps your Associates tag on the outbound URL and the article carries the affiliate disclosure. That is our reading of the programme rules and the advertising guidance, <b>not legal advice</b>.</div>';
+ const foot=(l[5]==='ok')
+  ? '<button class="btn" id="lkCheck">Check now</button><button class="btn ghost" id="lkCopy">Copy short link</button>'
+  : '<button class="btn pri" id="lkFix">Replace product</button><button class="btn" id="lkCheck">Check now</button>';
+ openDrawer(l[1], l[0]+' · ASIN '+l[2], body, foot);
+ const f=$('#lkFix');
+ if(f)f.onclick=function(){const was=l[5]; l[5]='ok'; render(); closeDrawer(); toast(FIXMSG[was])};
+ $('#lkCheck').onclick=()=>toast('Checked just now · '+HL[l[5]][0]);
+ const c=$('#lkCopy'); if(c)c.onclick=()=>toast('Short link ready to paste');
+}
+const FIXMSG={broken:'Swapped to the closest live product. The link earns again.',
+ oos:'Now pointing at an in-stock alternative.',
+ wrong:'Country routing on. Overseas visitors go to their own store.'};
+
+function runScan(){if(scanning)return; scanning=true;
+ const m=M(), at=mi;
+ const steps=[['Reading '+m.linksN+' links from '+m.articlesN+' articles',20],
+  ['Opening each product page on amazon.com, .co.uk, .ca and .de',50],
+  ['Following every redirect to the end',78],
+  ['Grouping what came back',100]];
+ $('#scanBody').innerHTML='<div class="prog"><span class="t"><i style="width:5%"></i></span><span id="scanLab">Starting the scan…</span></div>';
+ let k=0;
+ const tick=function(){
+  if(k>=steps.length){scanning=false;SCANNED[at]=true;
+   if(mi===at){render();toast('Scan finished. '+(badLinks(M()).length+M().chains.length)+' problems grouped.')}
+   return}
+  const s=steps[k++];
+  const bar=$('#scanBody .prog i'); if(!bar){scanning=false;return}
+  bar.style.width=s[1]+'%'; $('#scanLab').textContent=s[0];
+  setTimeout(tick,560)};
+ setTimeout(tick,150);
+}
+
+function grpPanel(m,key,title,desc,fixLabel,okLine){
+ const items=byHealth(m,key);
+ const head='<div class="panelHead"><h3>'+esc(title)+'<span class="cnt">'+items.length+'</span></h3><div class="tools"><span class="hint">'+esc(desc)+'</span>'+
+  (items.length>1?'<button class="btn sm" data-fixall="'+key+'">Fix all '+items.length+'</button>':'')+'</div></div>';
+ const inner=items.length
+  ? items.map(function(p){const l=p[0];
+     return '<div class="row"><span class="mark r">!</span><span><span class="t">'+esc(l[1])+'</span><span class="s">'+esc(l[0])+' · '+esc(l[3])+' · '+nf(l[4])+' clicks in 28 days</span></span><button class="btn sm" data-fix="'+p[1]+'">'+esc(fixLabel)+'</button></div>'}).join('')
+  : '<div style="padding:16px"><div class="okState"><span class="tick">✓</span><span>'+esc(okLine)+'</span></div></div>';
+ return '<div class="panel">'+head+inner+'</div>';
+}
+
+function renderHealth(){const m=M();
+ const bad=badLinks(m), open=bad.length+m.chains.length;
+ if(!SCANNED[mi]){
+  $('#scanPanel').innerHTML='<div class="panelHead"><h3>Link scan</h3><span class="hint">Never run on this account</span></div>'+
+   '<div class="scanBody" id="scanBody"><p>We open every one of the '+esc(m.linksN)+' links on '+esc(m.site)+', follow the redirects to the end, and read the product page on amazon.com, amazon.co.uk, amazon.ca and amazon.de. Nothing on your site changes until you press a fix.</p>'+
+   '<button class="btn pri" id="btnScan">Run scan</button></div>';
+  $('#btnScan').onclick=runScan;
+  $('#grps').innerHTML='<div class="empty"><b>Nothing scanned yet</b>Press Run scan and the problems will be grouped here.</div>';
+  return;
+ }
+ $('#scanPanel').innerHTML='<div class="panelHead"><h3>Link scan</h3><span class="hint">Last run '+esc(m.dates[0])+' · '+esc(m.linksN)+' links · 4 storefronts</span></div>'+
+  '<div class="scanBody" id="scanBody"><p>'+(open
+    ? '<b>'+open+' problems</b> came back, grouped below. Each fix changes the redirect only; your article text is untouched.'
+    : 'Everything came back clean. Nothing is broken, out of stock, misrouted or chained.')+'</p>'+
+  '<button class="btn" id="btnScan">Run scan again</button></div>';
+ $('#btnScan').onclick=runScan;
+ let html=grpPanel(m,'broken','Broken','Amazon returns a Page Not Found. These earn nothing at all.','Swap to closest live product','No broken links. Everything you fixed is live again.');
+ html+=grpPanel(m,'oos','Out of stock','The page loads but there is no Buy Box, so the click bounces.','Point at an in-stock alternative','Nothing out of stock. Every product has a Buy Box.');
+ html+=grpPanel(m,'wrong','Wrong store','Visitors from outside '+m.country+' are being sent to '+m.store+'.','Turn on country routing','Every link routes the visitor to their own country storefront.');
+ const ch=m.chains.length
+  ? m.chains.map(function(c,i){return '<div class="row"><span class="mark">'+c[1]+'</span><span><span class="t">'+esc(c[0])+'</span><span class="s">'+esc(c[2])+'</span></span><button class="btn sm" data-chain="'+i+'">Flatten to one hop</button></div>'}).join('')
+  : '<div style="padding:16px"><div class="okState"><span class="tick">✓</span><span>No chains left. Every click reaches Amazon in a single hop.</span></div></div>';
+ html+='<div class="panel"><div class="panelHead"><h3>Redirect chains<span class="cnt">'+m.chains.length+'</span></h3><span class="hint">Extra hops cost time and lose some referrers</span></div>'+ch+'</div>';
+ if(!open)html='<div class="okState" style="padding:18px 20px;font-size:15px"><span class="tick">✓</span><span><b>All clear on '+esc(m.site)+'.</b> Every link checked is live, in stock, routed to the right store and one hop from Amazon.</span></div>'+html;
+ $('#grps').innerHTML=html;
+ $$('[data-fix]').forEach(b=>b.onclick=function(){const l=M().links[+b.dataset.fix],was=l[5];
+  l[5]='ok'; render(); toast(FIXMSG[was])});
+ $$('[data-fixall]').forEach(b=>b.onclick=function(){const k=b.dataset.fixall,mm=M();
+  const n=byHealth(mm,k).length; mm.links.forEach(l=>{if(l[5]===k)l[5]='ok'});
+  render(); toast(n+' links fixed. '+FIXMSG[k])});
+ $$('[data-chain]').forEach(b=>b.onclick=function(){M().chains.splice(+b.dataset.chain,1);
+  render(); toast('Chain flattened. One hop from click to Amazon.')});
+}
+
+function renderEarnings(){const m=M();
+ $('#earnNote').innerHTML='<span class="hd">These are estimates. They are not Amazon\'s numbers.</span>'+
+  'Amazon removed order-level detail from Associates Central in March and April 2026, so no tool can tell you what a single article earned &mdash; including this one. What LinkLedger does is line your own click ledger up against the topline earnings figure Amazon still gives, timestamp by timestamp, and apportion. Where the timing is tight and the product is linked from one article only, confidence is <b>High</b>. Where several articles sent clicks to the same product in the same hour, it is <b>Low</b>. Treat the split as a strong hint, not an invoice.';
+ $('#earnStats').innerHTML=[
+   ['Amazon topline, 28 days',m.est28S,'the one figure Amazon still gives'],
+   ['Matched to an article',money(m,m.matched)+' ('+m.matchPct+')','click timing lined up'],
+   ['Could not be matched',m.unmatchedS,'no click of ours within the window']]
+   .map(function(r){return '<div class="stat"><div class="k">'+esc(r[0])+'</div><div class="v">'+esc(r[1])+'</div><div class="d">'+esc(r[2])+'</div></div>'}).join('');
+ $('#earnRows').innerHTML=m.earn.map(function(e){
+   return '<tr><td>'+esc(e[0])+'</td><td class="mono">'+nf(e[1])+'</td><td class="est">'+esc(money(m,e[2]))+'</td><td><span class="pill '+CONF[e[3]]+'">'+e[3]+'</span></td></tr>'}).join('')+
+   '<tr><td style="color:var(--muted)">Not matched to any article</td><td class="mono">&mdash;</td><td class="est" style="color:var(--muted)">'+esc(m.unmatchedS)+'</td><td><span class="pill m">None</span></td></tr>';
+ $('#method').innerHTML=[
+   ['1','Every click is logged on your domain','The redirect writes the page, the link, the product and the country before the visitor ever reaches Amazon. That part is fact, not estimate.'],
+   ['2','Amazon\'s topline is pulled in','A single earnings figure per period is all Associates Central now returns. It says how much, never what for.'],
+   ['3','The two are lined up in time','Earnings are apportioned across the clicks that fell inside the attribution window. One article linking one product gives High confidence; four articles racing for the same product gives Low.']]
+   .map(function(r){return '<div class="row"><span class="mark">'+r[0]+'</span><span><span class="t">'+esc(r[1])+'</span><span class="s">'+esc(r[2])+'</span></span><span></span></div>'}).join('');
+}
+
+$('#fHealth').onchange=function(){fHealth=this.value;renderLinks()};
+$('#goHealth').onclick=function(){document.querySelector('.nav button[data-v="health"]').click()};
+
+render();
+</script>

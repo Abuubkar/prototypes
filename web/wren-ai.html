@@ -1,0 +1,624 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Wren AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Shared light-theme design system for the web-products batch (Sep 2026).
+   Inline this block into each single-file prototype. Accent hue is overridden per product via --h. */
+:root{
+  color-scheme:light;
+  --h:245; /* accent hue: koala 245 indigo, empire 262 violet, others set per product */
+  --accent:hsl(var(--h) 72% 54%);--accent-ink:hsl(var(--h) 60% 38%);--accent-soft:hsl(var(--h) 90% 96%);
+  --accent-2:hsl(calc(var(--h) + 40) 80% 60%);
+  --bg:#F7F8FB;--surface:#FFFFFF;--surface-2:#F1F3F8;--ink:#0F1220;--ink-2:#3B4055;--muted:#6B7189;
+  --line:#E5E8F0;--line-strong:#CDD2DF;--on-accent:#FFFFFF;
+  --good:#127A55;--good-soft:#E3F5EC;--warn:#9A5B00;--warn-soft:#FFF1D6;--bad:#B4311F;--bad-soft:#FCE6E1;--info:#2452A8;--info-soft:#E4ECFB;
+  --shadow:0 1px 2px rgba(15,18,32,.04),0 10px 30px rgba(15,18,32,.06);--shadow-lg:0 2px 4px rgba(15,18,32,.05),0 24px 60px rgba(15,18,32,.12);
+  --r:12px;--r-lg:18px;--font:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}html{font-size:15px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{background:var(--surface);color:var(--ink);border-color:var(--line-strong)}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:var(--ink);-webkit-box-shadow:0 0 0 100px var(--surface) inset}
+h1,h2,h3,h4{margin:0;letter-spacing:-.02em;font-weight:700;line-height:1.15}
+a{color:var(--accent-ink);text-decoration:none}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 15px;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{border-color:var(--accent);color:var(--accent-ink)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.btn.pri:hover{background:var(--accent-ink);border-color:var(--accent-ink);color:#fff}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--ink-2)}.btn.ghost:hover{background:var(--surface-2);color:var(--ink)}
+.btn.lg{padding:13px 22px;font-size:16px;border-radius:12px}.btn.sm{padding:6px 11px;font-size:12.5px;border-radius:8px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.pill.a{background:var(--accent-soft);color:var(--accent-ink)}.pill.g{background:var(--good-soft);color:var(--good)}.pill.w{background:var(--warn-soft);color:var(--warn)}.pill.r{background:var(--bad-soft);color:var(--bad)}.pill.m{background:var(--surface-2);color:var(--muted)}.pill.i{background:var(--info-soft);color:var(--info)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;font-weight:600;color:var(--ink-2)}
+.field input,.field select,.field textarea{padding:10px 12px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);font-size:14px}
+.field textarea{min-height:110px;resize:vertical;line-height:1.5}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 16px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:.2s;z-index:80;pointer-events:none;box-shadow:var(--shadow-lg)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.demoBar{background:var(--ink);color:#fff;font-size:12.5px;padding:7px 16px;text-align:center}.demoBar b{color:hsl(var(--h) 90% 78%)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+:root{--h:245}
+/* ---------- product CSS ---------- */
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.viewSwitch{position:fixed;top:40px;right:14px;z-index:100;display:flex;background:var(--surface);border:1px solid var(--line-strong);border-radius:999px;padding:3px;box-shadow:var(--shadow)}
+.viewSwitch button{border:0;background:none;padding:5px 12px;border-radius:999px;font-weight:600;font-size:12.5px;cursor:pointer;color:var(--muted)}
+.viewSwitch button.on{background:var(--ink);color:#fff}
+body.app #site{display:none}#app{display:none}body.app #app{display:flex}
+.ann{background:var(--accent-soft);color:var(--accent-ink);text-align:center;font-size:13px;padding:8px 150px 8px 16px;font-weight:500}
+.nav{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:30}
+.nav .wrap{display:flex;align-items:center;gap:16px;height:64px;position:relative}
+.logo{display:flex;white-space:nowrap;align-items:center;gap:8px;font-weight:800;font-size:18px;letter-spacing:-.02em;color:var(--ink);background:none;border:0;cursor:pointer;padding:0}
+.logo svg{width:28px;height:28px;flex:none}
+.nav .links{display:flex;gap:2px;flex:1;justify-content:center}
+.nav .links button,.nav .lnk{background:none;border:0;font-weight:500;color:var(--ink-2);cursor:pointer;padding:6px 10px;border-radius:8px;font-size:14px}
+.nav .links button:hover,.nav .lnk:hover{background:var(--surface-2);color:var(--ink)}
+.nav.open .links{display:flex;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;padding:10px;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+.nav .right{display:flex;gap:6px;align-items:center;margin-left:auto}
+.burger{display:none}
+.hero{padding:72px 24px 40px;text-align:center}
+.eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--accent-ink);margin-bottom:18px}
+.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.05;margin-bottom:18px}
+.hero h1 span{display:block;color:var(--accent)}
+.sub{font-size:18px;color:var(--ink-2);max-width:620px;margin:0 auto}
+.analyzer{display:flex;gap:8px;max-width:600px;margin:28px auto 8px}
+.analyzer input{flex:1;min-width:0;padding:13px 16px;border:1px solid var(--line-strong);border-radius:12px;font-size:16px;background:var(--surface)}
+.analyzer input.err{border-color:var(--bad)}
+.tiny{font-size:13px;color:var(--muted);margin:6px 0 0}
+.ticks{display:flex;gap:18px;justify-content:center;margin-top:16px;font-size:13.5px;color:var(--ink-2);flex-wrap:wrap}
+.ticks span::before{content:"✓";color:var(--good);font-weight:800;margin-right:6px}
+.anaBox{max-width:720px;margin:26px auto 0;text-align:left}
+.steps3{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.steps3 .s{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--surface-2);font-size:13px;font-weight:600;color:var(--muted)}
+.steps3 .s.on{background:var(--accent-soft);color:var(--accent-ink)}.steps3 .s.done{background:var(--good-soft);color:var(--good)}
+.sug{display:grid;gap:10px;margin-top:14px}
+.sug .card{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center}
+.sug h4{font-size:15px;margin-bottom:4px}
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface);padding:22px 0}
+.stats .wrap{display:flex;justify-content:space-around;flex-wrap:wrap;gap:16px;align-items:center}
+.stat{text-align:center;font-size:13px;color:var(--muted)}.stat b{display:block;font-size:26px;letter-spacing:-.03em;color:var(--ink)}
+section.blk{padding:72px 0}
+.blk h2{font-size:clamp(28px,4vw,40px);margin-bottom:12px}
+.blk .lead{color:var(--ink-2);font-size:17px;max-width:640px;margin:0 0 36px}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.step .n{width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;margin-bottom:12px}
+.step h3{font-size:16px;margin-bottom:6px}.step p{margin:0;color:var(--muted);font-size:14px}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;padding:36px 0}
+.feat.rev .txt{order:2}
+.feat h3{font-size:26px;margin-bottom:10px}.feat p{color:var(--ink-2);font-size:16px}
+.feat ul{padding-left:18px;color:var(--ink-2);font-size:14.5px;display:grid;gap:4px}
+.mock{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);padding:18px;font-size:13px}
+.mock .bar{display:flex;gap:6px;margin-bottom:12px}.mock .bar i{width:10px;height:10px;border-radius:50%;background:var(--line-strong);display:block}
+.bub{padding:10px 12px;border-radius:12px;background:var(--surface-2);margin-bottom:8px;max-width:90%;font-size:13.5px;line-height:1.45}
+.bub.me{background:var(--accent-soft);color:var(--accent-ink);margin-left:auto}
+.gscRow{display:flex;justify-content:space-between;gap:8px;font-family:var(--mono);font-size:11.5px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;margin-top:6px;background:#fff;color:var(--ink)}
+.gscRow .dn{color:var(--bad)}.gscRow .up{color:var(--good)}
+.mrow{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px}
+.prod{padding:20px}.prod .ic{width:38px;height:38px;border-radius:10px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;margin-bottom:12px;font-weight:800;font-size:13px}
+.prod h3{font-size:16px;margin-bottom:6px}.prod p{margin:0;color:var(--muted);font-size:14px}.prod .was{font-size:12px;color:var(--muted);margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line)}td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tblWrap{overflow-x:auto}
+.stack td:last-child,.stack th:last-child{text-align:right;font-family:var(--mono)}
+.stack tfoot td{font-weight:800;font-size:16px;border:0}.stack tfoot td:last-child{color:var(--accent-ink)}
+.types{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.types .card{padding:14px 16px}.types h4{font-size:14px;margin-bottom:4px}.types p{margin:0;font-size:13px;color:var(--muted)}
+.pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.seg{display:inline-flex;background:var(--surface-2);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:6px 14px;border-radius:999px;font-weight:600;font-size:13px;cursor:pointer;color:var(--muted)}.seg button.on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.priceHead{display:flex;justify-content:center;gap:12px;margin-bottom:28px;flex-wrap:wrap;align-items:center}
+.tier{position:relative;display:flex;flex-direction:column}.tier.pop{border-color:var(--accent);box-shadow:var(--shadow-lg)}
+.tier .tag{position:absolute;top:-12px;left:50%;transform:translateX(-50%)}
+.tier h3{font-size:18px}.tier .price{font-size:38px;font-weight:800;letter-spacing:-.03em;margin:8px 0 2px}.tier .price small{font-size:14px;font-weight:500;color:var(--muted);letter-spacing:0}
+.tier ul{list-style:none;padding:0;margin:14px 0 18px;font-size:14px;color:var(--ink-2);display:grid;gap:7px;flex:1}
+.tier li::before{content:"✓";color:var(--good);font-weight:800;margin-right:8px}
+.more{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;align-items:center;justify-content:center;font-size:14px}
+.more .card{padding:10px 16px}
+.note{font-size:13px;color:var(--muted);max-width:760px;margin:18px auto 0;text-align:center}
+.quote{font-size:15px;color:var(--ink-2);display:flex;flex-direction:column}.quote .who{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:14px;font-size:13px}
+.av{width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;font-size:12px;flex:none}
+.faq{max-width:760px;margin:0 auto}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:16px 0;font-weight:600;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:12px}summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--muted)}details[open] summary::after{content:"–"}
+details p{margin:0 0 16px;color:var(--ink-2)}
+.post{padding:0;overflow:hidden}.post .im{height:120px;background:linear-gradient(135deg,var(--accent-soft),hsl(calc(var(--h) + 40) 80% 94%))}.post div{padding:14px 16px}.post h4{font-size:15px;margin-bottom:4px}
+.cta{background:var(--ink);color:#fff;border-radius:24px;padding:56px 32px;text-align:center}
+.cta h2{color:#fff}.cta p{color:#c9cde0;margin-bottom:22px}
+footer{padding:48px 0 32px;border-top:1px solid var(--line);font-size:14px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:24px}
+footer h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}footer li{color:var(--ink-2)}
+/* ---------- app ---------- */
+#app{min-height:100vh}
+.side{width:236px;flex:none;background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;padding:16px 12px;overflow:auto}
+.side nav{display:grid;gap:2px;margin-top:18px;flex:1;align-content:start}
+.side nav button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:9px 12px;border:0;background:none;border-radius:9px;text-align:left;font-weight:500;color:var(--ink-2);cursor:pointer;font-size:14px}
+.side nav button:hover{background:var(--surface-2)}.side nav button.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.cnt{font-size:11px;background:var(--surface-2);color:var(--muted);border-radius:999px;padding:2px 7px;font-weight:600}
+.wsw{border-top:1px solid var(--line);padding-top:12px}.wsw label{font-size:11px;color:var(--muted);font-weight:600}
+.wsw select{width:100%;margin-top:6px;padding:8px 10px;border-radius:9px;border:1px solid var(--line-strong);background:var(--surface);font-size:13px}
+.mainCol{flex:1;min-width:0;display:flex;flex-direction:column}
+.hdr{display:flex;align-items:flex-start;gap:12px;padding:20px 150px 0 28px;flex-wrap:wrap}
+.hdr h2{font-size:22px}.hdr .sl{color:var(--muted);font-size:13.5px;margin-top:2px}.hdr .tools{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pg{padding:20px 28px 60px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi .l{font-size:12px;color:var(--muted);font-weight:600}.kpi .v{font-size:26px;font-weight:800;letter-spacing:-.03em;margin:4px 0}.kpi .s{font-size:12px;color:var(--muted)}
+.bar{height:6px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .4s}
+.bar i.w{background:var(--warn)}
+.row2{display:grid;grid-template-columns:1.4fr 1fr;gap:14px;margin-top:14px}
+.card h3{font-size:15px;margin-bottom:8px}
+.gap{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.gap b{font-size:14px;display:block}.gap span{font-size:12.5px;color:var(--muted)}
+.cal{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin-top:14px}
+.cal .d{border:1px solid var(--line);border-radius:8px;padding:6px 4px;min-height:74px;font-size:10.5px;text-align:center;color:var(--muted)}
+.cal .d b{display:block;color:var(--ink);font-size:13px}.cal .d.has{background:var(--accent-soft);border-color:transparent}.cal .d .t{display:block;color:var(--accent-ink);font-weight:600;margin-top:4px;line-height:1.2;text-align:left}
+.cal .d.today{border-color:var(--accent)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted)}.legend i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.writer{display:grid;grid-template-columns:400px 1fr;gap:16px;align-items:start}
+.form{display:grid;gap:14px}
+.rc{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.rc label{border:1px solid var(--line-strong);border-radius:9px;padding:8px 10px;font-size:12.5px;cursor:pointer;display:flex;gap:6px;align-items:center}
+.rc label.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.rc input{display:none}.rc.five{grid-template-columns:repeat(5,1fr)}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tg label{display:flex;justify-content:space-between;align-items:center;font-size:13px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;cursor:pointer}
+.sw{width:32px;height:18px;border-radius:99px;background:var(--line-strong);position:relative;flex:none}.sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.15s}
+.tg input{display:none}.tg input:checked+.sw{background:var(--accent)}.tg input:checked+.sw::after{left:16px}
+.inl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.est{background:var(--accent-soft);color:var(--accent-ink);border-radius:10px;padding:10px 12px;font-size:13px;display:flex;justify-content:space-between}
+.err{color:var(--bad);font-size:12px;min-height:0}
+.ol{display:grid;gap:8px}.ol .it{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+.ol .it.h3{margin-left:22px}.ol .it input{border:0;background:none;font-weight:600;font-size:14px;width:100%;padding:2px;min-width:0}.ol .it textarea{grid-column:1/-1;font-size:12.5px;padding:6px 8px;border:1px solid var(--line);border-radius:7px;min-height:34px;resize:vertical;width:100%}
+.ol .lv{font-size:11px;font-weight:700;color:var(--muted);background:var(--surface-2);border-radius:6px;padding:2px 6px}
+.ib{border:1px solid var(--line-strong);background:var(--surface);border-radius:7px;width:26px;height:26px;cursor:pointer;display:inline-grid;place-items:center;padding:0;font-size:12px}
+.ib:hover{border-color:var(--accent);color:var(--accent-ink)}
+.ed{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);min-height:520px}
+.ed .tb{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center;font-size:13px}
+.ed .body{padding:28px 36px;max-width:780px}
+.ed .body h1{font-size:28px;margin-bottom:10px}.ed .body h2{font-size:20px;margin:26px 0 8px}.ed .body h3{font-size:16px;margin:18px 0 6px}
+.ed .body p{color:var(--ink-2);font-size:15px;margin:0 0 12px}.ed .body a{text-decoration:underline}
+.kt{background:var(--accent-soft);border-radius:12px;padding:14px 18px;margin:16px 0}.kt ul{margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--ink-2)}
+.pbox{border:1px solid var(--line-strong);border-radius:12px;padding:14px;display:grid;grid-template-columns:80px 1fr auto;gap:14px;align-items:center;margin:12px 0}
+.pbox .im{height:80px;border-radius:8px;background:linear-gradient(135deg,var(--accent-soft),var(--surface-2))}
+.yt{background:var(--ink);color:#c9cde0;border-radius:12px;height:160px;display:grid;place-items:center;margin:12px 0;font-size:13px}
+.imgph{height:180px;border-radius:12px;background:linear-gradient(135deg,var(--accent-soft),hsl(calc(var(--h) + 40) 80% 94%));display:grid;place-items:center;color:var(--accent-ink);font-size:12px;margin:12px 0}
+.prog{display:grid;gap:8px;padding:40px;max-width:420px;margin:0 auto}
+.prog .s{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--muted)}.prog .s.on{color:var(--ink);font-weight:600}.prog .s.done{color:var(--good)}
+.spin{width:14px;height:14px;border:2px solid var(--line-strong);border-top-color:var(--accent);border-radius:50%;animation:sp .7s linear infinite;flex:none;display:inline-block}@keyframes sp{to{transform:rotate(360deg)}}
+.empty{text-align:center;padding:48px 20px;color:var(--muted);font-size:14px}.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.toolsRow{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
+.toolsRow input,.toolsRow select{padding:8px 11px;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface);font-size:13.5px}
+tr.rw{cursor:pointer}tr.rw:hover td{background:var(--surface-2)}
+.hist{padding:0;list-style:none;margin:0}.hist li{font-size:13px;color:var(--ink-2);padding:6px 0;border-bottom:1px solid var(--line)}
+.prev{border:1px solid var(--line);border-radius:10px;padding:14px;font-size:13.5px;color:var(--ink-2);max-height:240px;overflow:auto;margin-top:10px}
+.prev h1{font-size:18px}.prev h2{font-size:15px;margin-top:12px}.prev h3{font-size:14px;margin-top:10px}.prev p{margin:6px 0}.prev .imgph,.prev .yt{height:60px}
+.q{display:grid;grid-template-columns:1fr auto 120px;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.mem{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.chat{display:flex;flex-direction:column;height:600px;position:sticky;top:16px}.chat .log{flex:1;overflow:auto;display:grid;gap:8px;align-content:start;padding-right:4px}
+.chat .in{display:flex;gap:8px;margin-top:10px}.chat .in input{flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line-strong);border-radius:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chips button{border:1px solid var(--line-strong);background:var(--surface);border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer}.chips button:hover{border-color:var(--accent);color:var(--accent-ink)}
+.ig{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ig .card{display:flex;flex-direction:column;gap:8px}.ig .ic{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:12px;color:#fff}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ov{position:fixed;inset:0;background:rgba(15,18,32,.45);z-index:60;display:none}.ov.on{display:block}
+.modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(540px,92vw);max-height:90vh;overflow:auto;background:var(--surface);border-radius:var(--r-lg);padding:24px;z-index:70;box-shadow:var(--shadow-lg);display:none}.modal.on{display:block}
+.modal h3{font-size:18px;margin-bottom:10px}.modal ol{padding-left:20px;color:var(--ink-2);display:grid;gap:8px}.modal .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(540px,94vw);background:var(--surface);z-index:70;transform:translateX(100%);transition:.25s;box-shadow:var(--shadow-lg);overflow:auto;padding:24px}.drawer.on{transform:none}
+.x{position:absolute;top:14px;right:14px}
+.mt{margin-top:14px}.mb{margin-bottom:14px}.fl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sb{justify-content:space-between}.mu{color:var(--muted);font-size:13px}
+.sl2 .l{display:flex;justify-content:space-between;font-size:13px;margin-top:12px}
+@media(max-width:960px){.grid4,.types{grid-template-columns:1fr 1fr}.grid3,.plans,.ig,.kpis{grid-template-columns:1fr 1fr}.feat,.grid2,.writer,.mem,.row2{grid-template-columns:1fr}.feat.rev .txt{order:0}footer .cols{grid-template-columns:1fr 1fr}.cal{grid-template-columns:repeat(7,1fr)}.chat{position:static;height:520px}}
+@media(max-width:860px){#app{flex-direction:column}.side{width:100%;height:auto;position:static;flex-direction:row;align-items:center;gap:6px;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto}.side .logo span{display:none}.side nav{display:flex;margin:0;flex:1;gap:2px}.side nav button{width:auto;padding:7px 9px;font-size:12.5px;white-space:nowrap}.wsw{border:0;padding:0}.wsw label{display:none}.wsw select{margin:0;width:150px}.hdr{padding:16px 16px 0}.pg{padding:16px 16px 40px}}
+@media(max-width:640px){.nav .links{display:none}.burger{display:inline-flex}.grid4,.types,.grid3,.plans,.ig,.kpis,footer .cols,.rc,.tg,.inl{grid-template-columns:1fr}.rc.five{grid-template-columns:1fr 1fr}.stats .wrap{justify-content:flex-start}.analyzer{flex-direction:column}.ed .body{padding:20px}.hero{padding:48px 16px 30px}.ann{padding-right:140px}.q{grid-template-columns:1fr}.pbox{grid-template-columns:1fr}.cal{grid-template-columns:repeat(4,1fr)}}
+
+/* container side padding must survive a `padding` shorthand on a co-applied class */
+.wrap{padding-inline:24px}
+@media (max-width:560px){.wrap{padding-inline:16px}}
+
+/* ---- mobile menu (shared) ---- */
+.burger{display:none;align-items:center;justify-content:center;width:40px;height:40px;padding:0;margin-left:auto;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer;flex:none}
+.burger:hover{border-color:var(--accent);color:var(--accent-ink)}
+.burger svg{width:20px;height:20px;display:block;pointer-events:none}
+.burger .ic{display:none}.burger .ic.on{display:block}
+.mnav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:var(--shadow-lg);padding:8px 24px 16px;z-index:70;max-height:calc(100vh - 62px);overflow-y:auto}
+.mnav.on{display:block}
+.mnav .mlinks{display:flex;flex-direction:column;gap:2px}
+.mnav .mlinks>*{display:block;width:100%;text-align:left;padding:12px 10px;margin:0;border:0;background:none;font:inherit;font-size:15px;font-weight:600;color:var(--ink);border-radius:10px;cursor:pointer;text-decoration:none}
+.mnav .mlinks>*:hover{background:var(--surface-2);color:var(--ink)}
+.mnav .mcta{display:flex;flex-direction:column;gap:8px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
+.mnav .mcta>*{width:100%;justify-content:center;margin:0}
+@media (max-width:560px){.mnav{padding-left:16px;padding-right:16px}}
+
+/* keep the header actions visible once the burger takes over; drop the secondary on phones */
+.nav.mob .wrap .btn.pri{display:inline-flex}
+.nav.mob .wrap .btn,.nav.mob .wrap .lnk{white-space:nowrap}
+@media (max-width:560px){
+ .nav.mob .wrap{gap:10px;padding-right:16px}
+ .nav.mob .wrap .btn,.nav.mob .wrap .lnk{padding:7px 11px;font-size:13px}
+ .nav.mob .wrap .btn.ghost,.nav.mob .wrap .lnk{display:none}
+}
+
+@media (max-width:560px){
+ .nav.mob .wrap .longLbl{display:none}
+ .switch,#vs,.vs{top:auto;bottom:12px;right:10px}
+}
+</style></head><body>
+<div class="viewSwitch" role="group" aria-label="Switch view"><button id="swSite" class="on" onclick="setView('site')">Website</button><button id="swApp" onclick="setView('app')">App</button></div>
+
+<div id="site">
+<div class="ann">New · Content Calendar Autopilot plans and schedules a month of posts in one click. <a href="#pricing" onclick="go('pricing');return false">See it on Boost →</a></div>
+<header class="nav" id="nav"><div class="wrap">
+<button class="logo" onclick="go('top')"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="hsl(245 72% 54%)"/><path d="M6 19c4-1 6-4 7-9 1 4 4 6 9 6-3 2-5 4-6 7-2-2-6-3-10-4z" fill="#fff"/></svg>Wren AI</button>
+<div class="links"><button onclick="go('products')">Products</button><button onclick="go('features')">Features</button><button onclick="go('usecases')">Use Cases</button><button onclick="go('tools')">Free Tools</button><button onclick="go('blog')">Blog</button><button onclick="go('pricing')">Pricing</button></div>
+<div class="right"><button class="lnk" onclick="setView('app')">Sign in</button><button class="btn pri" onclick="setView('app')">Get Started</button></div>
+</div></header>
+
+<section class="hero" id="top"><div class="wrap">
+<span class="eyebrow">THE AI GROWTH PLATFORM</span>
+<h1>Rank on Google.<span>Get cited by AI.</span></h1>
+<p class="sub">See where you're invisible on Google and in AI answers. Fix those gaps. Watch the traffic climb.</p>
+<form class="analyzer" onsubmit="analyze();return false"><input id="dom" placeholder="yourdomain.com" aria-label="Your domain" autocomplete="off"><button class="btn pri lg" type="submit">Analyze my site</button></form>
+<div class="err" id="anaErr"></div>
+<p class="tiny">See three articles your site should publish next. About 20 seconds. No account needed.</p>
+<div class="ticks"><span>Free to start</span><span>No credit card required</span><span>Cancel anytime</span></div>
+<div class="anaBox" id="anaBox"></div>
+</div></section>
+
+
+
+<section class="blk center" id="how"><div class="wrap"><h2>Four steps from "who are you?" to traffic</h2><p class="lead">Wren learns your business first, so every article sounds like you and links to your own pages.</p>
+<div class="grid4" style="text-align:left">
+<div class="card step"><div class="n">1</div><h3>Import your business</h3><p>From your Google Maps listing or your website. Services, areas, proof, voice.</p></div>
+<div class="card step"><div class="n">2</div><h3>Review your knowledge base</h3><p>Correct anything wrong. Wren remembers it for every article and every chat.</p></div>
+<div class="card step"><div class="n">3</div><h3>SEO data built in</h3><p>Keywords, backlinks, SERP and competitors. Connect Search Console for your own numbers.</p></div>
+<div class="card step"><div class="n">4</div><h3>Grow with AI that knows you</h3><p>Write, link, schedule and publish with an agent that has read your data.</p></div>
+</div></div></section>
+
+<section class="blk" id="products" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap center"><h2>Six products, one subscription</h2><p class="lead">Each one replaces a tool you are probably paying for today.</p>
+<div class="grid3" style="text-align:left">
+<div class="card prod"><div class="ic">SM</div><h3>Site Memory</h3><p>An AI strategist with your Search Console and Analytics data and persistent memory of your business.</p><div class="was">Replaces: a consultant retainer</div></div>
+<div class="card prod"><div class="ic">W</div><h3>Wren Writer</h3><p>Deep-researched, SERP-aware articles with internal links, images and one-click publishing.</p><div class="was">Replaces: Jasper, Surfer SEO</div></div>
+<div class="card prod"><div class="ic">C</div><h3>Wren Chat</h3><p>Frontier models with real-time data and your knowledge base in every conversation.</p><div class="was">Replaces: ChatGPT Plus + Claude Pro</div></div>
+<div class="card prod"><div class="ic">I</div><h3>Wren Images</h3><p>On-brand featured and in-article images generated from the article itself.</p><div class="was">Replaces: Midjourney</div></div>
+<div class="card prod"><div class="ic">L</div><h3>Wren Links</h3><p>Internal links across your whole site plus schema markup, placed and maintained automatically.</p><div class="was">Replaces: InLinks</div></div>
+<div class="card prod"><div class="ic">M</div><h3>Wren Magnets</h3><p>Custom GPT-style lead magnets embedded on your site that capture emails.</p><div class="was">Replaces: a lead-gen agency</div></div>
+</div></div></section>
+
+<section class="blk" id="features"><div class="wrap">
+<div class="feat"><div class="txt"><span class="eyebrow">SITE MEMORY</span><h3>An agent that knows why a page dropped</h3><p>Site Memory reads your Search Console and Analytics every day and remembers your business between sessions. Ask it what to fix and hand the answer straight to the Writer.</p><ul><li>Persistent knowledge base: services, areas, proof, voice</li><li>Reads GSC + GA; cites the rows it used</li><li>One click from insight to outline</li></ul></div>
+<div class="mock"><div class="bar"><i></i><i></i><i></i></div><div class="bub me">Where am I losing traffic?</div><div class="bub">Three pages explain most of the 8-week drop:<div class="gscRow"><span>/best-ultralight-tents</span><span class="dn">1,240 → 856 (−31%)</span></div><div class="gscRow"><span>/trail-runners-vs-boots</span><span class="dn">610 → 522 (−14%)</span></div>Two competitors republished the tents page in August with 2026 models. Refresh sections 2–5 and keep the URL.<br><button class="btn sm pri" style="margin-top:8px" onclick="setView('app')">Hand to Writer</button></div></div></div>
+
+<div class="feat rev"><div class="txt"><span class="eyebrow">WREN WRITER</span><h3>Articles that are researched, not guessed</h3><p>Deep Research reads the sources. Real-time SERP analysis reads the winners. Internal links are placed from your own sitemap. Then it publishes.</p><ul><li>Deep Research and real-time SERP analysis</li><li>Automatic internal linking and service pages</li><li>1-click publishing: WordPress, Shopify, Webflow, Ghost, webhooks</li><li>Bulk content creation and Content Calendar Autopilot</li></ul></div>
+<div class="mock"><div class="bar"><i></i><i></i><i></i></div><div class="mrow"><span>Article type</span><b>Amazon Affiliate · roundup</b></div><div class="mrow"><span>Keyword</span><b>best ultralight tents 2026</b></div><div class="mrow"><span>AI model</span><b>Wren Pro <span class="pill m">2×</span></b></div><div class="mrow"><span>Length</span><b>Long · ~3,000 words · 9 sections</b></div><div class="mrow"><span>Deep Research · SERP · Links · FAQ</span><b style="color:var(--good)">on</b></div><div class="est"><span>Estimated words charged</span><b>6,000</b></div></div></div>
+
+<div class="feat"><div class="txt"><span class="eyebrow">WREN LINKS</span><h3>Internal links you never have to think about</h3><p>Wren crawls every site you connect, finds the pages that should point at each other, and places the links. Schema markup comes with it.</p><ul><li>Up to 50 sites on Professional</li><li>Anchor text chosen from the target page</li><li>Article, FAQ and Product schema</li></ul></div>
+<div class="mock"><div class="bar"><i></i><i></i><i></i></div><table><thead><tr><th>From</th><th>To</th><th>Anchor</th></tr></thead><tbody><tr><td>/packing-a-40l-backpack</td><td>/ultralight-gear-list</td><td>under 10 lb base weight</td></tr><tr><td>/bear-canisters</td><td>/best-ultralight-tents</td><td>ultralight tents</td></tr><tr><td>/merino-vs-synthetic</td><td>/trail-runners-vs-boots</td><td>trail runners</td></tr></tbody></table><div class="mu" style="margin-top:10px">14 links placed · 3 sites · 2 min ago</div></div></div>
+
+<div class="feat rev"><div class="txt"><span class="eyebrow">SEARCH CONSOLE</span><h3>Your own numbers, on the dashboard</h3><p>Connect Search Console once. Clicks, impressions and positions appear next to every article, and the gaps list on your dashboard is built from them.</p><ul><li>12-week clicks vs impressions</li><li>Pages losing clicks flagged automatically</li><li>AI-answer citation checks for your top queries</li></ul></div>
+<div class="mock"><div class="bar"><i></i><i></i><i></i></div><div class="fl sb"><b>trailbound.co · 12 weeks</b><div class="legend"><span><i style="background:var(--accent)"></i>Clicks</span><span><i style="background:var(--accent-2)"></i>Impressions</span></div></div><div id="siteSpark"></div></div></div>
+</div></section>
+
+<section class="blk" id="stack" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap"><div class="grid2" style="align-items:center"><div><h2>Replace the stack</h2><p class="lead">Six subscriptions, one bill. Prices shown are the vendors' list prices in September 2026.</p><button class="btn pri lg" onclick="go('pricing')">See pricing</button></div>
+<div class="card tblWrap"><table class="stack"><thead><tr><th>Tool</th><th>Used for</th><th>Per month</th></tr></thead><tbody><tr><td>Ahrefs</td><td>Keywords, backlinks</td><td>$129</td></tr><tr><td>Surfer SEO</td><td>SERP analysis</td><td>$89</td></tr><tr><td>Jasper</td><td>AI writing</td><td>$59</td></tr><tr><td>InLinks</td><td>Internal links, schema</td><td>$79</td></tr><tr><td>Midjourney</td><td>Images</td><td>$30</td></tr><tr><td>ChatGPT Plus + Claude Pro</td><td>Chat</td><td>$40</td></tr></tbody><tfoot><tr><td colspan="2">Total <span class="mu">vs Wren</span></td><td>$426 <span class="mu">→</span> from $49</td></tr></tfoot></table></div></div></div></section>
+
+<section class="blk center" id="writer"><div class="wrap"><h2>Eight article types, one form</h2><p class="lead">Pick a type and Wren changes the research, the structure and the schema to match.</p>
+<div class="types" style="text-align:left">
+<div class="card"><h4>Blog Post</h4><p>Long-form on any topic</p></div><div class="card"><h4>Listicle</h4><p>Numbered roundup of options</p></div><div class="card"><h4>Amazon Affiliate</h4><p>Roundup or single review with live product data</p></div><div class="card"><h4>Service Page</h4><p>Landing page for one service</p></div><div class="card"><h4>Rewrite</h4><p>Rework an existing URL in your voice</p></div><div class="card"><h4>Local Places Roundup</h4><p>Best-of list for a city or area</p></div><div class="card"><h4>How-To Guide</h4><p>Step-by-step tutorial</p></div><div class="card"><h4>Topical Cluster</h4><p>Pillar page plus supporting posts</p></div></div>
+<div class="pills"><span class="pill a">7 writing styles</span><span class="pill a">4 points of view</span><span class="pill a">5 preset lengths or 1–48 sections</span><span class="pill a">Outline editor</span><span class="pill a">FAQ + key takeaways</span><span class="pill a">Real-time data</span><span class="pill a">YouTube embeds</span><span class="pill a">Language + country</span><span class="pill a">Model selector with 1× / 2× / 3× multipliers</span></div></div></section>
+
+<section class="blk" id="usecases" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap center"><h2>Use cases</h2><p class="lead">The same workflow, tuned for how each kind of site earns.</p><div class="grid3" style="text-align:left">
+<div class="card"><h3>Affiliate sites</h3><p class="mu">Roundups with live prices and a product box per pick. Links placed across the cluster.</p></div>
+<div class="card"><h3>Local service businesses</h3><p class="mu">A service page per area you cover, drawn from Site Memory, with local schema.</p></div>
+<div class="card"><h3>Agencies</h3><p class="mu">One workspace per client, bulk writing, and publishing straight to their CMS.</p></div>
+<div class="card"><h3>Ecommerce</h3><p class="mu">Buying guides and category content that link to the products you already sell.</p></div>
+<div class="card"><h3>SaaS marketing</h3><p class="mu">Comparison and alternatives pages built from what people search about your brand.</p></div>
+<div class="card"><h3>Publishers</h3><p class="mu">A content calendar the Autopilot keeps full, with an editor-in-the-loop for every draft.</p></div></div></div></section>
+
+<section class="blk center" id="tools"><div class="wrap"><h2>Free tools</h2><p class="lead">No account needed for any of these.</p><div class="grid4" style="text-align:left">
+<div class="card"><h3>Site analyzer</h3><p class="mu">Three articles your site should publish next.</p><button class="btn sm mt" onclick="go('top')">Try it</button></div>
+<div class="card"><h3>Keyword clusterer</h3><p class="mu">Paste 200 keywords, get topical groups.</p><button class="btn sm mt" onclick="toast('Sample: opens in the full product')">Try it</button></div>
+<div class="card"><h3>Title generator</h3><p class="mu">Ten titles for a keyword, scored for clicks.</p><button class="btn sm mt" onclick="toast('Sample: opens in the full product')">Try it</button></div>
+<div class="card"><h3>Schema checker</h3><p class="mu">See what structured data a URL exposes.</p><button class="btn sm mt" onclick="toast('Sample: opens in the full product')">Try it</button></div></div></div></section>
+
+<section class="blk center" id="pricing" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap"><h2>Pricing</h2><p class="lead">Free: 5,000 words and 25 credits, no card. Every paid plan includes all six products.</p>
+<div class="priceHead"><div class="seg" id="billSeg"><button data-a="0" class="on" onclick="setAnnual(false)">Monthly</button><button data-a="1" onclick="setAnnual(true)">Annual · save 20%</button></div><div class="seg" id="curSeg"><button data-c="USD" class="on" onclick="setCur('USD')">USD</button><button data-c="GBP" onclick="setCur('GBP')">GBP</button></div></div>
+<div class="grid3" id="tiers" style="text-align:left"></div>
+<div class="more" id="more"></div>
+<p class="note">Refund within 15 days if you have used under 15,000 words and 100 credits. Words are charged by model: Wren Base 1×, Wren Pro 2×, Wren Ultra 3×. Credits pay for images, Deep Research, live product data and agent messages beyond the included allowance.</p></div></section>
+
+<section class="blk" id="faq" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap"><div class="faq"><h2 class="center">Questions</h2>
+<details><summary>Is there a free trial?</summary><p>There is a free plan: 5,000 words and 25 credits, no card required. Upgrade any time from Plan &amp; usage.</p></details>
+<details><summary>Do credits and words expire?</summary><p>On monthly plans both reset each billing month. On annual plans, credits last the full year so a quiet month is not wasted.</p></details>
+<details><summary>What are credits used for?</summary><p>Images, Deep Research, live Amazon product data, Magnets and agent messages beyond your plan's allowance. Words are charged separately using the model multiplier.</p></details>
+<details><summary>Can I get a refund or cancel?</summary><p>Cancel any time from Plan &amp; usage; you keep access until the period ends. Full refund within 15 days if you have used under 15,000 words and 100 credits.</p></details>
+<details><summary>Who owns the output?</summary><p>You do. Publish it, sell it, edit it, or feed it to another tool.</p></details>
+<details><summary>Which payment methods do you take, and can I share an account?</summary><p>Major cards and wallet payments; invoices on annual plans. Accounts are per business. Add teammates to a workspace rather than sharing a login.</p></details>
+</div></div></section>
+
+<section class="blk center" id="blog"><div class="wrap"><h2>From the blog</h2><p class="lead">Working notes on ranking and getting cited.</p><div class="grid3" style="text-align:left">
+<div class="card post"><div class="im"></div><div><h4>What AI answers actually cite (we tested 1,200 prompts)</h4><span class="mu">Sep 4, 2026 · 9 min</span></div></div>
+<div class="card post"><div class="im"></div><div><h4>The refresh playbook: when to rewrite vs republish</h4><span class="mu">Aug 26, 2026 · 6 min</span></div></div>
+<div class="card post"><div class="im"></div><div><h4>Service pages for every area you serve, without duplicate content</h4><span class="mu">Aug 14, 2026 · 7 min</span></div></div></div></div></section>
+
+<section class="blk"><div class="wrap"><div class="cta"><h2>Start with your three missing articles</h2><p>Free plan, no card. Upgrade when the traffic does.</p><button class="btn pri lg" onclick="setView('app')">Get Started</button></div></div></section>
+
+<footer><div class="wrap"><div class="cols">
+<div><div class="logo" style="margin-bottom:10px"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="hsl(245 72% 54%)"/><path d="M6 19c4-1 6-4 7-9 1 4 4 6 9 6-3 2-5 4-6 7-2-2-6-3-10-4z" fill="#fff"/></svg>Wren AI</div><p class="mu">The AI growth platform for publishers and small businesses.</p></div>
+<div><h4>Products</h4><ul><li>Site Memory</li><li>Wren Writer</li><li>Wren Chat</li><li>Wren Images</li><li>Wren Links</li><li>Wren Magnets</li></ul></div>
+<div><h4>Resources</h4><ul><li>Features</li><li>Use Cases</li><li>Industries</li><li>Help Center</li><li>Updates</li><li>Case Studies</li><li>Free Tools</li><li>Blog</li></ul></div>
+<div><h4>Company</h4><ul><li>Contact</li><li>Pricing</li><li>Affiliates</li><li>Reviews</li><li>API</li><li>Terms</li><li>Privacy</li></ul></div>
+</div><p class="mu" style="margin-top:32px">© 2026 Wren AI. All rights reserved.</p></div></footer>
+</div>
+
+<div id="app">
+<aside class="side"><button class="logo" onclick="setView('site')"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="hsl(245 72% 54%)"/><path d="M6 19c4-1 6-4 7-9 1 4 4 6 9 6-3 2-5 4-6 7-2-2-6-3-10-4z" fill="#fff"/></svg><span>Wren AI</span></button><nav id="snav" aria-label="App"></nav><div class="wsw"><label for="wsSel">Workspace</label><select id="wsSel" onchange="switchWs(this.value)"></select></div></aside>
+<div class="mainCol"><div class="hdr" id="hdr"></div><div class="pg" id="pg"></div></div>
+</div>
+
+<div class="ov" id="ov" onclick="closeAll()"></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cap=s=>s.replace(/^\w/,c=>c.toUpperCase());
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const TODAY=new Date(2026,8,10);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+/* ---------- reference data ---------- */
+const TYPES=[['blog','Blog Post'],['list','Listicle'],['amazon','Amazon Affiliate'],['service','Service Page'],['rewrite','Rewrite'],['local','Local Places Roundup'],['howto','How-To Guide'],['cluster','Topical Cluster']];
+const MODELS=[['base','Wren Base','1×',1],['mid','Wren Pro','2×',2],['top','Wren Ultra','3×',3]];
+const STYLES=['Informative','Conversational','Professional','Friendly','Persuasive','Witty','Academic'];
+const POV=['First person singular (I)','First person plural (we)','Second person (you)','Third person'];
+const LENGTHS=[['Short',1200,5],['Medium',2000,7],['Long',3000,9],['Longer',4000,12],['Longest',6000,16]];
+const LANGS=['English','Spanish','German','French','Portuguese','Dutch'];
+const COUNTRIES=['United States','United Kingdom','Canada','Australia','Germany','India'];
+const PLANS=[
+ {n:'Essentials',p:9,g:7,w:15000,c:250,f:['15,000 words / mo','250 credits','All 8 article types','1-click publishing','Wren Chat and Images']},
+ {n:'Professional',p:49,g:39,w:100000,c:1000,pop:1,f:['100,000 words / mo','1,000 credits','Site Memory preview (1 brand)','Search Console dashboard','Wren Links up to 50 sites','Wren Magnets','Deep Research','AI editing']},
+ {n:'Boost',p:99,g:79,w:250000,c:2500,f:['250,000 words / mo','2,500 credits','Full Site Memory','Unlimited agent messages','Content Calendar Autopilot','2× faster bulk writing','Everything in Professional']}];
+const MORE=[['Growth',179,145,'500k words'],['Elite',350,280,'1M words'],['Advanced',500,400,'1.5M words']];
+const INTEG=[['wordpress','WordPress','WP','#21759b','Publish drafts or live posts to any WordPress site via the Wren plugin.'],['shopify','Shopify','Sh','#5e8e3e','Blog posts and product descriptions.'],['webflow','Webflow','Wf','#146ef5','CMS collection items with fields mapped.'],['ghost','Ghost','Gh','#15171a','Posts with tags and authors.'],['webhooks','Webhooks','{ }','#6b7189','POST full HTML plus metadata to any URL.'],['gsc','Search Console','GSC','#4285f4','Clicks, impressions and positions for Site Memory and the dashboard.'],['ga','Analytics','GA','#e37400','Sessions and conversions per article.']];
+const PRODS=[['Ridgeline UL2 Tent','$389','4.7','2 lb 1 oz'],['Summit Haven 1P','$299','4.6','1 lb 14 oz'],['Cloudpeak Trekker 2','$449','4.8','2 lb 4 oz'],['Northfork Solo','$219','4.4','1 lb 9 oz'],['Tarnview Duo','$359','4.5','2 lb 0 oz'],['Marrow Ridge 2P','$329','4.3','2 lb 6 oz']];
+const GP=['What % actually means','How % works','Choosing the right option','Costs and what affects them','Common mistakes to avoid','Tools and gear you need','A realistic timeline','Measuring results','Advanced tips','Alternatives worth considering','When to get expert help','Frequently overlooked details','A worked example','Maintenance and upkeep','Next steps'];
+const LP=['Start with the basics of %','Compare before you commit','Budget option','Mid-range pick','Premium choice','Lightweight alternative','Best for beginners','Best for families','Most durable','Easiest to maintain','Best value overall','Underrated option','Our pick','Best for small spaces','Best all-rounder'];
+const LOCAL=['Northgate Quarter','Riverside Walk','Old Mill Yard','Kingsway Parade','Harbour Lane','Beacon Hill','Meadow Row','Station Approach','Castle Green','Ashwood Common','Fernbank Terrace','Church Street West','Longacre Market','Southbridge','Quarry Fields'];
+const HP=['Gather what you need','Prepare the space','%: the core method','Check your work','Fix common problems','Finishing touches','Test and adjust','Clean up','Maintain the result','Scale it up','Troubleshoot edge cases','Automate the routine','Document your process','Review after a week','Share the result'];
+const SUB=['What the data says','A quick comparison','Our recommendation','Things to watch out for','Cost breakdown'];
+const SENT=['%K has changed more in the last two years than in the decade before it.','The short version: most advice on %k is written by people who have never done it.','We tested this ourselves across three months and kept notes on what broke.','If you only remember one thing, make it this: measure before you spend.','The gap between the best and the average option is smaller than the marketing suggests.','Prices in this guide are current as of this week and update automatically.','Expect the first attempt to take twice as long as any guide claims.','Skip anything that promises results without a method you can check.','The trade-off is always weight, cost or durability. Pick two.','Most readers land here after a frustrating afternoon; this section is for them.','Here is what we would do with a normal budget and one free weekend.','None of this requires special tools, but two of the steps reward patience.'];
+const SAMPLE_KWS='best sleeping pad for side sleepers\nhiking backpack size guide\nhow to choose trekking poles\nbest camp coffee makers';
+const mkArts=(base,site,list)=>list.map((a,i)=>({id:base+i,t:a[0],type:a[1],st:a[2],w:a[3],d:a[4],site}));
+const WS=[
+ {name:'Trailbound Outdoors',domain:'trailbound.co',cur:'USD',country:'United States',plan:1,words:41250,credits:312,published:38,links:1240,facts:42,updated:'2026-09-08',
+  sites:[['trailbound.co','WordPress','2026-09-08',31],['gearcompass.example','Webflow','2026-09-02',9],['trailbound.co/shop','Shopify','2026-08-27',4]],
+  integ:{wordpress:1,shopify:1,webflow:1,ghost:0,webhooks:0,gsc:1,ga:1},
+  gsc:{clicks:[1840,1910,1875,2020,2110,2060,2240,2310,2290,2480,2530,2610],imp:[61200,63400,62100,66800,70200,69100,74500,76900,75800,81200,83900,86400]},
+  gaps:[{kw:'best ultralight tents 2026',t:'The Best Ultralight Tents of 2026: 9 Picks Under 2 lb',vol:'8,100',type:'amazon',why:'/best-ultralight-tents lost 31% clicks in 8 weeks; two competitors refreshed in August.'},
+   {kw:'hiking backpack size guide',t:'What Size Hiking Backpack Do You Need? A Liter-by-Liter Guide',vol:'3,600',type:'howto',why:'You rank #14 with no dedicated page; 41 impressions a day and zero clicks.'},
+   {kw:'best sleeping pad for side sleepers',t:'The 7 Best Sleeping Pads for Side Sleepers (Tested)',vol:'2,900',type:'amazon',why:'Cited in AI answers for 0 of 12 test prompts; a competitor page is cited in 7.'}],
+  profile:{services:'Independent gear reviews, trail guides and packing lists. Revenue from Amazon Associates and outdoor-retailer affiliate programs.',areas:'US national parks and long trails: PCT, AT, CDT. Pacific Northwest focus, Bend and Hood River day hikes.',creds:'Founded 2019 by two former outfitter guides. 400+ products tested, roughly 1,200 trail miles logged per year.',voice:'Direct and practical, first person plural. Say what we would buy. No fluff and never the phrase "ultimate guide".'},
+  chat:[['Where am I losing traffic?','Three pages explain most of the drop over the last 8 weeks:<div class="gscRow"><span>/best-ultralight-tents</span><span class="dn">1,240 → 856 clicks (−31%)</span></div><div class="gscRow"><span>/trail-runners-vs-boots</span><span class="dn">610 → 522 (−14%)</span></div><div class="gscRow"><span>/bear-canisters</span><span class="dn">402 → 390 (−3%)</span></div>The tents page is the one to refresh first: two competitors republished in August with 2026 models. I would rewrite sections 2–5 with this year\'s picks and keep the URL.',0],
+   ['What should I publish next?','Queries where you get impressions but no page answers them:<div class="gscRow"><span>hiking backpack size guide</span><span>41 imp/day · pos 14</span></div><div class="gscRow"><span>best sleeping pad side sleepers</span><span>28 imp/day · pos 19</span></div><div class="gscRow"><span>how to choose trekking poles</span><span>19 imp/day · pos 22</span></div>Start with the backpack size guide. It links naturally from /packing-a-40l-backpack, which already ranks.',1],
+   ['Am I being cited in AI answers?','Of 12 test prompts about ultralight tents, trailbound.co was cited in 0. gearcompass.example was cited in 7.<div class="gscRow"><span>"best ultralight tent under 2 lb"</span><span class="dn">not cited</span></div><div class="gscRow"><span>"lightest 2 person tent 2026"</span><span class="dn">not cited</span></div>The pattern in cited pages: a comparison table with weights and prices in the first 300 words and an explicit "how we tested" paragraph. Both are missing from your page.',0]],
+  articles:mkArts(100,'trailbound.co',[['The 9 Best Ultralight Tents of 2026 (Tested on 400 Trail Miles)','amazon','Published',3120,'2026-08-28'],['Best Budget Backpacking Stoves Under $60','amazon','Published',2480,'2026-08-21'],['How to Pack a 40L Backpack for a 5-Day Trek','howto','Published',1960,'2026-08-14'],['Trail Runners vs Hiking Boots: Which Should You Buy?','blog','Published',2210,'2026-08-07'],['12 Best Day Hikes Near Bend, Oregon','local','Published',2650,'2026-07-30'],['Merino vs Synthetic Base Layers Explained','blog','Draft',1840,'2026-09-06'],['The Best Trekking Poles for Bad Knees','amazon','Scheduled',2720,'2026-09-14'],['How to Waterproof a Down Jacket Without Ruining It','howto','Scheduled',1580,'2026-09-17'],['Ultralight Backpacking Gear List (Under 10 lb Base Weight)','cluster','Published',3980,'2026-07-18'],['Best Headlamps for Backpacking in 2026','amazon','Draft',2410,'2026-09-08'],['Bear Canisters: Do You Actually Need One?','blog','Published',1720,'2026-07-09'],['Best Camping Chairs That Pack Down Small','list','Scheduled',2330,'2026-09-21']])},
+ {name:'Hartley Home Interiors',domain:'hartleyinteriors.co.uk',cur:'GBP',country:'United Kingdom',plan:1,words:18400,credits:141,published:22,links:310,facts:27,updated:'2026-09-05',
+  sites:[['hartleyinteriors.co.uk','WordPress','2026-09-05',20],['hartley-studio.example','Webflow','2026-08-19',2]],
+  integ:{wordpress:1,shopify:0,webflow:1,ghost:0,webhooks:1,gsc:1,ga:0},
+  gsc:{clicks:[210,224,238,231,256,270,262,289,301,296,318,334],imp:[9800,10400,10900,10600,11800,12300,12100,13200,13900,13600,14500,15100]},
+  gaps:[{kw:'kitchen extension cost manchester',t:'Kitchen Extension Costs in Manchester: 2026 Price Guide',vol:'1,300',type:'blog',why:'/kitchen-renovation-costs dropped from #6 to #11; searchers want extension pricing you do not cover.'},
+   {kw:'interior designer stockport',t:'Interior Design in Stockport: What We Do and What It Costs',vol:'590',type:'service',why:'Stockport is in Site Memory as a service area but no page exists; 0 impressions.'},
+   {kw:'small bathroom ideas uk',t:'23 Small Bathroom Ideas for UK Terraces',vol:'4,400',type:'list',why:'Not cited in AI answers for 9 of 10 test prompts; three local rivals are.'}],
+  profile:{services:'Full-home interior design, kitchen and bathroom design, bespoke joinery and colour consultations.',areas:'Greater Manchester: Didsbury, Altrincham, Stockport, Chorlton and Sale.',creds:'Registered interior design practice, 14 years trading, 180+ completed projects, regional design award 2025.',voice:'Warm, plain English, British spelling, first person plural. Never say "luxury".'},
+  chat:[['Where am I losing traffic?','One page explains most of the change:<div class="gscRow"><span>/kitchen-renovation-costs</span><span class="dn">pos 6 → 11 · 96 → 58 clicks</span></div><div class="gscRow"><span>/didsbury-interior-design</span><span class="up">44 → 51 clicks</span></div>The searches moving to competitors are about extension costs, which the page never mentions. Add a section on extensions with 2026 prices or publish a separate guide.',0],
+   ['What should I publish next?','Service areas in Site Memory with no page yet:<div class="gscRow"><span>interior designer stockport</span><span>590/mo · no page</span></div><div class="gscRow"><span>interior designer sale</span><span>320/mo · no page</span></div>Stockport first; the Didsbury page proves the template works.',1],
+   ['Am I being cited in AI answers?','For 10 prompts about small bathroom ideas in the UK, hartleyinteriors.co.uk was cited once.<div class="gscRow"><span>"small bathroom ideas uk terrace"</span><span class="dn">not cited</span></div><div class="gscRow"><span>"bathroom refit cost manchester"</span><span class="up">cited</span></div>Cited pages list specific dimensions and costs early. A 23-idea list with measurements would fit your voice.',2]],
+  articles:mkArts(200,'hartleyinteriors.co.uk',[['Kitchen Renovation Costs in Manchester (2026 Guide)','blog','Published',2140,'2026-08-27'],['Interior Design Services in Didsbury','service','Published',1120,'2026-08-20'],['How to Choose Paint Colours for North-Facing Rooms','howto','Published',1680,'2026-08-13'],['10 Best Tile Shops in Greater Manchester','local','Published',2280,'2026-08-05'],['Open-Plan Living: Is It Right for a Victorian Terrace?','blog','Published',1930,'2026-07-29'],['Bathroom Refit Services in Altrincham','service','Draft',1080,'2026-09-07'],['Our Guide to Underfloor Heating for Period Homes','blog','Scheduled',2050,'2026-09-12'],['Bespoke Joinery: What It Costs and What You Get','blog','Scheduled',1760,'2026-09-16'],['Loft Conversion Design Ideas for Semi-Detached Homes','list','Published',2420,'2026-07-15'],['Home Office Design Services in Stockport','service','Draft',1040,'2026-09-09'],['How Long Does a Full Home Redesign Take?','blog','Published',1490,'2026-07-08'],['The 8 Best Lighting Showrooms in the North West','local','Scheduled',2210,'2026-09-23']])}];
+/* ---------- state ---------- */
+const freshW=()=>({type:'blog',kw:'',title:'',model:'mid',lang:'English',country:'',style:'Informative',pov:1,len:1,dr:true,serp:true,links:true,faq:true,kt:true,yt:false,img:true,asin:'',nprod:5,tag:''});
+const S={view:'site',page:'dash',ws:0,cur:'USD',annual:false,q:'',filt:'All',sel:new Set(),queue:[],bulkText:'',bulkType:'blog',bulkLen:1,bulkRunning:false,w:freshW(),outline:null,article:null,writing:null,busy:null,chat:[],chatN:0,memEdit:null,importing:null,ana:null};
+const ws=()=>WS[S.ws];
+const fmtN=n=>n.toLocaleString('en-US');
+const fmtD=d=>{if(typeof d==='string')d=new Date(d+'T00:00:00');return S.cur==='GBP'?`${d.getDate()} ${MON[d.getMonth()]} ${d.getFullYear()}`:`${MON[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`};
+const sym=()=>S.cur==='GBP'?'£':'$';
+const price=(p,g)=>{let v=S.cur==='GBP'?g:p;if(S.annual)v=Math.round(v*0.8);return v};
+const typeName=k=>(TYPES.find(t=>t[0]===k)||TYPES[0])[1];
+const stPill=s=>`<span class="pill ${s==='Published'?'g':s==='Scheduled'?'i':s==='Writing'?'a':s==='Done'?'g':'m'}">${s}</span>`;
+const findA=id=>ws().articles.find(a=>a.id===id);
+const progList=(steps,i,cls='')=>`<div class="prog ${cls}">${steps.map((s,j)=>`<div class="s ${j<i?'done':j===i?'on':''}">${j<i?'✓':j===i?'<span class="spin"></span>':'○'} ${s}</div>`).join('')}</div>`;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)}
+function openModal(h){$('#modal').innerHTML=h;$('#modal').classList.add('on');$('#ov').classList.add('on');const f=$('#modal').querySelector('button,select,input');if(f)f.focus()}
+function openDrawer(h){$('#drawer').innerHTML=`<button class="btn ghost x" aria-label="Close" onclick="closeAll()">✕</button>`+h;$('#drawer').classList.add('on');$('#ov').classList.add('on')}
+function closeAll(){['#modal','#drawer','#ov'].forEach(s=>$(s).classList.remove('on'))}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
+/* ---------- views ---------- */
+function setView(v,push=true){S.view=v;document.body.classList.toggle('app',v==='app');$('#swSite').classList.toggle('on',v==='site');$('#swApp').classList.toggle('on',v==='app');try{if(push&&location.hash!=='#'+v)history.pushState(null,'','#'+v)}catch(e){}closeAll();if(v==='app')render();window.scrollTo(0,0)}
+window.addEventListener('hashchange',()=>setView(location.hash==='#app'?'app':'site',false));
+function go(id){$('#nav').classList.remove('open');const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});else window.scrollTo({top:0,behavior:'smooth'})}
+/* ---------- site: pricing + analyzer ---------- */
+function renderPricing(){$('#tiers').innerHTML=PLANS.map(p=>`<div class="card tier ${p.pop?'pop':''}">${p.pop?'<span class="pill a tag">Most popular</span>':''}<h3>${p.n}</h3><div class="price">${sym()}${price(p.p,p.g)}<small>/mo${S.annual?' billed annually':''}</small></div><div class="mu">${fmtN(p.w)} words · ${fmtN(p.c)} credits</div><ul>${p.f.map(f=>`<li>${f}</li>`).join('')}</ul><button class="btn ${p.pop?'pri':''}" onclick="setView('app')">Start free</button></div>`).join('');
+ $('#more').innerHTML=`<span class="mu">Need more?</span>`+MORE.map(m=>`<div class="card"><b>${m[0]}</b> · ${sym()}${price(m[1],m[2])}/mo <span class="mu">· ${m[3]}</span></div>`).join('');
+ $('#curSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c===S.cur));$('#billSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',(b.dataset.a==='1')===S.annual))}
+function setCur(c){S.cur=c;renderPricing();if(S.view==='app')render()}
+function setAnnual(a){S.annual=a;renderPricing()}
+function analyze(){const inp=$('#dom'),v=inp.value.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/\/.*$/,'');if(!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(v)){inp.classList.add('err');$('#anaErr').textContent='Enter a domain like trailbound.co';inp.focus();return}
+ inp.classList.remove('err');$('#anaErr').textContent='';const box=$('#anaBox'),steps=['Reading the domain','Matching common content gaps','Drafting an example plan'];let i=0;
+ const draw=()=>box.innerHTML=`<div class="steps3">${steps.map((s,j)=>`<span class="s ${j<i?'done':j===i?'on':''}">${j<i?'✓':j===i?'<span class="spin"></span>':'·'} ${s}</span>`).join('')}</div>`;draw();
+ const t=setInterval(()=>{i++;if(i<steps.length){draw();return}clearInterval(t);showSug(v)},800)}
+function showSug(dom){const D=cap(dom.split('.')[0].replace(/-/g,' '));S.ana=[{t:`${D} vs the Alternatives: An Honest Comparison`,kw:`${dom.split('.')[0]} alternatives`,vol:'1,900',why:'Comparison searches about your brand currently land on third-party sites.'},{t:`How Much Does ${D} Cost? Pricing Explained (2026)`,kw:`${dom.split('.')[0]} pricing`,vol:'2,400',why:'People search your pricing; no page answers it in the first 200 words.'},{t:`The Complete Beginner's Guide to What ${D} Does`,kw:'beginner guide',vol:'5,400',why:'AI answers cite a 2024 competitor guide for 8 of 10 test prompts.'}];
+ $('#anaBox').innerHTML=`<div class="steps3"><span class="s done">✓ Example plan ready</span></div><div class="sug">${S.ana.map((s,i)=>`<div class="card"><div><h4>${esc(s.t)}</h4><div class="mu"><b>${esc(s.kw)}</b> · ~${s.vol} searches/mo · ${s.why}</div></div><button class="btn sm pri" onclick="anaWrite(${i})">Write this in Wren</button></div>`).join('')}</div><p class="tiny center" style="margin-top:12px">Example plan for ${esc(dom)}. Sign up and Wren reads your site to build the full 20-article plan.</p>`}
+function anaWrite(i){const s=S.ana[i];startWrite(s.t,s.kw,'blog')}
+function startWrite(title,kw,type){S.w=freshW();S.w.title=title;S.w.kw=kw;if(type)S.w.type=type;S.outline=null;S.article=null;S.writing=null;S.page='writer';setView('app');toast('Prefilled in Writer')}
+/* ---------- app shell ---------- */
+const HDR={dash:()=>['Dashboard',`${ws().name} · week of ${fmtD(TODAY)}`,`<button class="btn sm pri" onclick="nav('writer')">New article</button>`],writer:()=>['Writer','Outline first, then write. Usage updates on the dashboard.'],articles:()=>['Articles',`${ws().articles.length} articles across ${ws().sites.length} sites`,`<button class="btn sm pri" onclick="nav('writer')">New article</button>`],bulk:()=>['Bulk','Queue keywords; each one finishes as a Draft in Articles.'],memory:()=>['Site Memory','What Wren knows about your business, plus an agent that reads your data.'],integrations:()=>['Integrations','Publishing targets and data sources.'],plan:()=>['Plan & usage','Billing, limits and model multipliers.']};
+function render(){const W=ws();const NAV=[['dash','Dashboard',''],['writer','Writer',''],['articles','Articles',W.articles.length],['bulk','Bulk',S.queue.filter(q=>q.st!=='Done').length||''],['memory','Site Memory',W.facts],['integrations','Integrations',Object.values(W.integ).filter(Boolean).length],['plan','Plan & usage','']];
+ $('#snav').innerHTML=NAV.map(([k,l,c])=>`<button class="${S.page===k?'on':''}" onclick="nav('${k}')">${l}${c!==''?`<span class="cnt">${c}</span>`:''}</button>`).join('');
+ $('#wsSel').innerHTML=WS.map((x,i)=>`<option value="${i}" ${i===S.ws?'selected':''}>${x.name}</option>`).join('');
+ const [t,sl,tools]=HDR[S.page]();$('#hdr').innerHTML=`<div><h2>${t}</h2><div class="sl">${sl}</div></div><div class="tools">${tools||''}<span class="pill m">${W.domain} · ${S.cur}</span></div>`;
+ $('#pg').innerHTML=PG[S.page]()}
+function nav(p){S.page=p;render();window.scrollTo(0,0)}
+function switchWs(i){S.ws=+i;S.cur=ws().cur;S.sel.clear();S.chat=[];S.article=null;S.outline=null;S.memEdit=null;renderPricing();render();toast('Switched to '+ws().name+' · '+S.cur)}
+/* ---------- dashboard ---------- */
+function spark(g){const W=520,H=150,p=10;const line=(arr,col)=>{const mx=Math.max(...arr),mn=Math.min(...arr)*0.9;return `<polyline points="${arr.map((v,i)=>`${p+i*(W-2*p)/(arr.length-1)},${(H-p-(v-mn)/(mx-mn)*(H-2*p)).toFixed(1)}`).join(' ')}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/>`};
+ return `<svg viewBox="0 0 ${W} ${H}" width="100%" height="150" role="img" aria-label="Clicks and impressions over 12 weeks">${[0.25,0.5,0.75].map(f=>`<line x1="${p}" x2="${W-p}" y1="${H*f}" y2="${H*f}" stroke="#E5E8F0"/>`).join('')}${line(g.imp,'hsl(285 80% 60%)')}${line(g.clicks,'hsl(245 72% 54%)')}</svg><div class="fl sb mu"><span>Clicks ${fmtN(g.clicks[0])} → <b>${fmtN(g.clicks[11])}</b></span><span>Impressions ${fmtN(g.imp[0])} → <b>${fmtN(g.imp[11])}</b></span></div>`}
+function calendar(){const W=ws();let h='';for(let i=0;i<14;i++){const d=addDays(TODAY,i),k=iso(d),a=W.articles.filter(x=>x.st==='Scheduled'&&x.d===k);h+=`<div class="d ${a.length?'has':''} ${i===0?'today':''}">${['Su','Mo','Tu','We','Th','Fr','Sa'][d.getDay()]}<b>${d.getDate()}</b>${a.map(x=>`<span class="t">${esc(x.t.slice(0,30))}${x.t.length>30?'…':''}</span>`).join('')}</div>`}return `<div class="cal">${h}</div>`}
+const PG={};
+PG.dash=()=>{const W=ws(),P=PLANS[W.plan],pct=Math.min(100,Math.round(W.words/P.w*100)),cp=Math.min(100,Math.round(W.credits/P.c*100)),sch=W.articles.filter(a=>a.st==='Scheduled').length,dr=W.articles.filter(a=>a.st==='Draft').length;
+ return `<div class="kpis"><div class="card kpi"><div class="l">Words used this month</div><div class="v">${fmtN(W.words)}</div><div class="s">of ${fmtN(P.w)} on ${P.n}</div><div class="bar"><i class="${pct>85?'w':''}" style="width:${pct}%"></i></div></div>
+ <div class="card kpi"><div class="l">Credits used</div><div class="v">${fmtN(W.credits)}</div><div class="s">of ${fmtN(P.c)} · resets ${fmtD('2026-10-01')}</div><div class="bar"><i style="width:${cp}%"></i></div></div>
+ <div class="card kpi"><div class="l">Articles published</div><div class="v">${W.published}</div><div class="s">${sch} scheduled · ${dr} drafts</div></div>
+ <div class="card kpi"><div class="l">Internal links placed</div><div class="v">${fmtN(W.links)}</div><div class="s">across ${W.sites.length} connected sites</div></div></div>
+ <div class="row2"><div class="card"><div class="fl sb"><h3>Clicks vs impressions · last 12 weeks</h3><div class="legend"><span><i style="background:var(--accent)"></i>Clicks</span><span><i style="background:var(--accent-2)"></i>Impressions</span></div></div>${spark(W.gsc)}</div>
+ <div class="card"><h3>Three gaps to fill</h3><div class="mu">From Site Memory and Search Console</div>${W.gaps.map((g,i)=>`<div class="gap"><div style="flex:1"><b>${esc(g.t)}</b><span>${esc(g.kw)} · ~${g.vol}/mo · ${esc(g.why)}</span></div><button class="btn sm pri" onclick="gapWrite(${i})">Write</button></div>`).join('')}</div></div>
+ <div class="card mt"><div class="fl sb"><h3>Content calendar · next 14 days</h3><span class="pill ${W.plan>=2?'a':'m'}">${W.plan>=2?'Autopilot on':'Autopilot needs Boost'}</span></div>${calendar()}<p class="mu" style="margin:10px 0 0">${sch} scheduled posts. Drafts can be scheduled from the Articles drawer.</p></div>`};
+function gapWrite(i){const g=ws().gaps[i];startWrite(g.t,g.kw,g.type)}
+/* ---------- writer ---------- */
+const est=()=>LENGTHS[S.w.len][1]*MODELS.find(m=>m[0]===S.w.model)[3];
+function wSet(k,v,re){S.w[k]=v;if(re)render();else{const e=$('#est');if(e)e.textContent=fmtN(est())}}
+function mkTitle(type,kw,n){const K=kw.trim().replace(/\b\w/g,c=>c.toUpperCase());return {blog:`${K}: What Actually Works in 2026`,list:`11 ${K} Ideas Worth Trying`,amazon:`The ${n||5} Best ${K} of 2026 (Tested and Ranked)`,service:`${K}: Pricing, Process and What to Expect`,rewrite:`${K}: Updated for 2026`,local:`The 10 Best ${K} Near You`,howto:`How to ${K}: A Step-by-Step Guide`,cluster:`The Complete Guide to ${K}`}[type]}
+function suggestTitle(){if(S.w.kw.trim().length<3){$('#eKw').textContent='Enter a target keyword first.';return}S.w.title=mkTitle(S.w.type,S.w.kw,S.w.nprod);$('#wTitle').value=S.w.title;toast('Title suggested')}
+function resetWriter(){S.w=freshW();S.outline=null;S.article=null;render()}
+PG.writer=()=>{const w=S.w,opt=(arr,v)=>arr.map(x=>`<option ${x===v?'selected':''}>${x}</option>`).join('');
+ const left=`<div class="card form"><div class="field"><label>Article type</label><div class="rc">${TYPES.map(t=>`<label class="${w.type===t[0]?'on':''}"><input type="radio" name="type" ${w.type===t[0]?'checked':''} onchange="wSet('type','${t[0]}',1)">${t[1]}</label>`).join('')}</div></div>
+ <div class="field"><label for="wKw">Target keyword *</label><input id="wKw" value="${esc(w.kw)}" placeholder="e.g. best ultralight tents 2026" oninput="wSet('kw',this.value)"><span class="err" id="eKw"></span></div>
+ <div class="field"><label for="wTitle">Title</label><div class="fl" style="flex-wrap:nowrap"><input id="wTitle" style="flex:1;min-width:0" value="${esc(w.title)}" placeholder="Leave blank to auto-generate" oninput="wSet('title',this.value)"><button class="btn sm" onclick="suggestTitle()">Suggest</button></div></div>
+ ${w.type==='amazon'?`<div class="inl"><div class="field"><label>ASINs or search phrase *</label><input value="${esc(w.asin)}" placeholder="B0… or 'ultralight tent'" oninput="wSet('asin',this.value)"><span class="err" id="eAsin"></span></div><div class="field"><label>Number of products</label><input type="number" min="1" max="10" value="${w.nprod}" oninput="wSet('nprod',+this.value||5)"></div></div><div class="field"><label>Affiliate tag</label><input value="${esc(w.tag)}" placeholder="trailbound-20" oninput="wSet('tag',this.value)"></div>`:''}
+ <div class="field"><label>AI model</label><div class="rc" style="grid-template-columns:repeat(3,1fr)">${MODELS.map(m=>`<label class="${w.model===m[0]?'on':''}"><input type="radio" name="model" ${w.model===m[0]?'checked':''} onchange="wSet('model','${m[0]}',1)">${m[1]} <span class="pill m">${m[2]}</span></label>`).join('')}</div></div>
+ <div class="est"><span>Estimated words charged</span><b id="est">${fmtN(est())}</b></div>
+ <div class="inl"><div class="field"><label>Language</label><select onchange="wSet('lang',this.value)">${opt(LANGS,w.lang)}</select></div><div class="field"><label>Country</label><select onchange="wSet('country',this.value)">${opt(COUNTRIES,w.country||ws().country)}</select></div></div>
+ <div class="inl"><div class="field"><label>Writing style</label><select onchange="wSet('style',this.value)">${opt(STYLES,w.style)}</select></div><div class="field"><label>Point of view</label><select onchange="wSet('pov',+this.value)">${POV.map((p,i)=>`<option value="${i}" ${i===w.pov?'selected':''}>${p}</option>`).join('')}</select></div></div>
+ <div class="field"><label>Length</label><div class="rc five">${LENGTHS.map((l,i)=>`<label class="${w.len===i?'on':''}" style="flex-direction:column;align-items:flex-start;gap:0;padding:6px 8px"><input type="radio" name="len" ${w.len===i?'checked':''} onchange="wSet('len',${i},1)"><b>${l[0]}</b><span style="font-size:10.5px;opacity:.8">${fmtN(l[1])} w · ${l[2]} sec</span></label>`).join('')}</div><span class="mu">Or set 1–48 sections in the outline editor.</span></div>
+ <div class="field"><label>Options</label><div class="tg">${[['dr','Deep Research'],['serp','Real-time SERP analysis'],['links','Internal links'],['faq','FAQ section'],['kt','Key takeaways'],['yt','YouTube embed'],['img','AI images']].map(([k,l])=>`<label>${l}<input type="checkbox" ${w[k]?'checked':''} onchange="wSet('${k}',this.checked)"><span class="sw"></span></label>`).join('')}</div></div>
+ <div class="fl"><button class="btn pri" onclick="createOutline()">Create outline</button><button class="btn ghost" onclick="resetWriter()">Reset</button></div></div>`;
+ let right;if(S.writing)right=`<div class="ed">${progList(S.writing.steps,S.writing.i)}</div>`;else if(S.busy)right=`<div class="ed"><div class="prog"><div class="s on"><span class="spin"></span> ${S.busy}…</div></div></div>`;else if(S.article)right=editor();else if(S.outline)right=outlineEd();else right=`<div class="ed"><div class="empty"><b>No article yet</b>Pick a type, enter a keyword and create an outline. Writing takes about four seconds here; two to three minutes in production.</div></div>`;
+ return `<div class="writer">${left}<div>${right}</div></div>`};
+function createOutline(){const w=S.w;let ok=true;if(w.kw.trim().length<3){ok=false;$('#eKw').textContent='Enter a target keyword (3+ characters).'}if(w.type==='amazon'&&!w.asin.trim()){ok=false;const e=$('#eAsin');if(e)e.textContent='Add ASINs or a search phrase.'}if(!ok)return;if(!w.title.trim())w.title=mkTitle(w.type,w.kw,w.nprod);S.outline=genOutline();S.article=null;render();toast('Outline ready. Edit it, then write.')}
+function genOutline(){const w=S.w,n=LENGTHS[w.len][2],K=w.kw.trim();const pool={amazon:i=>`${i+1}. ${PRODS[i%PRODS.length][0]}`,list:i=>`${i+1}. ${LP[i%LP.length].replace('%',K)}`,local:i=>`${i+1}. ${LOCAL[i%LOCAL.length]}`,howto:i=>`Step ${i+1}: ${cap(HP[i%HP.length].replace('%',K))}`}[w.type]||(i=>cap(GP[i%GP.length].replace('%',K)));
+ const o=[{l:2,t:`Why ${K} matters right now`,i:''}];for(let i=0;i<n-1;i++){o.push({l:2,t:pool(i),i:''});if(i%3===1&&w.type!=='amazon')o.push({l:3,t:SUB[i%SUB.length],i:''})}return o}
+function outlineEd(){return `<div class="ed"><div class="tb"><b>Outline · ${S.outline.length} sections</b><span class="mu">${esc(S.w.title)}</span><span style="margin-left:auto"></span><button class="btn sm" onclick="olAdd(2)">+ H2</button><button class="btn sm" onclick="olAdd(3)">+ H3</button><button class="btn sm pri" onclick="writeArticle()">Write article</button></div><div class="body"><div class="ol">${S.outline.map((s,i)=>`<div class="it ${s.l===3?'h3':''}"><span class="lv">H${s.l}</span><input value="${esc(s.t)}" aria-label="Heading" oninput="S.outline[${i}].t=this.value"><span class="fl" style="flex-wrap:nowrap;gap:4px"><button class="ib" aria-label="Move up" onclick="olMove(${i},-1)">↑</button><button class="ib" aria-label="Move down" onclick="olMove(${i},1)">↓</button><button class="ib" aria-label="Toggle heading level" onclick="olLevel(${i})">H</button><button class="ib" aria-label="Remove" onclick="olDel(${i})">✕</button></span><textarea placeholder="Instructions for this section (optional)" oninput="S.outline[${i}].i=this.value">${esc(s.i)}</textarea></div>`).join('')}</div></div></div>`}
+function olAdd(l){if(S.outline.length>=48)return toast('Maximum 48 sections');S.outline.push({l,t:l===2?'New section':'New subsection',i:''});render()}
+function olMove(i,d){const j=i+d;if(j<0||j>=S.outline.length)return;[S.outline[i],S.outline[j]]=[S.outline[j],S.outline[i]];render()}
+function olLevel(i){S.outline[i].l=S.outline[i].l===2?3:2;render()}
+function olDel(i){if(S.outline.length<=1)return toast('Keep at least one section');S.outline.splice(i,1);render()}
+function para(k,seed){const s=[];for(let i=0;i<4;i++)s.push(SENT[(seed*3+i)%SENT.length]);let t=s.join(' ').replace(/%K/g,cap(k)).replace(/%k/g,k);if(S.w.pov===0)t=t.replace(/\bWe\b/g,'I').replace(/\bwe\b/g,'I');return t}
+function genArticle(){const w=S.w,W=ws(),k=w.kw.trim();let h=`<h1>${esc(w.title)}</h1><p class="mu">${w.style} · ${POV[w.pov]} · ${w.lang} (${w.country||W.country}) · ${typeName(w.type)}${w.dr?' · Deep Research: 12 sources':''}</p>`;
+ if(w.kt)h+=`<div class="kt"><b>Key takeaways</b><ul><li>${esc(cap(k))} choices come down to weight, price and durability. Pick two.</li><li>Three options below cover most readers; the rest are edge cases.</li><li>Prices and availability refresh automatically after publishing.</li></ul></div>`;
+ const nH2=Math.max(1,S.outline.filter(s=>s.l===2).length),nH3=S.outline.length-nH2,np=Math.max(1,Math.round((LENGTHS[w.len][1]-350-nH3*60-nH2*30)/(nH2*60)));let li=0,seed=0,pi=0;S.outline.forEach((s,i)=>{h+=`<h${s.l}>${esc(s.t)}</h${s.l}>`;if(s.i)h+=`<p><em>${esc(s.i)}</em></p>`;for(let j=0;j<(s.l===2?np:1);j++)h+=`<p>${para(k,seed++)}</p>`;
+  if(w.type==='amazon'&&s.l===2&&i>0&&pi<w.nprod){const p=PRODS[pi++%PRODS.length];h+=`<div class="pbox"><div class="im"></div><div><b>${p[0]}</b><div class="mu">${p[1]} · ★ ${p[2]} · ${p[3]} · live product data${w.tag?' · tag '+esc(w.tag):''}</div></div><button class="btn sm pri" onclick="toast('Affiliate link (sample)')">View on Amazon</button></div>`}
+  if(w.links&&s.l===2&&i%2===1&&li<W.articles.length){const a=W.articles[li++];h+=`<p>Related: <a href="#app" onclick="toast('Internal link to ${esc(a.site)}');return false">${esc(a.t)}</a>. ${para(k,seed++).split('. ')[0]}.</p>`}else h+=`<p>${para(k,seed++)}</p>`;
+  if(w.img&&s.l===2&&i%2===0)h+=`<div class="imgph">AI image · ${esc(s.t)}</div>`;if(w.yt&&i===1)h+=`<div class="yt">▶ YouTube embed · top result for "${esc(k)}"</div>`});
+ if(w.faq)h+=`<h2>Frequently asked questions</h2>`+[`Is ${k} worth it in 2026?`,`How much should I budget for ${k}?`,`What is the most common mistake with ${k}?`].map(q=>`<h3>${esc(cap(q))}</h3><p>${para(k,seed++).split('. ').slice(0,2).join('. ')}.</p>`).join('');return h}
+function writeArticle(){const w=S.w,n=S.outline.length,steps=[];if(w.serp)steps.push('Researching SERP');steps.push(w.dr?'Reading 12 sources':'Reading 4 sources',`Writing ${n} sections`);if(w.links)steps.push('Placing 14 internal links');if(w.img)steps.push('Generating images');
+ S.writing={steps,i:0};render();const t=setInterval(()=>{S.writing.i++;if(S.writing.i<steps.length){render();return}clearInterval(t);finishArticle()},700)}
+function finishArticle(){const w=S.w,W=ws(),html=genArticle(),words=html.replace(/<[^>]+>/g,' ').split(/\s+/).filter(Boolean).length,M=MODELS.find(m=>m[0]===w.model),charged=words*M[3],imgs=w.img?Math.ceil(S.outline.filter(s=>s.l===2).length/2):0,credits=imgs*2+(w.dr?5:0)+(w.serp?1:0)+(w.type==='amazon'?3:0);
+ const a={id:Date.now(),t:w.title,type:w.type,st:'Draft',w:words,d:iso(TODAY),site:W.sites[0][0],html,hist:[[iso(TODAY),`Written with ${M[1]} · ${fmtN(charged)} words charged · ${credits} credits`]]};W.articles.unshift(a);W.words+=charged;W.credits+=credits;if(w.links)W.links+=14;
+ S.article={a,charged,credits};S.writing=null;render();toast(`Article written · ${fmtN(words)} words · ${credits} credits`)}
+function editor(){const {a,charged,credits}=S.article;return `<div class="ed"><div class="tb">${stPill(a.st)}<span class="mu">${fmtN(a.w)} words${charged?` · ${fmtN(charged)} charged · ${credits} credits`:''} · ${a.site}</span><span style="margin-left:auto"></span><button class="btn sm" onclick="polish()">Polish</button><button class="btn sm" onclick="rewriteSec()">Rewrite section</button><button class="btn sm" onclick="copyHtml()">Copy HTML</button><button class="btn sm" onclick="exportArt()">Export</button><button class="btn sm pri" onclick="publishModal(${a.id})">Publish to WordPress</button></div><div class="body">${a.html}</div></div>`}
+function polish(){const a=S.article.a;S.busy='Polishing';render();setTimeout(()=>{a.html=a.html.replace(/The short version:/g,'In short:').replace(/Expect the first attempt/g,'Plan for the first attempt');a.hist.push([iso(TODAY),'Polished: tightened 14 sentences, removed 3 passive constructions']);ws().credits+=3;S.article.credits+=3;S.busy=null;render();toast('Polished · 3 credits')},900)}
+function rewriteSec(){const a=S.article.a;S.busy='Rewriting section 1';render();setTimeout(()=>{const m=a.html.match(/<h2>[\s\S]*?<\/h2>/);if(m){const i=a.html.indexOf(m[0])+m[0].length,rest=a.html.slice(i),j=rest.search(/<h[23]>/),k=S.w.kw||a.t;a.html=a.html.slice(0,i)+`<p>${para(k,7)}</p><p>${para(k,9)}</p>`+(j>=0?rest.slice(j):'')}a.hist.push([iso(TODAY),'Rewrote section 1']);S.busy=null;render();toast('Section 1 rewritten')},900)}
+function copyHtml(){const h=S.article.a.html;const ok=()=>toast('HTML copied to clipboard');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(h).then(ok,()=>toast('Clipboard blocked in this context'));else ok()}
+function exportArt(){const a=S.article.a;a.hist.push([iso(TODAY),'Exported as Markdown']);toast('Exported '+a.t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.md')}
+function publishModal(id){const W=ws(),a=findA(id);openModal(`<h3>Publish to WordPress</h3><p class="mu">${esc(a.t)}</p><div class="field"><label for="pubSite">Site</label><select id="pubSite">${W.sites.map(s=>`<option value="${s[0]}" ${s[0]===a.site?'selected':''}>${s[0]} (${s[1]})</option>`).join('')}</select></div><div class="field mt"><label>Status</label><div class="rc"><label class="on"><input type="radio" name="pst" value="Published" checked onchange="pstSel(this)">Publish now</label><label><input type="radio" name="pst" value="Draft" onchange="pstSel(this)">Save as WP draft</label></div></div><div class="acts"><button class="btn" onclick="closeAll()">Cancel</button><button class="btn pri" onclick="doPublish(${id})">Publish</button></div>`)}
+function pstSel(el){el.closest('.rc').querySelectorAll('label').forEach(l=>l.classList.toggle('on',l.contains(el)))}
+function doPublish(id){const W=ws(),a=findA(id),site=$('#pubSite').value,st=$('input[name=pst]:checked').value,prev=a.st;a.site=site;closeAll();if(st==='Published'){a.st='Published';a.d=iso(TODAY);if(prev!=='Published')W.published++}a.hist=a.hist||[];a.hist.push([iso(TODAY),st==='Published'?`Published to ${site}`:`Sent to ${site} as draft`]);toast(st==='Published'?`Published to ${site}`:`Saved as draft on ${site}`);render()}
+/* ---------- articles ---------- */
+PG.articles=()=>`<div class="toolsRow"><input id="artQ" placeholder="Search titles…" value="${esc(S.q)}" aria-label="Search" oninput="S.q=this.value;artRefresh()"><select aria-label="Status filter" onchange="S.filt=this.value;artRefresh()">${['All','Draft','Scheduled','Published'].map(s=>`<option ${S.filt===s?'selected':''}>${s}</option>`).join('')}</select><span class="mu" id="selCnt"></span><button class="btn sm pri" id="pubSel" onclick="publishSelected()">Publish selected</button></div><div class="card tblWrap" style="padding:0" id="artTbl"></div>`;
+function artRows(){const q=S.q.toLowerCase(),rows=ws().articles.filter(a=>(S.filt==='All'||a.st===S.filt)&&(!q||a.t.toLowerCase().includes(q)));
+ return rows.length?`<table><thead><tr><th><input type="checkbox" aria-label="Select all" onchange="selAll(this.checked)"></th><th>Title</th><th>Type</th><th>Status</th><th>Words</th><th>Date</th><th>Site</th></tr></thead><tbody>${rows.map(a=>`<tr class="rw" onclick="openArt(${a.id})"><td onclick="event.stopPropagation()"><input type="checkbox" aria-label="Select" ${S.sel.has(a.id)?'checked':''} onchange="selOne(${a.id},this.checked)"></td><td><b>${esc(a.t)}</b></td><td class="mu">${typeName(a.type)}</td><td>${stPill(a.st)}</td><td class="mono">${fmtN(a.w)}</td><td class="mu">${fmtD(a.d)}</td><td class="mu">${a.site}</td></tr>`).join('')}</tbody></table>`:`<div class="empty"><b>No articles match</b>Try another search or clear the status filter.</div>`}
+function artRefresh(){if(S.page!=='articles')return;$('#artTbl').innerHTML=artRows();const n=S.sel.size;$('#selCnt').textContent=n?`${n} selected`:'';$('#pubSel').disabled=!n}
+function selAll(on){const q=S.q.toLowerCase();ws().articles.filter(a=>(S.filt==='All'||a.st===S.filt)&&(!q||a.t.toLowerCase().includes(q))).forEach(a=>on?S.sel.add(a.id):S.sel.delete(a.id));artRefresh()}
+function selOne(id,on){on?S.sel.add(id):S.sel.delete(id);artRefresh()}
+function publishSelected(){const W=ws();let n=0;S.sel.forEach(id=>{const a=findA(id);if(a&&a.st!=='Published'){a.st='Published';a.d=iso(TODAY);W.published++;n++;(a.hist=a.hist||[]).push([iso(TODAY),'Published in bulk to '+a.site])}});S.sel.clear();render();artRefresh();toast(n?`Published ${n} article${n>1?'s':''}`:'Nothing to publish')}
+function sampleHtml(a){const k=a.t.toLowerCase().replace(/[^a-z0-9 ]/g,'').split(' ').slice(0,4).join(' ');return `<h1>${esc(a.t)}</h1><p>${para(k,1)}</p><h2>What we found</h2><p>${para(k,2)}</p><h2>Our recommendation</h2><p>${para(k,3)}</p>`}
+function openArt(id){const a=findA(id);a.html=a.html||sampleHtml(a);a.hist=a.hist||[[a.d,'Created in Writer'],[a.d,a.st==='Published'?'Published to '+a.site:a.st==='Scheduled'?'Scheduled by Autopilot':'Saved as draft']];
+ openDrawer(`${stPill(a.st)}<h3 style="font-size:20px;margin:10px 40px 6px 0">${esc(a.t)}</h3><div class="mu">${typeName(a.type)} · ${fmtN(a.w)} words · ${fmtD(a.d)} · ${a.site}</div><div class="fl mt"><button class="btn sm" onclick="openInWriter(${id})">Open in Writer</button>${a.st!=='Published'?`<button class="btn sm pri" onclick="publishModal(${id})">Publish</button>`:''}${a.st==='Draft'?`<button class="btn sm" onclick="schedule(${id})">Schedule for ${fmtD(addDays(TODAY,3))}</button>`:''}</div><h4 class="mt">Preview</h4><div class="prev">${a.html}</div><h4 class="mt">History</h4><ul class="hist">${a.hist.map(h=>`<li><span class="mono mu">${fmtD(h[0])}</span> · ${esc(h[1])}</li>`).join('')}</ul>`)}
+function schedule(id){const a=findA(id);a.st='Scheduled';a.d=iso(addDays(TODAY,3));a.hist.push([iso(TODAY),'Scheduled for '+fmtD(a.d)]);closeAll();render();artRefresh();toast('Scheduled for '+fmtD(a.d))}
+function openInWriter(id){const a=findA(id);a.html=a.html||sampleHtml(a);S.article={a,charged:0,credits:0};S.w.title=a.t;S.w.type=a.type;S.w.kw=S.w.kw||a.t.toLowerCase().split(' ').slice(0,4).join(' ');S.outline=null;closeAll();nav('writer')}
+/* ---------- bulk ---------- */
+PG.bulk=()=>`<div class="grid2" style="align-items:start"><div class="card"><h3>Add keywords</h3><div class="field"><label for="bulkTa">One keyword per line</label><textarea id="bulkTa" placeholder="best sleeping pad for side sleepers&#10;hiking backpack size guide&#10;…" oninput="S.bulkText=this.value">${esc(S.bulkText)}</textarea><span class="err" id="eBulk"></span></div><div class="inl mt"><div class="field"><label>Preset · type</label><select onchange="S.bulkType=this.value">${TYPES.map(t=>`<option value="${t[0]}" ${S.bulkType===t[0]?'selected':''}>${t[1]}</option>`).join('')}</select></div><div class="field"><label>Preset · length</label><select onchange="S.bulkLen=+this.value">${LENGTHS.map((l,i)=>`<option value="${i}" ${S.bulkLen===i?'selected':''}>${l[0]} · ~${fmtN(l[1])} words</option>`).join('')}</select></div></div><div class="fl mt"><button class="btn pri" onclick="bulkAdd()">Add to queue</button><button class="btn ghost" onclick="S.bulkText=SAMPLE_KWS;render()">Paste sample list</button></div><p class="mu" style="margin:12px 0 0">${ws().plan>=2?'Boost plan: 2× faster bulk writing is on.':'Upgrade to Boost for 2× faster bulk writing.'} Each article uses the Writer defaults (Wren Pro, Deep Research on).</p></div>
+ <div class="card"><div class="fl sb"><h3>Queue</h3>${S.queue.some(q=>q.st==='Done')?`<button class="btn sm ghost" onclick="S.queue=S.queue.filter(q=>q.st!=='Done');render()">Clear finished</button>`:''}</div>${S.queue.length?S.queue.map((q,i)=>`<div class="q"><div><b>${esc(q.t)}</b><div class="mu">${esc(q.kw)} · ${typeName(q.type)} · ~${fmtN(LENGTHS[q.len][1])} words</div></div>${stPill(q.st)}<div class="bar" style="margin:0"><i id="qb${i}" style="width:${q.p}%"></i></div></div>`).join(''):`<div class="empty"><b>Queue is empty</b>Add keywords on the left. Each one finishes as a Draft in Articles.</div>`}</div></div>`;
+function bulkAdd(){const lines=S.bulkText.split('\n').map(s=>s.trim()).filter(Boolean);if(!lines.length){$('#eBulk').textContent='Add at least one keyword.';return}if(lines.length>50){$('#eBulk').textContent='Maximum 50 keywords per batch.';return}lines.forEach(kw=>S.queue.push({kw,t:mkTitle(S.bulkType,kw,5),type:S.bulkType,len:S.bulkLen,p:0,st:'Queued'}));S.bulkText='';render();toast(`${lines.length} queued`);bulkRun()}
+function bulkRun(){if(S.bulkRunning)return;const q=S.queue.find(x=>x.st==='Queued');if(!q)return;S.bulkRunning=true;q.st='Writing';if(S.page==='bulk')render();const speed=ws().plan>=2?80:160;
+ const t=setInterval(()=>{q.p=Math.min(100,q.p+10);const el=$('#qb'+S.queue.indexOf(q));if(el)el.style.width=q.p+'%';if(q.p<100)return;clearInterval(t);const W=ws(),words=LENGTHS[q.len][1]+Math.round((Math.random()-0.5)*300),a={id:Date.now(),t:q.t,type:q.type,st:'Draft',w:words,d:iso(TODAY),site:W.sites[0][0],hist:[[iso(TODAY),`Written in bulk with Wren Pro · ${fmtN(words*2)} words charged`]]};a.html=sampleHtml(a);W.articles.unshift(a);W.words+=words*2;W.credits+=7;q.st='Done';S.bulkRunning=false;render();toast(`Draft ready: ${q.t.slice(0,40)}…`);bulkRun()},speed)}
+/* ---------- site memory ---------- */
+PG.memory=()=>{const W=ws(),P=W.profile,keys=[['services','Services and offer'],['areas','Service areas'],['creds','Credentials and proof'],['voice','Voice and rules']];
+ return `<div class="mem"><div><div class="fl sb mb"><h3 style="font-size:15px;margin:0">Knowledge base · ${W.name}</h3><button class="btn sm" onclick="importSite()" ${S.importing?'disabled':''}>Import from website</button></div>${S.importing?`<div class="card mb">${progList(S.importing.steps,S.importing.i)}</div>`:''}<div style="display:grid;gap:12px">${keys.map(([k,l])=>`<div class="card"><div class="fl sb"><h3 style="margin:0">${l}</h3>${S.memEdit===k?`<button class="btn sm pri" onclick="memSave('${k}')">Save</button>`:`<button class="btn sm ghost" onclick="S.memEdit='${k}';render()">Edit</button>`}</div>${S.memEdit===k?`<textarea id="memTa" aria-label="${l}" style="width:100%;margin-top:10px;padding:10px;border:1px solid var(--line-strong);border-radius:9px;min-height:90px;resize:vertical">${esc(P[k])}</textarea>`:`<p style="margin:8px 0 0;font-size:14px;color:var(--ink-2)">${esc(P[k])}</p>`}</div>`).join('')}<div class="card"><h3>Connected data</h3><div class="mu">Search Console · 16 months · ${W.integ.gsc?'connected':'not connected'}<br>Analytics · ${W.integ.ga?'connected':'not connected'}<br>${W.facts} facts in memory · last updated ${fmtD(W.updated)}</div></div></div></div>
+ <div class="card chat"><div class="fl sb"><h3 style="margin:0">Agent</h3><span class="pill a">Remembers ${W.name}</span></div><div class="log mt" id="chatLog">${S.chat.length?S.chat.map(m=>m.me?`<div class="bub me">${esc(m.t)}</div>`:`<div class="bub">${m.t}</div>`).join(''):`<div class="empty"><b>Ask about your site</b>The agent reads Site Memory plus Search Console and Analytics, and cites the rows it used.</div>`}</div><div class="chips">${W.chat.map((c,i)=>`<button onclick="ask(${i})">${c[0]}</button>`).join('')}</div><div class="in"><input id="chatIn" placeholder="Ask anything about ${W.domain}…" aria-label="Message" onkeydown="if(event.key==='Enter')askFree()"><button class="btn pri" onclick="askFree()">Send</button></div></div></div>`};
+function ask(i,text){const W=ws(),c=W.chat[i];S.chat.push({me:1,t:text||c[0]});S.chat.push({t:'<span class="spin"></span> Reading Search Console…',tmp:1});render();scrollLog();setTimeout(()=>{S.chat=S.chat.filter(m=>!m.tmp);S.chat.push({t:c[1]+`<br><button class="btn sm pri" style="margin-top:8px" onclick="handOff(${i})">Hand to Writer</button>`});render();scrollLog()},1100)}
+function askFree(){const el=$('#chatIn'),v=el.value.trim();if(!v)return;const W=ws();let i=W.chat.findIndex(c=>{const q=v.toLowerCase();return q.includes('losing')||q.includes('drop')?c[2]===0&&c[0].includes('losing'):q.includes('publish')||q.includes('next')?c[0].includes('publish'):q.includes('cite')||q.includes('ai')?c[0].includes('cited'):false});if(i<0)i=S.chatN++%W.chat.length;ask(i,v)}
+function scrollLog(){const l=$('#chatLog');if(l)l.scrollTop=l.scrollHeight}
+function handOff(i){const W=ws(),g=W.gaps[W.chat[i][2]];startWrite(g.t,g.kw,g.type)}
+function memSave(k){ws().profile[k]=$('#memTa').value.trim();S.memEdit=null;ws().facts++;render();toast('Saved to Site Memory')}
+function importSite(){const W=ws();S.importing={steps:[`Fetching 14 pages from ${W.domain}`,'Extracting services, areas and proof','Merging into Site Memory'],i:0};render();const t=setInterval(()=>{S.importing.i++;if(S.importing.i<3){render();return}clearInterval(t);S.importing=null;W.facts+=6;W.updated=iso(TODAY);W.profile.creds+=' Imported: 3 team bios, 2 press mentions, 1 accreditation.';render();toast('Imported 14 pages · 6 facts added')},900)}
+/* ---------- integrations ---------- */
+PG.integrations=()=>{const W=ws();return `<div class="ig">${INTEG.map(([k,n,ab,col,d])=>{const st=W.integ[k];return `<div class="card"><div class="fl sb"><span class="ic" style="background:${col}">${ab}</span>${st===2?'<span class="pill w">Connecting…</span>':st?'<span class="pill g">Connected</span>':'<span class="pill m">Not connected</span>'}</div><h3 style="margin:0">${n}</h3><p class="mu" style="margin:0;flex:1">${d}</p><button class="btn sm ${st?'':'pri'}" onclick="toggleInt('${k}')" ${st===2?'disabled':''}>${st?'Disconnect':'Connect'}</button></div>`}).join('')}</div>
+ <div class="card mt tblWrap"><h3>Connected sites</h3><table><thead><tr><th>Site</th><th>Platform</th><th>Last publish</th><th>Articles</th><th></th></tr></thead><tbody>${W.sites.map(s=>`<tr><td><b>${s[0]}</b></td><td class="mu">${s[1]}</td><td class="mu">${fmtD(s[2])}</td><td class="mono">${s[3]}</td><td><button class="btn sm" onclick="toast('Synced ${s[0]}')">Sync</button></td></tr>`).join('')}</tbody></table></div>`};
+function toggleInt(k){const W=ws(),n=INTEG.find(i=>i[0]===k)[1];if(W.integ[k]){W.integ[k]=0;render();toast(n+' disconnected');return}W.integ[k]=2;render();setTimeout(()=>{W.integ[k]=1;render();toast(n+' connected')},1200)}
+/* ---------- plan ---------- */
+PG.plan=()=>{const W=ws(),P=PLANS[W.plan],pct=Math.min(100,Math.round(W.words/P.w*100)),cp=Math.min(100,Math.round(W.credits/P.c*100));
+ return `<div class="grid2" style="align-items:start"><div class="card"><div class="fl sb"><h3 style="margin:0">Current plan</h3><div class="seg">${['USD','GBP'].map(c=>`<button class="${S.cur===c?'on':''}" onclick="setCur('${c}')">${c}</button>`).join('')}</div></div><div style="font-size:24px;font-weight:800;margin-top:10px">${P.n} <span class="mu" style="font-size:14px;font-weight:500">${sym()}${price(P.p,P.g)}/mo · ${S.annual?'annual':'monthly'}</span></div><div class="mu">Renews ${fmtD('2026-10-01')} · ${W.name}</div><div class="sl2"><div class="l"><span>Words</span><b>${fmtN(W.words)} / ${fmtN(P.w)}</b></div><div class="bar"><i class="${pct>85?'w':''}" style="width:${pct}%"></i></div><div class="l"><span>Credits</span><b>${W.credits} / ${fmtN(P.c)}</b></div><div class="bar"><i style="width:${cp}%"></i></div><div class="l"><span>Site Memory brands</span><b>${W.plan>=2?'2 / unlimited':'1 / 1'}</b></div><div class="bar"><i style="width:${W.plan>=2?10:100}%"></i></div></div><p class="mu" style="margin:14px 0 0">Monthly credits expire at renewal; annual credits last the full year. Model multipliers: Base 1×, Pro 2×, Ultra 3×.</p><div class="fl mt"><button class="btn sm" onclick="setAnnual(!S.annual);render();toast(S.annual?'Switched to annual billing (−20%)':'Switched to monthly billing')">Switch to ${S.annual?'monthly':'annual (save 20%)'}</button><button class="btn sm ghost" onclick="cancelModal()">Cancel plan</button></div></div>
+ <div class="card tblWrap"><h3>Invoices</h3><table><thead><tr><th>Date</th><th>Description</th><th>Amount</th></tr></thead><tbody>${[['2026-09-01','Professional · monthly'],['2026-08-01','Professional · monthly'],['2026-07-01','Essentials · monthly']].map((r,i)=>`<tr><td class="mu">${fmtD(r[0])}</td><td>${r[1]}</td><td class="mono">${sym()}${i===2?price(9,7):price(49,39)}.00</td></tr>`).join('')}</tbody></table></div></div>
+ <h3 class="mt" style="font-size:16px">Change plan</h3><div class="plans mt">${PLANS.map((p,i)=>`<div class="card tier ${i===W.plan?'pop':''}">${i===W.plan?'<span class="pill a tag">Current</span>':''}<h3>${p.n}</h3><div class="price">${sym()}${price(p.p,p.g)}<small>/mo</small></div><ul>${p.f.slice(0,4).map(f=>`<li>${f}</li>`).join('')}</ul>${i===W.plan?'<button class="btn" disabled>Current plan</button>':`<button class="btn ${i>W.plan?'pri':''}" onclick="planModal(${i})">${i>W.plan?'Upgrade':'Downgrade'}</button>`}</div>`).join('')}</div><div class="more"><span class="mu">Need more?</span>${MORE.map(m=>`<div class="card"><b>${m[0]}</b> · ${sym()}${price(m[1],m[2])}/mo <span class="mu">· ${m[3]}</span></div>`).join('')}</div>`};
+function planModal(i){const W=ws(),p=PLANS[i],up=i>W.plan;openModal(`<h3>${up?'Upgrade':'Downgrade'} to ${p.n}</h3><p class="mu">${sym()}${price(p.p,p.g)}/mo, ${S.annual?'billed annually':'billed monthly'}. ${up?'Takes effect now; the difference is prorated.':'Takes effect at the next renewal on '+fmtD('2026-10-01')+'.'} ${fmtN(p.w)} words and ${fmtN(p.c)} credits per month.</p><div class="acts"><button class="btn" onclick="closeAll()">Cancel</button><button class="btn pri" onclick="setPlan(${i})">Confirm ${up?'upgrade':'downgrade'}</button></div>`)}
+function setPlan(i){ws().plan=i;closeAll();render();toast(`Plan changed to ${PLANS[i].n}`)}
+function cancelModal(){openModal(`<h3>Cancel plan?</h3><p class="mu">You keep access until ${fmtD('2026-10-01')}. Refunds apply within 15 days if under 15,000 words and 100 credits were used; this workspace has used ${fmtN(ws().words)} words.</p><div class="acts"><button class="btn" onclick="closeAll()">Keep plan</button><button class="btn" style="color:var(--bad)" onclick="closeAll();toast('Cancellation scheduled (sample)')">Cancel at renewal</button></div>`)}
+/* ---------- init ---------- */
+renderPricing();$('#siteSpark').innerHTML=spark(WS[0].gsc);setView(location.hash==='#app'?'app':'site',false);
+</script><script>
+/* ---- shared mobile menu: adapts to each page's own nav breakpoint ---- */
+(function(){
+  var nav=document.querySelector('#site .nav')||document.querySelector('header.nav')||document.querySelector('.nav');
+  if(!nav)return;
+  var wrap=nav.querySelector('.wrap'); if(!wrap)return;
+  var links=wrap.querySelector('.links')||wrap.querySelector('nav'); if(!links)return;
+  var ctaBox=wrap.querySelector('.right,.cta');
+  var ctas=ctaBox?[].slice.call(ctaBox.children):[].slice.call(wrap.children).filter(function(n){
+    return n!==links&&n.classList&&n.classList.contains('btn');});
+  [].slice.call(nav.querySelectorAll('.burger')).forEach(function(b){b.remove();});
+  var burger=document.createElement('button');
+  burger.className='burger';burger.type='button';
+  burger.setAttribute('aria-label','Open menu');
+  burger.setAttribute('aria-expanded','false');
+  burger.setAttribute('aria-controls','mnav');
+  burger.innerHTML='<svg class="ic mi on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'+
+    '<svg class="ic mx" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  (ctaBox||wrap).appendChild(burger);
+  var panel=document.createElement('div');
+  panel.className='mnav';panel.id='mnav';
+  nav.appendChild(panel);
+  function fill(){
+    var l=document.createElement('div');l.className='mlinks';
+    [].slice.call(links.children).forEach(function(n){var c=n.cloneNode(true);c.removeAttribute('id');l.appendChild(c);});
+    var c2=document.createElement('div');c2.className='mcta';
+    ctas.forEach(function(n){if(n===burger)return;var c=n.cloneNode(true);c.removeAttribute('id');
+      if(!c.classList.contains('btn'))c.className='btn';c2.appendChild(c);});
+    panel.innerHTML='';panel.appendChild(l);if(c2.children.length)panel.appendChild(c2);
+  }
+  function open(){fill();panel.classList.add('on');burger.setAttribute('aria-expanded','true');
+    burger.setAttribute('aria-label','Close menu');
+    burger.querySelector('.mi').classList.remove('on');burger.querySelector('.mx').classList.add('on');}
+  function close(){panel.classList.remove('on');burger.setAttribute('aria-expanded','false');
+    burger.setAttribute('aria-label','Open menu');
+    burger.querySelector('.mx').classList.remove('on');burger.querySelector('.mi').classList.add('on');}
+  burger.addEventListener('click',function(e){e.stopPropagation();
+    panel.classList.contains('on')?close():open();});
+  panel.addEventListener('click',function(e){if(e.target.closest('a,button'))setTimeout(close,0);});
+  document.addEventListener('click',function(e){
+    if(panel.classList.contains('on')&&!panel.contains(e.target)&&e.target!==burger)close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('on')){close();burger.focus();}});
+  function sync(){var hidden=getComputedStyle(links).display==='none';
+    burger.style.display=hidden?'inline-flex':'none';
+    nav.classList.toggle('mob',hidden);
+    if(!hidden)close();}
+  addEventListener('resize',sync);addEventListener('orientationchange',sync);
+  addEventListener('hashchange',close);
+  if(window.ResizeObserver)new ResizeObserver(sync).observe(document.documentElement);
+  sync();
+})();
+</script>
+</body></html>

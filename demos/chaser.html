@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chaser for Bookkeepers</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{--accent:#3B5BA5;--accent-ink:#27417C;--accent-soft:#E1E8F7;--bg:#F3F5F9;--surface:#FFFFFF;--surface-2:#F7F9FC;--ink:#161B26;--muted:#5F6878;--line:#DBE1EA;--line-strong:#B8C2D2;--good:#1E7A46;--good-soft:#DDF3E5;--warn:#9A6400;--warn-soft:#FBEFD0;--bad:#B23A3A;--bad-soft:#F8DEDE;--on-accent:#fff;--shadow:0 18px 50px rgba(22,27,38,.16);--r:12px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#8AA6F0;--accent-ink:#B7C8F7;--accent-soft:#1E2B4C;--bg:#0F1320;--surface:#171C2B;--surface-2:#1E2436;--ink:#E7EBF3;--muted:#9AA5BA;--line:#2A3245;--line-strong:#404A62;--good:#5BC98A;--good-soft:#173324;--warn:#E3B24C;--warn-soft:#3A2D10;--bad:#EF8B8B;--bad-soft:#3E1F1F;--on-accent:#0F1320;--shadow:0 18px 50px rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{--accent:#8AA6F0;--accent-ink:#B7C8F7;--accent-soft:#1E2B4C;--bg:#0F1320;--surface:#171C2B;--surface-2:#1E2436;--ink:#E7EBF3;--muted:#9AA5BA;--line:#2A3245;--line-strong:#404A62;--good:#5BC98A;--good-soft:#173324;--warn:#E3B24C;--warn-soft:#3A2D10;--bad:#EF8B8B;--bad-soft:#3E1F1F;--on-accent:#0F1320;--shadow:0 18px 50px rgba(0,0,0,.5)}
+*{box-sizing:border-box}html{font-size:15px;scrollbar-gutter:stable;overflow-y:scroll}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+.mono{font-family:"IBM Plex Mono","SFMono-Regular",Menlo,monospace;font-variant-numeric:tabular-nums}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+aside{background:var(--surface);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 8px 18px;font-weight:800;letter-spacing:-.01em}
+.brand i{width:28px;height:28px;border-radius:8px;background:var(--accent);display:inline-grid;place-items:center;color:var(--on-accent);font-size:14px;font-weight:800}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 10px;border:0;background:none;border-radius:8px;cursor:pointer;color:var(--muted);font-weight:500}
+.nav button:hover{background:var(--surface-2);color:var(--ink)}.nav button.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.nav button .n{margin-left:auto;background:var(--bad);color:var(--on-accent);font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px}
+.side-foot{margin-top:auto;font-size:12px;color:var(--muted);padding:8px}.side-foot .biz{font-weight:600;color:var(--ink)}
+main{padding:22px 28px 60px;min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{margin:0;font-size:22px;letter-spacing:-.01em;text-wrap:balance}.top .sub{color:var(--muted);font-size:13px;margin-top:2px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:7px 11px;cursor:pointer;font-weight:600;font-size:13px;color:var(--muted)}.seg button.on{background:var(--accent);color:var(--on-accent)}
+.btn{border:1px solid var(--line-strong);background:var(--surface);border-radius:8px;padding:8px 13px;cursor:pointer;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--accent)}.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.btn.pri:hover{background:var(--accent-ink)}
+.btn.ghost{border-color:transparent;background:none;color:var(--accent-ink)}.btn.sm{padding:5px 10px;font-size:12px}
+.btn:focus-visible,.nav button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.stat .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.stat .v{font-size:26px;font-weight:700;margin-top:4px;letter-spacing:-.01em}.stat .v.bad{color:var(--bad)}
+.stat .d{font-size:12px;color:var(--muted);margin-top:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.bar{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.bar input[type=search]{flex:1;min-width:180px;padding:8px 11px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface-2)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{border:1px solid var(--line-strong);background:var(--surface);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;cursor:pointer;color:var(--muted)}.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:10px 14px;border-bottom:1px solid var(--line);font-weight:600}
+.tbl td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}.tbl tr.row{cursor:pointer}.tbl tr.row:hover td{background:var(--surface-2)}.tbl tr:last-child td{border-bottom:0}
+.tbl .who{font-weight:600}.tbl .who small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.prog{display:flex;align-items:center;gap:8px;min-width:140px}.prog .t{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}.prog .t i{display:block;height:100%;background:var(--accent)}.prog .t.done i{background:var(--good)}.prog span{font-size:12px;color:var(--muted);white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:600;white-space:nowrap}.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.ontrack{background:var(--accent-soft);color:var(--accent-ink)}.pill.overdue{background:var(--bad-soft);color:var(--bad)}.pill.complete{background:var(--good-soft);color:var(--good)}
+.scroll{overflow-x:auto}.empty{padding:48px 20px;text-align:center;color:var(--muted)}.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.over{position:fixed;inset:0;background:rgba(10,14,24,.45);display:none;z-index:40}.over.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--surface);box-shadow:var(--shadow);transform:translateX(100%);transition:transform .22s ease;z-index:50;display:flex;flex-direction:column}.drawer.on{transform:none}
+@media (prefers-reduced-motion:reduce){.drawer{transition:none}}
+.dh{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.dh h2{margin:0;font-size:18px}.dh .sub{color:var(--muted);font-size:13px}
+.x{border:0;background:none;font-size:22px;cursor:pointer;color:var(--muted);line-height:1}
+.db{padding:18px 22px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:18px}
+.sec h4{margin:0 0 8px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+.items{display:flex;flex-direction:column;gap:6px}
+.it{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font-size:14px}
+.it.received{background:var(--good-soft);border-color:transparent}.it.overdue{border-color:var(--bad)}
+.it .box{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--line-strong);display:grid;place-items:center;font-size:12px;color:var(--on-accent)}
+.it.received .box{background:var(--good);border-color:var(--good)}
+.it .nm{font-weight:500}.it .nm small{display:block;color:var(--muted);font-size:12px;font-weight:400}
+.it .st{font-size:12px;font-weight:600;color:var(--muted)}.it.overdue .st{color:var(--bad)}.it.received .st{color:var(--good)}
+.sched{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sched div{border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:13px}.sched div b{display:block;font-size:12px;color:var(--muted);font-weight:600}.sched div.done{background:var(--surface-2);color:var(--muted)}.sched div.next{border-color:var(--accent)}
+.link{display:flex;gap:8px;align-items:center;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px}.link code{flex:1;font-family:"IBM Plex Mono",monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.note{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--muted)}
+.df{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+.inbox{display:flex;flex-direction:column}
+.up{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}.up:last-child{border:0}
+.up .ic{width:40px;height:40px;border-radius:8px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center;font-size:11px;font-weight:700}
+.up .nm{font-weight:600}.up .nm small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+.up .act{display:flex;gap:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}.card h3{margin:0 0 10px;font-size:15px}
+.hint{font-size:12px;color:var(--muted);margin-top:6px}
+.phone{border:8px solid var(--ink);border-radius:26px;background:var(--surface);max-width:360px;margin:0 auto;overflow:hidden}
+.phone .ph{padding:16px 16px 12px;border-bottom:1px solid var(--line)}.phone .ph b{display:block;font-size:16px}.phone .ph span{font-size:12px;color:var(--muted)}
+.phone .pb{padding:12px 16px 18px;display:flex;flex-direction:column;gap:8px}
+.phone .pi{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:13px}
+.phone .pi.done{background:var(--good-soft);border-color:transparent;color:var(--good)}
+.phone .pi button{border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent-ink);border-radius:7px;padding:4px 9px;font-size:12px;font-weight:600;cursor:pointer}
+.phone .pf{font-size:11px;color:var(--muted);text-align:center;padding:0 16px 14px}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}.field label{font-size:12px;color:var(--muted);font-weight:600}
+.field input,.field select,.field textarea{padding:9px 11px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface-2)}.field textarea{min-height:110px;resize:vertical}
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:60;padding:20px}.modal.on{display:flex}
+.mbox{background:var(--surface);border-radius:14px;box-shadow:var(--shadow);width:min(460px,100%);padding:22px}.mbox h3{margin:0 0 4px;font-size:17px}.mbox p{margin:0 0 14px;color:var(--muted);font-size:13px}
+.mact{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:.2s;z-index:80;pointer-events:none;box-shadow:var(--shadow)}.toast.on{opacity:1;transform:translate(-50%,0)}
+.assume{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--warn-soft);color:var(--warn);border-radius:4px;padding:2px 6px;vertical-align:middle}
+.demo{position:fixed;inset:0;background:var(--bg);z-index:90;display:none;overflow:auto}.demo.on{display:block}
+.demo .in{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.demo .steps{display:flex;gap:6px;margin-bottom:26px}.demo .dhead{display:flex;align-items:center;gap:16px;margin-bottom:26px}.demo .dhead .steps{flex:1;margin:0}.demo .steps span{flex:1;height:5px;border-radius:3px;background:var(--line)}.demo .steps span.on{background:var(--accent)}
+.demo .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-ink);font-weight:700}
+.demo h2{font-size:30px;margin:6px 0 12px;letter-spacing:-.01em;text-wrap:balance}.demo p{font-size:16px;max-width:62ch}.demo p.m{color:var(--muted)}
+.demo .num{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.demo .num div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}.demo .num b{display:block;font-size:24px}.demo .num small{color:var(--muted);font-size:12px}
+.demo .act{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap}.demo .say{border-left:3px solid var(--accent);padding:6px 14px;margin:14px 0;color:var(--muted);font-style:italic;max-width:62ch}
+@media (max-width:860px){.app{grid-template-columns:1fr;grid-template-rows:auto 1fr}aside{position:static;height:auto;flex-direction:row;align-items:center;gap:10px;padding:10px 12px;overflow-x:auto}.brand{padding:0 8px 0 0;white-space:nowrap}.nav{flex-direction:row}.nav button{white-space:nowrap;font-weight:600}.side-foot{display:none}main{padding:16px 14px 60px}.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.sched{grid-template-columns:1fr}.demo .num{grid-template-columns:1fr}.tbl .hide-m{display:none}}
+
+@media (max-width:560px){
+ .tbl,.tbl tbody{display:block}
+ .tbl thead{display:none}
+ .tbl tr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+ .tbl tr:last-child{border-bottom:0}
+ .tbl td{display:block;border:0;padding:0}
+ .tbl td:first-child{flex:1 1 100%}
+ .tbl td:last-child{margin-left:auto;text-align:right}
+ .tbl .who small{white-space:nowrap}
+ .prog{flex:1;min-width:120px}
+ .btn.sm{white-space:nowrap}
+ .btn:disabled{opacity:.45;cursor:not-allowed}
+}
+</style>
+
+<div class="app">
+ <aside>
+  <div class="brand"><i>≡</i>Chaser</div>
+  <nav class="nav">
+   <button class="on" data-view="clients">Clients <span class="n" id="nOver">2</span></button>
+   <button data-view="inbox">Inbox <span class="n" id="nIn" style="background:var(--accent)">3</span></button>
+   <button data-view="client">What clients see</button>
+  </nav>
+  <div class="side-foot"><div class="biz" id="bizName">Ledgerline Bookkeeping</div><div id="bizCity">Tucson, AZ · 2 people</div><div>Plan: Practice · <span id="planPrice">$19/mo</span></div></div>
+ </aside>
+ <main>
+  <div class="top">
+   <div><h1 id="title">Clients</h1><div class="sub" id="subtitle">Who still owes you what for this period. Reminders go out on their own.</div></div>
+   <div class="tools"><div class="seg" role="group" aria-label="Market"><button class="on" data-loc="US">US</button><button data-loc="UK">UK</button></div><button class="btn" id="btnDemo">▶ Run sales demo</button></div>
+  </div>
+
+  <section id="view-clients">
+   <div class="stats">
+    <div class="stat"><div class="k">Items outstanding</div><div class="v" id="sOut">0</div><div class="d">across all clients</div></div>
+    <div class="stat"><div class="k">Overdue clients</div><div class="v bad" id="sOver">0</div><div class="d">past the third reminder</div></div>
+    <div class="stat"><div class="k">Received this week</div><div class="v" id="sRec">0</div><div class="d">without you sending an email</div></div>
+    <div class="stat"><div class="k">Reminders sent for you</div><div class="v" id="sRem">0</div><div class="d">this period</div></div>
+   </div>
+   <div class="panel">
+    <div class="bar">
+     <input type="search" id="q" placeholder="Search client…" aria-label="Search clients">
+     <div class="chips" id="chips"><button class="chip on" data-f="all">All</button><button class="chip" data-f="overdue">Overdue</button><button class="chip" data-f="ontrack">Waiting</button><button class="chip" data-f="complete">Complete</button></div>
+     <button class="btn pri" id="newReq">+ New request</button>
+    </div>
+    <div class="scroll"><table class="tbl" id="tbl"><thead><tr><th>Client</th><th class="hide-m">Period</th><th>Progress</th><th class="hide-m">Last reminder</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="empty" id="empty" hidden><b>No clients match</b>Clear the search or pick another status.</div>
+   </div>
+  </section>
+
+  <section id="view-inbox" hidden>
+   <div class="panel"><div class="bar"><b style="font-size:14px">Uploads to check</b><span class="hint" style="margin:0">Clients uploaded these through their link. Accept to tick the item off.</span></div><div class="inbox" id="inbox"></div><div class="empty" id="inEmpty" hidden><b>Inbox is clear</b>Everything uploaded has been filed.</div></div>
+  </section>
+
+  <section id="view-client" hidden>
+   <div class="two">
+    <div class="card">
+     <h3>The client's page</h3>
+     <div class="hint" style="margin:0 0 12px">No login, no app. They open the link from the reminder, see what's still needed, and upload from their phone. Try it: press Upload on an item and watch the Clients screen change.</div>
+     <div class="phone">
+      <div class="ph"><b id="cpBiz">Ledgerline Bookkeeping</b><span id="cpFor"></span></div>
+      <div class="pb" id="cpItems"></div>
+      <div class="pf">Files go straight to your bookkeeper. Nothing is shared anywhere else.</div>
+     </div>
+    </div>
+    <div class="card">
+     <h3>Reminder email</h3>
+     <div class="field"><label>Subject</label><input id="emSub" value=""></div>
+     <div class="field"><label>Body</label><textarea id="emBody"></textarea></div>
+     <div class="hint">Sent from your address on day 3, 7 and 10 after the request, only while items are outstanding. Stops the moment the last item lands.</div>
+     <button class="btn" id="saveEm" style="margin-top:8px">Save template</button>
+    </div>
+   </div>
+  </section>
+ </main>
+</div>
+
+<div class="over" id="over"></div>
+<aside class="drawer" id="drawer" aria-label="Client detail">
+ <div class="dh"><div><h2 id="dName"></h2><div class="sub" id="dMeta"></div></div><button class="x" id="dClose" aria-label="Close">×</button></div>
+ <div class="db">
+  <div class="sec"><h4>Still needed <button class="btn sm ghost" id="addItem">+ Add item</button></h4><div class="items" id="dItems"></div></div>
+  <div class="sec"><h4>Reminders</h4><div class="sched" id="dSched"></div></div>
+  <div class="sec"><h4>Their upload link</h4><div class="link"><code id="dLink"></code><button class="btn sm" id="copyLink">Copy</button></div></div>
+  <div class="note" id="dNote"></div>
+ </div>
+ <div class="df"><button class="btn pri" id="remindNow">Send reminder now</button><button class="btn" id="markDone">Mark all received</button></div>
+</aside>
+
+<div class="modal" id="mItem"><div class="mbox"><h3>Add an item</h3><p>What do you need from them?</p>
+ <div class="field"><label>Item</label><input id="niName" placeholder="Explain transaction: 14 Aug, Amazon, 212.40"></div>
+ <div class="field"><label>Type</label><select id="niType"><option>Bank statement</option><option>Receipts</option><option selected>Explanation</option><option>Payroll</option><option>Other</option></select></div>
+ <div class="mact"><button class="btn" data-close>Cancel</button><button class="btn pri" id="niGo">Add</button></div></div></div>
+
+<div class="modal" id="mNew"><div class="mbox"><h3>New request</h3><p>Pick a client and a period. The standard month-end list is added for you.</p>
+ <div class="field"><label>Client</label><select id="nrClient"></select></div>
+ <div class="field"><label>Period</label><input id="nrPeriod"></div>
+ <div class="field"><label>First reminder</label><select><option>3 days after sending</option><option>5 days after sending</option></select></div>
+ <div class="mact"><button class="btn" data-close>Cancel</button><button class="btn pri" id="nrGo">Send request</button></div></div></div>
+
+<div class="toast" id="toast"></div>
+
+<div class="demo" id="demo"><div class="in">
+ <div class="dhead"><div class="steps"><span></span><span></span><span></span><span></span></div><div class="seg" role="group" aria-label="Market"><button class="on" data-loc="US">US</button><button data-loc="UK">UK</button></div></div>
+ <div id="demoBody"></div>
+ <div class="act"><button class="btn" id="dPrev">← Back</button><button class="btn pri" id="dNext">Next →</button><button class="btn ghost" id="dExit">Exit demo</button></div>
+</div></div>
+
+<script>
+const LOC={
+ US:{biz:'Ledgerline Bookkeeping',city:'Tucson, AZ · 2 people',plan:'$19/mo',cur:'$',period:'August 2026',stmt:'Bank statement, Aug',rcpt:'Receipts over $75, Aug',pay:'Payroll summary, Aug',
+  clients:[['Saguaro Dental Group','Dr. Hana Sato'],['Rio Verde Landscaping','Miguel Ortega'],['Copperline Coffee','Jess Whitfield'],['Blue Mesa Physio','Owen Clarke'],['Tucson Bike Works','Ari Feldman'],['Desert Bloom Florist','Nina Alvarez']],
+  ex:['Explain: 14 Aug, Amazon, 212.40','Explain: 22 Aug, Zelle to J. Marsh, 900.00','Explain: 3 Aug, Home Depot, 148.13'],date:d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'})},
+ UK:{biz:'Ledgerline Bookkeeping',city:'Leeds · 2 people',plan:'£15/mo',cur:'£',period:'August 2026',stmt:'Bank statement, Aug',rcpt:'Receipts over £50, Aug',pay:'Payroll and pension, Aug',
+  clients:[['Headrow Dental','Dr. Hana Sato'],['Aire Valley Landscapes','Miguel Ortega'],['Kirkgate Coffee','Jess Whitfield'],['Roundhay Physio','Owen Clarke'],['Leeds Bike Works','Ari Feldman'],['Chapel Allerton Florist','Nina Alvarez']],
+  ex:['Explain: 14 Aug, Amazon, 212.40','Explain: 22 Aug, bank transfer to J. Marsh, 900.00','Explain: 3 Aug, B&Q, 148.13'],date:d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'})}
+};
+let loc='US';const L=()=>LOC[loc];
+const now=new Date();const ago=d=>new Date(now.getTime()-d*864e5);
+// items: [labelKey or literal, type, status]
+const CL=[
+ {n:0,sent:ago(12),items:[['stmt','Bank statement','received'],['rcpt','Receipts','waiting'],['ex0','Explanation','waiting'],['ex1','Explanation','waiting']],rem:3},
+ {n:1,sent:ago(11),items:[['stmt','Bank statement','waiting'],['rcpt','Receipts','waiting'],['pay','Payroll','received']],rem:3},
+ {n:2,sent:ago(6),items:[['stmt','Bank statement','received'],['rcpt','Receipts','received'],['ex2','Explanation','waiting']],rem:1},
+ {n:3,sent:ago(5),items:[['stmt','Bank statement','received'],['rcpt','Receipts','received'],['pay','Payroll','received']],rem:1},
+ {n:4,sent:ago(4),items:[['stmt','Bank statement','waiting'],['rcpt','Receipts','received']],rem:1},
+ {n:5,sent:ago(2),items:[['stmt','Bank statement','waiting'],['rcpt','Receipts','waiting'],['pay','Payroll','waiting']],rem:0}
+];
+const INBOX=[{c:1,file:'statement-aug.pdf',item:0,at:ago(0.2)},{c:4,file:'IMG_4412.jpg',item:0,at:ago(0.6)},{c:0,file:'receipts-august.zip',item:1,at:ago(1.1)}];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let filter='all',query='',cur=null;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)}
+function label(k){if(k.startsWith('ex'))return L().ex[+k[2]];return L()[k]||k}
+function status(c){const out=c.items.filter(i=>i[2]!=='received').length;if(!out)return 'complete';return c.rem>=3?'overdue':'ontrack'}
+function daysOver(c){return Math.round((now-c.sent)/864e5)}
+function head(){$('#bizName').textContent=L().biz;$('#bizCity').textContent=L().city;$('#planPrice').textContent=L().plan;$('#cpBiz').textContent=L().biz;
+ const out=CL.reduce((a,c)=>a+c.items.filter(i=>i[2]!=='received').length,0);$('#sOut').textContent=out;const ov=CL.filter(c=>status(c)==='overdue').length;$('#sOver').textContent=ov;$('#nOver').textContent=ov;$('#nOver').hidden=!ov;
+ $('#sRec').textContent=CL.reduce((a,c)=>a+c.items.filter(i=>i[2]==='received').length,0);$('#sRem').textContent=CL.reduce((a,c)=>a+c.rem,0);$('#nIn').textContent=INBOX.length;$('#nIn').hidden=!INBOX.length;
+ if(!$('#emSub').value){$('#emSub').value=`${L().period}: still need 3 things from you`;$('#emBody').value=`Hi {first name},\n\nTo close ${L().period} we still need:\n{outstanding items}\n\nUpload here, no login needed: {link}\n\nThanks,\n{your name}, ${L().biz}`}}
+function rows(){const tb=$('#rows');tb.innerHTML='';const list=CL.filter(c=>filter==='all'||status(c)===filter).filter(c=>L().clients[c.n].join(' ').toLowerCase().includes(query));$('#empty').hidden=list.length>0;$('#tbl').style.display=list.length?'':'none';
+ list.forEach(c=>{const [biz,who]=L().clients[c.n];const done=c.items.filter(i=>i[2]==='received').length,tot=c.items.length,st=status(c);const lbl={ontrack:'Waiting',overdue:'Overdue',complete:'Complete'}[st];
+  const tr=document.createElement('tr');tr.className='row';tr.innerHTML=`<td class="who">${biz}<small>${who}</small></td><td class="hide-m" style="color:var(--muted)">${L().period}</td><td><div class="prog"><div class="t ${done===tot?'done':''}"><i style="width:${done/tot*100}%"></i></div><span>${done}/${tot} received</span></div></td><td class="hide-m" style="color:var(--muted)">${c.rem?`#${c.rem} · ${L().date(ago(daysOver(c)-[0,3,7,10][c.rem]))}`:'none yet'}</td><td><span class="pill ${st}">${lbl}</span></td>`;tr.onclick=()=>open(c);tb.appendChild(tr)})}
+function open(c){cur=c;const [biz,who]=L().clients[c.n];$('#dName').textContent=biz;$('#dMeta').textContent=`${who} · ${L().period} · requested ${L().date(c.sent)}, ${daysOver(c)} days ago`;
+ $('#dItems').innerHTML=c.items.map((it,i)=>{const od=it[2]!=='received'&&c.rem>=3;return `<div class="it ${it[2]} ${od?'overdue':''}"><span class="box">${it[2]==='received'?'✓':''}</span><span class="nm">${label(it[0])}<small>${it[1]}</small></span><span class="st">${it[2]==='received'?'Received':od?'Overdue':'Waiting'}</span></div>`}).join('');
+ const d=daysOver(c);$('#dSched').innerHTML=[3,7,10].map((day,i)=>`<div class="${c.rem>i?'done':(c.rem===i?'next':'')}"><b>Reminder ${i+1} · day ${day}</b>${c.rem>i?'Sent '+L().date(ago(d-day)):status(c)==='complete'?'Not needed':c.rem===i?'Goes out '+L().date(new Date(c.sent.getTime()+day*864e5)):'Scheduled'}</div>`).join('');
+ $('#dLink').textContent=`chaser.app/u/${biz.toLowerCase().replace(/[^a-z]+/g,'-')}-${L().period.slice(0,3).toLowerCase()}26`;
+ $('#dNote').textContent=status(c)==='complete'?'Everything is in. Reminders have stopped.':status(c)==='overdue'?'Three reminders sent with no reply. Time for a call. Their last upload was '+L().date(ago(d-2))+'.':'Reminders are running. You don\'t need to do anything.';
+ $('#remindNow').style.display=status(c)==='complete'?'none':'';$('#markDone').style.display=status(c)==='complete'?'none':'';
+ $('#over').classList.add('on');$('#drawer').classList.add('on')}
+function closeAll(){$('#over').classList.remove('on');$('#drawer').classList.remove('on');$$('.modal').forEach(m=>m.classList.remove('on'))}
+$('#dClose').onclick=$('#over').onclick=closeAll;$$('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal').classList.remove('on'));
+$('#remindNow').onclick=()=>{cur.rem=Math.min(3,cur.rem+1);head();rows();open(cur);toast('Reminder sent to '+L().clients[cur.n][1])};
+$('#markDone').onclick=()=>{cur.items.forEach(i=>i[2]='received');head();rows();open(cur);clientPage();toast('All items marked received. Reminders stopped.')};
+$('#addItem').onclick=()=>$('#mItem').classList.add('on');
+$('#niGo').onclick=()=>{const n=$('#niName').value.trim();if(!n){toast('Describe the item');return}cur.items.push([n,$('#niType').value,'waiting']);$('#mItem').classList.remove('on');$('#niName').value='';head();rows();open(cur);clientPage();toast('Item added. It goes in the next reminder.')};
+$('#copyLink').onclick=()=>{navigator.clipboard?.writeText($('#dLink').textContent);toast('Link copied')};
+$('#newReq').onclick=()=>{$('#nrClient').innerHTML=L().clients.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('');$('#nrPeriod').value='September 2026';$('#mNew').classList.add('on')};
+$('#nrGo').onclick=()=>{const n=+$('#nrClient').value;CL.unshift({n,sent:new Date(),items:[['stmt','Bank statement','waiting'],['rcpt','Receipts','waiting']],rem:0});$('#mNew').classList.remove('on');head();rows();toast('Request sent to '+L().clients[n][1]+'. First reminder in 3 days.')};
+function inbox(){const el=$('#inbox');el.innerHTML='';$('#inEmpty').hidden=INBOX.length>0;INBOX.forEach((u,idx)=>{const c=CL[u.c];const [biz,who]=L().clients[c.n];const d=document.createElement('div');d.className='up';d.innerHTML=`<div class="ic">${u.file.split('.').pop().toUpperCase()}</div><div class="nm">${u.file}<small>${biz} · ${who} · looks like <b>${label(c.items[u.item][0])}</b> · ${L().date(u.at)}</small></div><div class="act"><button class="btn sm pri">Accept</button><button class="btn sm">Wrong item</button></div>`;
+  d.querySelectorAll('button')[0].onclick=()=>{c.items[u.item][2]='received';INBOX.splice(idx,1);head();rows();inbox();clientPage();toast(`Filed. ${biz} has ${c.items.filter(i=>i[2]!=='received').length} item(s) left.`)};
+  d.querySelectorAll('button')[1].onclick=()=>{INBOX.splice(idx,1);head();inbox();toast('Moved to unmatched. Client will be asked again.')};el.appendChild(d)})}
+function clientPage(){const c=CL[1];const [biz,who]=L().clients[c.n];$('#cpFor').textContent=`${who} · ${biz} · ${L().period}`;
+ $('#cpItems').innerHTML=c.items.map((it,i)=>`<div class="pi ${it[2]==='received'?'done':''}"><span>${label(it[0])}</span>${it[2]==='received'?'<span>✓ Sent</span>':`<button data-i="${i}">Upload</button>`}</div>`).join('');
+ $$('#cpItems button').forEach(b=>b.onclick=()=>{c.items[+b.dataset.i][2]='received';head();rows();clientPage();toast(`${who} uploaded ${label(c.items[+b.dataset.i][0])}. Ticked off automatically.`)})}
+$('#saveEm').onclick=()=>toast('Template saved');
+$('#q').oninput=e=>{query=e.target.value.toLowerCase();rows()};
+$$('#chips .chip').forEach(ch=>ch.onclick=()=>{$$('#chips .chip').forEach(x=>x.classList.remove('on'));ch.classList.add('on');filter=ch.dataset.f;rows()});
+$$('.nav button').forEach(b=>b.onclick=()=>{$$('.nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$$('main section').forEach(s=>s.hidden=true);$('#view-'+b.dataset.view).hidden=false;window.scrollTo(0,0);const t={clients:['Clients','Who still owes you what for this period. Reminders go out on their own.'],inbox:['Inbox','Files your clients uploaded. Accept to tick the item off.'],client:['What clients see','The upload page and the reminder email, exactly as they get them.']}[b.dataset.view];$('#title').textContent=t[0];$('#subtitle').textContent=t[1]});
+function setMarket(m){loc=m;$$('.seg button').forEach(x=>x.classList.toggle('on',x.dataset.loc===m));$('#emSub').value='';head();rows();inbox();clientPage();if(cur)open(cur);if($('#demo').classList.contains('on'))demo()}
+$$('.seg button').forEach(b=>b.onclick=()=>setMarket(b.dataset.loc));
+const STEPS=[
+ {e:'Before',h:'Month-end is a week of "did you get my email?"',b:`<p>A two-person practice with thirty clients. Every month: bank statements, receipts, and "what was this transaction?" Each one is an email, a wait, a nudge, another wait. The bookkeeper keeps the list in their head or a spreadsheet.</p><p class="m">Ask: how many hours a month go on chasing rather than bookkeeping?</p>`},
+ {e:'Problem',h:'The chasing is the job nobody is paid for.',b:`<div class="say">"Chasing clients for documents… I feel like I'm constantly sending reminder emails or following up because something is missing." — accountant, public forum, July 2026</div><div class="say">"Constantly 'harassing' them to send me the invoice is getting on my nerves." — bookkeeper, public forum, September 2026</div><p class="m">Observed, not assumed: tools for this exist at $29 to $215 a month, priced for firms. Practice suites cost more and take weeks to set up. One bookkeeper asked whether clients even log into portals.</p>`},
+ {e:'Product',h:'A list per client, reminders that send themselves, and a link with no login.',b:`<p>The bookkeeper makes the request once. Reminders go on day 3, 7 and 10 and stop when the last item lands. The client taps the link in the email and uploads from their phone. No account, no password, no app. That answers the "will clients use it" worry.</p><p class="m">Show it live: open "What clients see" and press Upload on an item. Then go back to Clients and watch the row update.</p>`},
+ {e:'Result',h:'Illustrative month for a thirty-client practice.',b:`<div class="num"><div><b>94</b><small>reminders sent automatically <span class="assume">assumed</span></small></div><div><b>6 h</b><small>of chasing avoided <span class="assume">assumed</span></small></div><div><b>4 days</b><small>earlier month-end close <span class="assume">assumed</span></small></div></div><p>Planning numbers, not a customer's results. The honest claim: every reminder the tool sends is one the bookkeeper did not have to write.</p><p class="m">Price to quote: <span class="loc-plan"></span> for the practice, unlimited clients. Set-up with their client list imported for a one-off fee.</p>`}
+];
+let step=0;
+function demo(){const s=STEPS[step];$$('.demo .steps span').forEach((x,i)=>x.classList.toggle('on',i<=step));$('#demoBody').innerHTML=`<div class="eyebrow">${step+1} of 4 · ${s.e}</div><h2>${s.h}</h2>${s.b}`;$$('.loc-plan').forEach(x=>x.textContent=L().plan);$('#dPrev').disabled=step===0;$('#dNext').textContent=step===3?'Finish':'Next →'}
+$('#btnDemo').onclick=()=>{step=0;demo();$('#demo').classList.add('on')};$('#dExit').onclick=()=>$('#demo').classList.remove('on');$('#dPrev').onclick=()=>{if(step>0){step--;demo()}};$('#dNext').onclick=()=>{if(step<3){step++;demo()}else $('#demo').classList.remove('on')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAll();$('#demo').classList.remove('on')}});
+head();rows();inbox();clientPage();
+</script>

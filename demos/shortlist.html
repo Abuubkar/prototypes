@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shortlist Visibility Desk</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{--paper:#F6F5F1;--surface:#FFFFFF;--surface-2:#EFEFE9;--ink:#12160F;--ink2:#414A3F;--muted:#737C70;
+ --rule:#DEDED7;--rule2:#C4C5BB;--pine:#135A45;--pine-soft:#DDEDE6;--pine-ink:#0C4234;--on-accent:#FFFFFF;
+ --good:#135A45;--good-soft:#DDEDE6;--bad:#A6412C;--bad-soft:#F4E3DE;--warn:#8A5A00;--warn-soft:#FAEED2;
+ --shadow:0 1px 2px rgba(18,22,15,.05),0 14px 40px rgba(18,22,15,.08);--r:12px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0D110E;--surface:#151A16;--surface-2:#1D241E;--ink:#EEF2EC;--ink2:#C0C8BE;--muted:#8B948A;
+ --rule:#242C25;--rule2:#3A443B;--pine:#5FC9A6;--pine-soft:#0E2E25;--pine-ink:#8FDCC1;--on-accent:#08130F;
+ --good:#5FC9A6;--good-soft:#0E2E25;--bad:#EE9481;--bad-soft:#33170F;--warn:#E3B24C;--warn-soft:#33280D;
+ --shadow:0 1px 2px rgba(0,0,0,.5),0 14px 40px rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{--paper:#0D110E;--surface:#151A16;--surface-2:#1D241E;--ink:#EEF2EC;--ink2:#C0C8BE;--muted:#8B948A;
+ --rule:#242C25;--rule2:#3A443B;--pine:#5FC9A6;--pine-soft:#0E2E25;--pine-ink:#8FDCC1;--on-accent:#08130F;
+ --good:#5FC9A6;--good-soft:#0E2E25;--bad:#EE9481;--bad-soft:#33170F;--warn:#E3B24C;--warn-soft:#33280D;
+ --shadow:0 1px 2px rgba(0,0,0,.5),0 14px 40px rgba(0,0,0,.5)}
+*{box-sizing:border-box}html{font-size:15px;scrollbar-gutter:stable;overflow-y:scroll}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3,.disp{font-family:"Fraunces",Georgia,serif;font-weight:600;letter-spacing:-.015em;margin:0}
+.mono{font-family:"IBM Plex Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+.demoBar{background:var(--ink);color:var(--paper);font-size:12.5px;padding:7px 16px;text-align:center}
+.demoBar b{color:var(--pine-ink)}
+.app{display:grid;grid-template-columns:236px 1fr;min-height:100vh}
+aside{background:var(--surface);border-right:1px solid var(--rule);padding:18px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:9px;padding:6px 8px 18px;font-family:"Fraunces",Georgia,serif;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.brand i{width:11px;height:11px;border-radius:50%;background:var(--pine);flex:none}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 10px;border:0;background:none;border-radius:8px;cursor:pointer;color:var(--muted);font-weight:500}
+.nav button:hover{background:var(--surface-2);color:var(--ink)}
+.nav button.on{background:var(--pine-soft);color:var(--pine-ink);font-weight:600}
+.nav button .n{margin-left:auto;background:var(--bad);color:var(--on-accent);font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px}
+.sideFoot{margin-top:auto;font-size:12px;color:var(--muted);padding:8px;border-top:1px solid var(--rule)}
+.sideFoot b{display:block;color:var(--ink);font-size:13px}
+main{padding:22px 28px 64px;min-width:0}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{font-size:23px}.top .sub{color:var(--muted);font-size:13px;margin-top:3px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--rule2);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:7px 12px;cursor:pointer;font-weight:600;font-size:13px;color:var(--muted)}
+.seg button.on{background:var(--pine);color:var(--on-accent)}
+.btn{border:1px solid var(--rule2);background:var(--surface);border-radius:8px;padding:8px 13px;cursor:pointer;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--pine)}
+.btn.pri{background:var(--pine);border-color:var(--pine);color:var(--on-accent)}
+.btn.sm{padding:5px 10px;font-size:12px;white-space:nowrap}
+.btn.ghost{border-color:transparent;background:none;color:var(--pine-ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.nav button:focus-visible,.seg button:focus-visible,input:focus-visible{outline:2px solid var(--pine);outline-offset:2px}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);padding:22px 24px;margin-bottom:16px;box-shadow:var(--shadow)}
+.scoreBig{font-family:"Fraunces",Georgia,serif;font-size:64px;font-weight:700;line-height:.9;letter-spacing:-.03em;white-space:nowrap}
+.scoreBig em{font-style:normal}
+.scoreBig.zero em{color:var(--bad)}.scoreBig.win em{color:var(--pine)}
+.scoreBig small{display:block;font-family:"IBM Plex Sans",sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.verdict{font-size:17px;color:var(--ink2);max-width:60ch}
+.verdict b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);padding:14px 16px}
+.stat .k{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:600}
+.stat .v{font-size:25px;font-weight:700;margin-top:4px;letter-spacing:-.01em}
+.stat .d{font-size:12px;color:var(--muted);margin-top:2px}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);overflow:hidden}
+.panelHead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.panelHead h3{font-family:"IBM Plex Sans",sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+.qrow{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:13px 16px;border-bottom:1px solid var(--rule);cursor:pointer;text-align:left;width:100%;background:none;border-left:0;border-right:0;border-top:0}
+.qrow:last-child{border-bottom:0}
+.qrow:hover{background:var(--surface-2)}
+.qrow .mark{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.qrow.no .mark{background:var(--bad-soft);color:var(--bad)}
+.qrow.yes .mark{background:var(--good-soft);color:var(--good)}
+.qrow .q{display:block;font-weight:600;font-size:14.5px;line-height:1.35}
+.qrow .meta{display:block;font-size:12.5px;color:var(--muted);margin-top:3px}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.pill.real{background:var(--pine-soft);color:var(--pine-ink)}
+.pill.samp{background:var(--surface-2);color:var(--muted)}
+.pill.no{background:var(--bad-soft);color:var(--bad)}
+.pill.yes{background:var(--good-soft);color:var(--good)}
+.fix{display:grid;grid-template-columns:auto 1fr auto;gap:13px;align-items:start;padding:14px 16px;border-bottom:1px solid var(--rule)}
+.fix:last-child{border-bottom:0}
+.fix.done{background:var(--good-soft)}
+.box{width:20px;height:20px;border-radius:6px;border:1.6px solid var(--rule2);background:var(--surface);display:grid;place-items:center;cursor:pointer;flex:none;margin-top:2px;color:var(--on-accent);font-size:12px;font-weight:700;padding:0}
+.fix.done .box{background:var(--pine);border-color:var(--pine)}
+.fix .t{display:block;font-weight:600;font-size:14.5px;line-height:1.35}
+.fix .why{display:block;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.45}
+.fix .why b{color:var(--ink2)}
+.fix .snip{display:block;margin-top:9px;background:var(--surface-2);border:1px solid var(--rule);border-radius:8px;padding:9px 11px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:var(--ink2);white-space:pre-wrap}
+.prog{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.prog .t{width:130px;height:6px;background:var(--rule);border-radius:3px;overflow:hidden}
+.prog .t i{display:block;height:100%;background:var(--pine)}
+.scroll{overflow-x:auto}
+.mtx{width:100%;border-collapse:collapse;font-size:13.5px;min-width:600px}
+.mtx th,.mtx td{padding:10px 12px;border-bottom:1px solid var(--rule);text-align:center}
+.mtx th:first-child,.mtx td:first-child{text-align:left;font-weight:600}
+.mtx thead th{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700}
+.mtx thead th.you{color:var(--bad)}
+.mtx tbody tr:last-child td{border-bottom:0}
+.yes{color:var(--good);font-weight:700}
+.no{color:var(--bad);font-weight:700}
+.cmp{display:flex;gap:12px;align-items:flex-start;padding:13px 16px;border-bottom:1px solid var(--rule)}
+.cmp:last-child{border-bottom:0}
+.cmp .rank{width:24px;height:24px;border-radius:50%;background:var(--pine-soft);color:var(--pine-ink);font-size:12px;font-weight:700;display:grid;place-items:center;flex:none;margin-top:1px}
+.cmp .nm{display:block;font-weight:600;font-size:14.5px;line-height:1.35}
+.cmp .says{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.cmp .cnt{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap;font-family:"IBM Plex Mono",monospace}
+.note{background:var(--surface-2);border:1px solid var(--rule);border-radius:9px;padding:11px 13px;font-size:13px;color:var(--muted)}
+.over{position:fixed;inset:0;background:rgba(10,14,10,.45);display:none;z-index:40}.over.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--surface);box-shadow:var(--shadow);transform:translateX(100%);transition:transform .22s ease;z-index:50;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+@media (prefers-reduced-motion:reduce){.drawer{transition:none}}
+.dh{padding:18px 22px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dh h2{font-size:18px;line-height:1.3}.dh .sub{color:var(--muted);font-size:12.5px;margin-top:4px}
+.x{border:0;background:none;font-size:22px;cursor:pointer;color:var(--muted);line-height:1;padding:0}
+.db{padding:18px 22px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:16px}
+.sec h4{font-family:"IBM Plex Sans",sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 9px;font-weight:700}
+.ansCard{background:var(--surface-2);border:1px solid var(--rule);border-radius:10px;padding:14px}
+.ansCard .intro{font-size:14px;color:var(--ink2);margin:0 0 12px}
+.pick{display:flex;gap:11px;align-items:flex-start;padding:8px 0}
+.pick .txt{display:block;min-width:0}
+.pick .num{width:21px;height:21px;border-radius:50%;background:var(--pine-soft);color:var(--pine-ink);font-size:11.5px;font-weight:700;display:grid;place-items:center;flex:none;margin-top:2px}
+.pick .nm{display:block;font-weight:600;font-size:14.5px;line-height:1.3}
+.pick .dt{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.youBox{margin-top:12px;padding:12px 13px;border:1px dashed var(--bad);background:var(--bad-soft);border-radius:9px;font-size:13.5px;color:var(--bad);font-weight:600}
+.youBox.in{border-style:solid;border-color:var(--pine);background:var(--good-soft);color:var(--pine-ink)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:11px 16px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:.2s;z-index:80;pointer-events:none;box-shadow:var(--shadow)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.demo{position:fixed;inset:0;background:var(--paper);z-index:90;display:none;overflow:auto}.demo.on{display:block}
+.demo .in{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.dhead{display:flex;align-items:center;gap:16px;margin-bottom:26px}
+.steps{display:flex;gap:6px;flex:1}.steps span{flex:1;height:5px;border-radius:3px;background:var(--rule)}.steps span.on{background:var(--pine)}
+.demo .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--pine-ink);font-weight:700}
+.demo h2{font-size:31px;margin:7px 0 13px;text-wrap:balance}
+.demo p{font-size:16px;max-width:62ch}.demo p.m{color:var(--muted)}
+.demo .say{border-left:3px solid var(--pine);padding:6px 14px;margin:14px 0;color:var(--muted);font-style:italic;max-width:62ch}
+.demo .num3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.demo .num3 div{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:14px}
+.demo .num3 b{display:block;font-size:23px;font-family:"Fraunces",serif}
+.demo .num3 small{color:var(--muted);font-size:12px}
+.demo .act{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap}
+.assume{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--warn-soft);color:var(--warn);border-radius:4px;padding:2px 6px}
+@media(max-width:900px){.two{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;gap:14px}}
+@media(max-width:860px){.app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ aside{position:static;height:auto;flex-direction:row;align-items:center;gap:10px;padding:10px 12px;overflow-x:auto}
+ .brand{padding:0 8px 0 0;white-space:nowrap}.nav{flex-direction:row}.nav button{white-space:nowrap;font-weight:600}.sideFoot{display:none}
+ main{padding:16px 14px 60px}.demo .num3{grid-template-columns:1fr}}
+</style>
+
+<div class="app">
+ <aside>
+  <div class="brand"><i></i>Shortlist</div>
+  <nav class="nav">
+   <button class="on" data-v="overview">Overview</button>
+   <button data-v="questions">Questions</button>
+   <button data-v="fixes">Fix list <span class="n" id="nFix">0</span></button>
+   <button data-v="rivals">Who wins instead</button>
+  </nav>
+  <div class="sideFoot"><b id="sfName">Plumbers Leeds</b><span id="sfMeta"></span><br>Last checked 9 Sep 2026</div>
+ </aside>
+ <main>
+  <div class="top">
+   <div><h1 id="title">Overview</h1><div class="sub" id="sub"></div></div>
+   <div class="tools">
+    <div class="seg" role="group" aria-label="Example business"><button class="on" data-b="0">Plumber</button><button data-b="1">Dentist</button><button data-b="2">Solicitor</button></div>
+    <button class="btn" id="btnDemo">▶ Run sales demo</button>
+   </div>
+  </div>
+
+  <section id="v-overview">
+   <div class="hero">
+    <div class="scoreBig" id="score"><em>0</em>/5<small>questions you're named in</small></div>
+    <div class="verdict" id="verdict"></div>
+   </div>
+   <div class="stats" id="stats"></div>
+   <div class="two">
+    <div class="panel">
+     <div class="panelHead"><h3>Your five buying questions</h3><span class="pill samp" id="engTag"></span></div>
+     <div id="qlist"></div>
+    </div>
+    <div class="panel">
+     <div class="panelHead"><h3>Start here</h3><span class="prog"><span class="t"><i id="pbar2" style="width:0%"></i></span><span id="ptxt2">0 of 0</span></span></div>
+     <div id="top3"></div>
+    </div>
+   </div>
+  </section>
+
+  <section id="v-questions" hidden>
+   <div class="panel">
+    <div class="panelHead"><h3>Every question we asked</h3><span style="font-size:12.5px;color:var(--muted)">Click a row to read the full answer</span></div>
+    <div id="qlistFull"></div>
+   </div>
+   <div class="note" style="margin-top:12px">We ask the questions your customers ask, not keywords. Answers vary by assistant, location and day, so we repeat the same set every month and show you the movement rather than a single score.</div>
+  </section>
+
+  <section id="v-fixes" hidden>
+   <div class="panel">
+    <div class="panelHead"><h3>What to publish on your own site</h3><span class="prog"><span class="t"><i id="pbar" style="width:0%"></i></span><span id="ptxt">0 of 0 done</span></span></div>
+    <div id="fixlist"></div>
+   </div>
+   <div class="note" style="margin-top:12px">Every item names the competitor already publishing it. These are wording changes to your existing pages. None of them costs advertising money.</div>
+  </section>
+
+  <section id="v-rivals" hidden>
+   <div class="two">
+    <div class="panel">
+     <div class="panelHead"><h3>Named instead of you</h3><span style="font-size:12.5px;color:var(--muted)" id="rivalNote"></span></div>
+     <div id="rivals"></div>
+    </div>
+    <div class="panel">
+     <div class="panelHead"><h3>What they state that you don't</h3></div>
+     <div class="scroll"><table class="mtx" id="mtx"></table></div>
+     <div class="note" style="border:0;border-radius:0;border-top:1px solid var(--rule)">Read from each business's public pages on 9 September 2026. A cross means the fact was not stated in the page text, not that it is untrue.</div>
+    </div>
+   </div>
+  </section>
+ </main>
+</div>
+
+<div class="over" id="over"></div>
+<aside class="drawer" id="drawer" aria-label="Answer detail">
+ <div class="dh"><div><h2 id="dq"></h2><div class="sub" id="dmeta"></div></div><button class="x" id="dx" aria-label="Close">×</button></div>
+ <div class="db">
+  <div class="sec"><h4>What the assistant answered</h4><div class="ansCard"><p class="intro" id="dintro"></p><div id="dpicks"></div><div class="youBox" id="dyou"></div></div></div>
+  <div class="sec"><h4>Why they were chosen</h4><div class="note" id="dwhy"></div></div>
+ </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<div class="demo" id="demo"><div class="in">
+ <div class="dhead"><div class="steps"><span></span><span></span><span></span><span></span></div>
+  <div class="seg" role="group" aria-label="Example business"><button class="on" data-b="0">Plumber</button><button data-b="1">Dentist</button><button data-b="2">Solicitor</button></div></div>
+ <div id="demoBody"></div>
+ <div class="act"><button class="btn" id="dPrev">← Back</button><button class="btn pri" id="dNext">Next →</button><button class="btn ghost" id="dExit">Exit demo</button></div>
+</div></div>
+
+<script>
+const BIZ=[
+{
+ name:"Plumbers Leeds", trade:"Emergency plumbing", city:"Leeds", site:"plumbers-leeds.com",
+ rating:"4.9", reviews:220, rank:"Google local pack, position 1", named:0,
+ verdict:"You are the <b>top-ranked emergency plumber on Google in Leeds</b> with 220 reviews. Across five real buying questions, no assistant named you in a single answer. <b>Eighteen</b> different competitors were named. Only one of them appeared in more than two answers.",
+ stats:[["Google rating","4.9","220 reviews"],["Google position","1st","local pack"],["Named in answers","0 of 5","all verified"],["Rivals named","18","across 5 questions"]],
+ engTag:"Perplexity · Brave · 9-10 Sep 2026",
+ rivalNote:"18 businesses across 5 questions",
+ qs:[
+  {q:"best emergency plumber in Leeds", real:true, named:false,
+   intro:"Here are strong options for a 24-hour callout in Leeds:",
+   picks:[["Emergency Plumbers Leeds","24/7, no call-out charges, book online"],["Emergencyman","Leeds only since 2002, no call-out charge"],["Leeds Emergency Plumbers","24/7, rapid response, 12-month guarantee"],["Dual Flame","Armley-based emergency plumber"],["LeedsPlumber.uk","No call-out charge, engineer within the hour"]],
+   why:"Every business named states a flat promise: a call-out policy, a response time, a guarantee, or a year it started trading. Your homepage states its promises but hedges them."},
+  {q:"emergency plumber in Leeds with no call out fee", real:true, named:false,
+   intro:"No assistant summary was generated for this question. Only web links were returned:",
+   picks:[["Emergencyman","No call-out fee, same-day, 24/7"],["Plumbers Leeds","Your page appeared second — but that page now returns a 404"],["Leeds Plumbing Solutions","Charges only from arrival, no call-out fee"],["Dyno-Rod Leeds","States it does not charge a call-out fee"],["LeedsPlumber.uk","No call-out charge"]],
+   why:"Your strongest copy — one hour, no call-out charge, all work guaranteed — sat on a page that now returns \"404 Category not found\". The engine still has the old text indexed. That will drop out."},
+  {q:"who fixes a burst pipe at night in Leeds", real:true, named:false,
+   intro:"Several Leeds specialists provide 24/7 rapid response for burst pipes:",
+   picks:[["S-Fittings","Round-the-clock burst pipes and severe leaks"],["G-Force Drainage","No extra fees for night-time callouts"],["Plumbing Immediately","States a 45-minute response time"],["PK Plumbing","Gas Safe registered engineers around the clock"],["BASI Heating","Same-day slots, advises on shutting off the supply"]],
+   why:"Not one business from the first question appeared here. A different phrasing produced five completely different names. This is why one question is not a test."},
+  {q:"how much does an emergency plumber cost in Leeds", real:true, named:false,
+   intro:"No business was named at all. The assistant answered with market averages:",
+   picks:[["No business named","£120 to £230 typical total"],["No business named","Call-out fee £75 to £120"],["No business named","£55 to £70 per hour standard, £80 to £264 out of hours"],["No business named","Minimum £180 at night, £220+ weekends"]],
+   why:"Nobody owns this question. The assistant filled the gap with generic figures because no Leeds plumber publishes a price table. This is the easiest of the five to win."},
+  {q:"most trusted 24 hour plumber in Leeds", real:true, named:false,
+   intro:"Several highly rated 24-hour services in Leeds:",
+   picks:[["Same Day Plumber Leeds","Checkatrade 9.94/10 from 373 reviews"],["LJB Plumbing and Heating","TrustATrader 5.0 from 39 reviews"],["Smart Plumbers","90% fix rate within the first hour"],["RSH Plumbing & Heating","Free emergency callouts, fixed pricing"],["Emergencyman","No call-out fee, covers Wetherby and Wakefield"],["Able Group","35+ years of service"]],
+   why:"Trust was answered with numbers from trade directories, not Google. Your 220 Google reviews were never quoted, because the assistant reached for Checkatrade and TrustATrader scores instead."}
+ ],
+ fixes:[
+  {t:"Stop hedging the one-hour promise",why:"Your page says you \"aim to\" send a plumber within one hour \"(Where Possible)\". <b>Plumbing Immediately</b> states a flat 45 minutes and was named. <b>LeedsPlumber.uk</b> states within the hour and was named. Hedged claims cannot be quoted.",snip:"A plumber is with you within 60 minutes, day or night, anywhere in Leeds."},
+  {t:"Publish a price table",why:"In the cost question <b>no business was named at all</b>. The assistant used generic averages of £120 to £230 because no Leeds plumber publishes real numbers. This question is unowned.",snip:"Callout £0. Labour £65 per hour, 8am to 6pm. £110 per hour nights and weekends. Most repairs are finished within the first hour."},
+  {t:"Write your review count as text",why:"You have <b>220 Google reviews at 4.9</b> and your website never says so once. Nothing that is not on the page can be repeated.",snip:"Rated 4.9 out of 5 from 220 Google reviews."},
+  {t:"Get listed on Checkatrade or TrustATrader, then state the score",why:"The trust question quoted <b>Same Day Plumber Leeds</b> at 9.94/10 from 373 Checkatrade reviews and <b>LJB Plumbing</b> at 5.0 from 39 on TrustATrader. Directory scores were quoted; Google reviews were not.",snip:"Checkatrade approved. Rated 9.8 out of 10 from 140 verified reviews."},
+  {t:"Fix or redirect your dead emergency page",why:"The page that ranked second for the no-call-out question now returns \"404 Category not found\". It held your best copy: one hour, no call-out charge, all work guaranteed.",snip:"Redirect /emergency-plumbers-leeds to the live page, and put that copy back."},
+  {t:"State a guarantee on the live page",why:"Your dead page said all work is guaranteed. The live homepage does not. <b>Leeds Emergency Plumbers</b> states 12 months and was named.",snip:"Every repair is guaranteed for 12 months, parts and labour."},
+  {t:"List the areas you cover by name",why:"<b>Emergencyman</b> was quoted as covering \"Leeds and surrounding areas like Wetherby and Wakefield\". Your page says \"no matter where you are in Leeds\", which names nowhere.",snip:"We cover Leeds, Headingley, Armley, Morley, Pudsey, Cross Gates, Wetherby and Wakefield."},
+  {t:"State your accreditations and years trading",why:"<b>PK Plumbing</b> was quoted as Gas Safe registered and <b>Able Group</b> as 35+ years. Neither fact appears on your site.",snip:"Gas Safe registered, number 123456. Serving Leeds since 2004."},
+  {t:"Write a burst pipe page",why:"The burst pipe question named five businesses, <b>none of which appeared in any other answer</b>. Each question is won separately by whoever writes about it.",snip:"Burst pipe at night? Turn off the stopcock, then call 07757 777 051. We attend burst pipes within 60 minutes."}
+ ],
+ rivals:[
+  ["Emergencyman","No call-out charge · trading since 2002 · covers Wetherby and Wakefield",3],
+  ["LeedsPlumber.uk","No call-out charge · engineer within the hour",2],
+  ["Leeds Emergency Plumbers","24/7 · rapid response · 12-month guarantee",1],
+  ["Same Day Plumber Leeds","Checkatrade 9.94/10 from 373 reviews",1],
+  ["Plumbing Immediately","States a 45-minute response time",1],
+  ["Smart Plumbers","90% fix rate within the first hour",1],
+  ["RSH Plumbing & Heating","Free emergency callouts · fixed pricing",1],
+  ["LJB Plumbing and Heating","TrustATrader 5.0 from 39 reviews",1],
+  ["Able Group","35+ years of service",1],
+  ["PK Plumbing","Gas Safe registered, around the clock",1],
+  ["S-Fittings · G-Force · BASI Heating · Dual Flame","Named once each in a single answer",1],
+  ["Checkatrade · TrustATrader · Dyno-Rod","Directories and national brands taking a slot",2]
+ ],
+ mtx:{cols:["Emergencyman","Plumbing Immediately","Same Day Plumber"],
+  rows:[["No call-out charge",1,1,0,0],["Flat response time, unhedged",0,1,1,0],["Guarantee stated",0,0,0,0],["Years trading stated",0,1,0,0],["Review count in text",0,0,0,1],["Price table published",0,0,0,0],["Areas named individually",0,1,0,0],["Directory score stated",0,0,0,1]]}
+},
+{
+ name:"Gartside Street Dental Lounge", trade:"Cosmetic dentistry", city:"Manchester", site:"gartsidestreetdental.com",
+ rating:"4.9", reviews:478, rank:"Not in Google local pack for this search", named:2,
+ verdict:"You win <b>both questions that turn on a published number</b>, including first place for veneers. You lose all three that are answered from somewhere other than your own site: a third-party roundup, a rival's advice guide, and a page that never generated an answer at all.",
+ stats:[["Google rating","4.9","478 reviews"],["Google position","—","outside local pack"],["Named in answers","2 of 5","all verified"],["Rivals named","14","across 5 questions"]],
+ engTag:"Perplexity · Brave · 9-10 Sep 2026",
+ rivalNote:"14 businesses across 5 questions",
+ qs:[
+  {q:"best private dentist in Manchester for veneers", real:true, named:true,
+   intro:"Based on cosmetic focus, available veneer services and visible review signals:",
+   picks:[["Gartside Street Dental Lounge","4.9 from 478+ reviews, free consultation, veneers from £795"],["Kissdental Manchester","Multi-site cosmetic provider, Saturday appointments"],["Your Smile Clinic","City-centre cosmetic clinic, veneers and implants"],["The Oliver Cosmetic Dental Clinic","Five-year guarantee on veneers and crowns"]],
+   why:"Your homepage states the rating, the review count, the free consultation and a price. The assistant repeated all four almost word for word and put you first."},
+  {q:"how much do veneers cost in Manchester", real:true, named:true,
+   intro:"Cost varies by material and clinic across Manchester:",
+   picks:[["Gartside Street Dental","Composite from £385 to £450 per tooth, quoted alongside Kiss Dental"],["360 Dental Care","Porcelain from £750 to £950 per tooth"],["Parkfield Dental","Porcelain, rising to £1,162+ for complex cases"],["Fix My Smile","Up to 10 E-max veneers for £2,499"]],
+   why:"You were named because your composite price is written on the page. Note that porcelain was answered by 360 Dental Care and Parkfield, not by you."},
+  {q:"cosmetic dentist in Manchester with a free consultation", real:true, named:false,
+   intro:"No assistant summary was generated. Only web links were returned:",
+   picks:[["KissDental","Book Your Free Consultation, across Manchester and Cheshire"],["Smile Stylist","OVER 900 5-STAR REVIEWS · BOOK A FREE CONSULTATION"],["YOR Dental","Free consultation includes a gum and tooth health check"],["The Oliver Clinic","Free online consultation for a personalised estimate"],["Deansgate Dental Studio","Listed in the local results"]],
+   why:"You state a free consultation, but on its own. Smile Stylist states it in the same line as its review count. When the fact is paired with a number it travels further."},
+  {q:"best rated dentist in Manchester city centre", real:true, named:false,
+   intro:"Leading city-centre practices by rating and review volume:",
+   picks:[["Smile Stylist","4.9 from about 1,055 Google reviews"],["Ruh Dental Manchester","4.9 from 326 reviews, Spinningfields"],["Your Smile Clinic","4.9 from 270 reviews"],["Tomas Dental Clinic","4.9 from 152 reviews"],["City Centre Dental & Implant","4.7 from roughly 500 reviews"],["Bupa Dental Care","St Ann\'s Square"]],
+   why:"The assistant built this answer from a third-party roundup, not from clinic websites. Ruh Dental is in Spinningfields like you and has 326 reviews to your 478. It was on the list. You were not."},
+  {q:"veneers or composite bonding, which should I choose", real:true, named:false,
+   intro:"General guidance on choosing between the two treatments:",
+   picks:[["KissDental","Cited as the source for the whole comparison"],["No other clinic named","Composite about 5 to 7 years, porcelain 10 to 15"],["No other clinic named","Composite £250 to £450, porcelain £700 to £1,200 per tooth"]],
+   why:"An advice question, answered almost entirely from one competitor\'s own guide. Whoever writes the explanation becomes the answer."}
+ ],
+ fixes:[
+  {t:"Get onto the third-party roundups",why:"The best-rated question was answered from a published list of Manchester clinics. <b>Ruh Dental</b> (326 reviews) and <b>Tomas Dental</b> (152) were on it. You have 478 and were not.",snip:"Contact the Manchester dentistry roundups and comparison sites and ask to be assessed for inclusion."},
+  {t:"Publish a treatment comparison guide",why:"The advice question was answered almost entirely from <b>KissDental\'s</b> own bonding-versus-veneers guide. You publish no comparison content at all.",snip:"Composite bonding or porcelain veneers? Bonding costs less, takes one visit and is reversible. Veneers last 10 to 15 years and resist staining."},
+  {t:"Publish porcelain pricing as prominently as composite",why:"You won the cost question on composite at £385 to £450. Porcelain was answered by <b>360 Dental Care</b> at £750 to £950 and <b>Parkfield Dental</b>, not by you.",snip:"Porcelain veneers £795 per tooth. Composite veneers £385 to £450 per tooth."},
+  {t:"Pair the free consultation with your review count",why:"<b>Smile Stylist</b> states \"OVER 900 5-STAR REVIEWS · BOOK A FREE CONSULTATION\" in one line and surfaced. Your free consultation sits alone and did not.",snip:"Free consultation. 4.9 out of 5 from 478 Google reviews."},
+  {t:"Reconsider the highest-rated claim",why:"Your homepage states you are Manchester\'s highest-rated dentist. Asked exactly that, the assistant named <b>Smile Stylist</b> at 4.9 from 1,055 reviews. The claim is contestable and it is not winning the question.",snip:"One of Manchester's highest-rated cosmetic practices. 4.9 from 478 Google reviews."},
+  {t:"Fix the inconsistent review count",why:"Your page states 478+ in one place and 300+ in another. Assistants quote whichever they read first, and the lower number is the weaker one.",snip:"Use one figure everywhere: 4.9 out of 5 from 478 Google reviews."},
+  {t:"State treatment longevity",why:"The advice answer quoted 5 to 7 years for composite and 10 to 15 for porcelain, taken from a competitor. These are facts you could own.",snip:"Our porcelain veneers are expected to last 10 to 15 years. Composite lasts 5 to 7 years and can be repaired."}
+ ],
+ rivals:[
+  ["Kissdental Manchester","Named in 4 of 5 · pricing, free consultation and its own advice guides",4],
+  ["Smile Stylist","900+ five-star reviews stated beside the free consultation",2],
+  ["Your Smile Clinic","4.9 from 270 reviews · city centre cosmetic",2],
+  ["The Oliver Cosmetic Dental Clinic","Five-year guarantee · free online consultation",2],
+  ["Ruh Dental Manchester","4.9 from 326 reviews · Spinningfields, same area as you",1],
+  ["360 Dental Care","Porcelain veneers from £750 to £950",1],
+  ["Tomas Dental Clinic","4.9 from 152 reviews",1],
+  ["City Centre Dental & Implant","4.7 from roughly 500 reviews",1],
+  ["Parkfield Dental · Fix My Smile","Named on price alone",1],
+  ["YOR Dental · Gentle Dentists · Deansgate · Bupa","Named once each",1]
+ ],
+ mtx:{cols:["Kissdental","Smile Stylist","Ruh Dental"],
+  rows:[["Price stated in text",1,1,0,0],["Review count in text",1,0,1,1],["Free consultation stated",1,1,1,0],["Comparison guides published",0,1,0,0],["Listed in third-party roundups",0,1,1,1],["Named practitioner",1,1,0,0],["Treatment longevity stated",0,1,0,0]]}
+},
+{
+ name:"Premium Solicitors", trade:"Immigration law", city:"London", site:"premiumsolicitors.co.uk",
+ rating:"5.0", reviews:1700, rank:"Google local pack, position 2", named:0,
+ verdict:"You hold <b>1,700 five-star Google reviews</b>, more than any business in this scan, and you were named in none of the five answers. <b>Seventeen</b> firms were. The trust questions were decided by Legal 500, Chambers and Law Society accreditation. The cost question was decided by firms that publish a number.",
+ stats:[["Google rating","5.0","1,700 reviews"],["Google position","2nd","local pack"],["Named in answers","0 of 5","all verified"],["Rivals named","17","across 5 questions"]],
+ engTag:"Perplexity · Brave · 9-10 Sep 2026",
+ rivalNote:"17 firms across 5 questions",
+ qs:[
+  {q:"immigration solicitor in London for a spouse visa, which firm should I use", real:true, named:false,
+   intro:"Several firms are well regarded for spouse visa work:",
+   picks:[["Mulgrave Law","100% five-star on Google and Trustpilot, bilingual"],["Asher and Tomar","17 years, transparent fixed-fee pricing"],["OTS Solicitors","Ranked in Legal 500 and Chambers"],["Adam Bernard Solicitors","4.8 rating, 15,000 clients"],["Wembley Solicitors","SRA regulated, 17 years"],["A Y & J Solicitors","99% success rate"]],
+   why:"Every firm was quoted for a stated credential: a rating, a year count, a directory ranking, a success rate or a fee structure. Your page states none of these as a figure."},
+  {q:"best immigration solicitor in London for a spouse visa refusal appeal", real:true, named:false,
+   intro:"For a refusal appeal, choose a firm with proven tribunal and human-rights work:",
+   picks:[["Gulbenkian Andonian Solicitors","Legal 500 top-tier for immigration"],["OTS Solicitors","Legal 500 recommended, focuses on refusal decisions"],["Richmond Chambers","Specialist immigration barristers, tribunal advocacy"]],
+   why:"All three were named on the strength of a directory ranking or specialist status. None was named for reviews. You publish no ranking and no refusal-appeal page."},
+  {q:"how much does a spouse visa solicitor cost in London", real:true, named:false,
+   intro:"London solicitor fees commonly run £1,200 to £3,500 plus VAT:",
+   picks:[["Wembley Solicitors","£1,000 to £1,200 plus VAT"],["Tennyson Monroe","£1,500 to £2,100 for entry clearance or switching"],["JMW","£2,400 to £4,200 including VAT"],["Wilson LLP","£875 to £7,000 depending on seniority"],["Weightmans","£5,000 to £8,000 plus VAT"]],
+   why:"Five firms named, every one of them because it publishes a figure. Your site says \"fixed-fee\" and \"transparent\" and does not state a single number anywhere."},
+  {q:"most trusted immigration law firm in London for family visas", real:true, named:false,
+   intro:"There is no single most trusted firm, but these are strong choices:",
+   picks:[["Laura Devine Immigration","Listed in Legal 500 personal immigration"],["OTS Solicitors","Law Society's highest Immigration and Asylum Accreditation, Legal 500 and Chambers"],["Weightmans","Legal 500 and Chambers, publishes £5,000 to £8,000 plus VAT"]],
+   why:"The assistant told the reader to choose on \"verified regulation, direct experience, clarity on fixed fees, and the named solicitor, not advertising claims alone\". It is explicitly discounting marketing language of the kind on your homepage."},
+  {q:"do I need a solicitor for a UK spouse visa application", real:true, named:false,
+   intro:"No, you do not have to use a solicitor. Many people do because the rules are complex:",
+   picks:[["Mulgrave Law","Cited twice as the source for the answer"],["OTB Legal","Cited on whether a solicitor is required"],["Irwin Mitchell","Cited on document preparation"]],
+   why:"You publish over twenty FAQ entries and still lost this. Mulgrave Law wrote a page answering this exact question, and became the answer."}
+ ],
+ fixes:[
+  {t:"Publish actual fee figures",why:"You state \"fixed-fee\" and \"transparent\" with no number. <b>Wembley</b> was named for £1,000 to £1,200, <b>Tennyson Monroe</b> for £1,500 to £2,100, <b>JMW</b> for £2,400 to £4,200 and <b>Weightmans</b> for £5,000 to £8,000. Five firms, all named for a figure.",snip:"Spouse visa, entry clearance: £1,450 plus VAT, fixed fee. In-country switch: £1,650 plus VAT. Refusal appeal: from £2,400 plus VAT."},
+  {t:"Get ranked in Legal 500 or Chambers, then state it",why:"Every firm named in the appeal question and the trust question holds one. <b>Gulbenkian Andonian</b>, <b>OTS</b>, <b>Laura Devine</b> and <b>Weightmans</b> were all quoted with a ranking. It is the entry ticket for those two questions.",snip:"Ranked in the Legal 500 for immigration, 2026 edition."},
+  {t:"Obtain and state the Law Society accreditation",why:"<b>OTS Solicitors</b> states it holds the Law Society's highest Immigration and Asylum Accreditation and was named in three of five answers, more than any other firm in this scan.",snip:"Accredited under the Law Society Immigration and Asylum Accreditation Scheme, senior caseworker level."},
+  {t:"State your Google review count as a number",why:"You state \"5-star Google Reviews from 99% of clients\" and cite 1,406 on ReviewSolicitors. You have <b>1,700 on Google</b>. A percentage cannot be quoted as a number; a number can.",snip:"5.0 out of 5 from 1,700 Google reviews."},
+  {t:"Name your solicitors and their route experience",why:"The trust answer told readers to choose on \"the named solicitor, not advertising claims alone\". Your site names no individual.",snip:"Your case is handled by [name], SRA number [x], who has run over 400 spouse visa applications since 2019."},
+  {t:"Rewrite one FAQ to answer the advice question directly",why:"You publish over twenty FAQ entries and still lost \"do I need a solicitor\" to <b>Mulgrave Law</b>, which wrote a page on exactly that question and was cited twice.",snip:"Do you need a solicitor for a UK spouse visa? No. You can apply yourself. Use one if your income is from self-employment, you have a previous refusal, or you are relying on savings."},
+  {t:"Write a refusal appeal page",why:"The appeal question named three firms and <b>none of them appeared in any other answer</b>. It is won separately, by whoever writes about refusals and tribunals.",snip:"Spouse visa refused? You have 14 days to appeal from inside the UK, 28 days from abroad. We give a written merits assessment within 48 hours."},
+  {t:"Replace collective experience with individual figures",why:"\"More than 6 decades of collective, specialised expertise\" cannot be attributed to anyone. Google lists your firm as 3+ years in business. <b>Wembley</b> and <b>Asher and Tomar</b> were both quoted with 17 years.",snip:"Our senior immigration solicitor has practised for 18 years."}
+ ],
+ rivals:[
+  ["OTS Solicitors","Named in 3 of 5 · Legal 500, Chambers, Law Society accreditation",3],
+  ["Mulgrave Law","Named twice · wrote the advice page the assistant quoted",2],
+  ["Wembley Solicitors","Named twice · publishes £1,000 to £1,200 plus VAT",2],
+  ["Weightmans","Legal 500 and Chambers · publishes £5,000 to £8,000",1],
+  ["Gulbenkian Andonian","Legal 500 top-tier for immigration",1],
+  ["Laura Devine Immigration","Legal 500 personal immigration",1],
+  ["Richmond Chambers","Specialist immigration barristers",1],
+  ["JMW · Wilson LLP · Tennyson Monroe","Named on published fees alone",1],
+  ["A Y & J · Adam Bernard · Asher and Tomar","Named for success rate, client count, years",1],
+  ["First Migration · Garth Coates · OTB · Irwin Mitchell","Named once each",1]
+ ],
+ mtx:{cols:["OTS Solicitors","Wembley","Mulgrave Law"],
+  rows:[["Published fee figures",0,0,1,0],["Legal 500 or Chambers ranked",0,1,0,0],["Law Society accreditation stated",0,1,0,0],["Review count as a number",0,0,0,1],["Years in practice stated",0,0,1,0],["Advice page that won a question",0,0,0,1],["SRA number published",1,0,0,0]]}
+}];
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let bi=0, done=new Set(), curQ=null;
+const B=()=>BIZ[bi];
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)}
+
+function qrow(o,i,full){
+ const cls=o.named?'yes':'no';
+ return `<button class="qrow ${cls}" data-q="${i}"><span class="mark">${o.named?'✓':'×'}</span>
+ <span><span class="q">"${esc(o.q)}"</span><span class="meta">${o.named?'You are named':'You are not named'} · ${o.picks.length} businesses returned${full?' · '+(o.real?'real result':'sample'):''}</span></span>
+ <span class="pill ${o.real?'real':'samp'}">${o.real?'Verified':'Sample'}</span></button>`;
+}
+function renderAll(){
+ const b=B();
+ $('#sfName').textContent=b.name;
+ $('#sfMeta').textContent=b.trade+' · '+b.city;
+ $('#score').className='scoreBig '+(b.named?'win':'zero');
+ $('#score').innerHTML=`<em>${b.named}</em>/5<small>questions you're named in</small>`;
+ $('#verdict').innerHTML=b.verdict;
+ $('#stats').innerHTML=b.stats.map(([k,v,d])=>`<div class="stat"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div><div class="d">${esc(d)}</div></div>`).join('');
+ $('#engTag').textContent=b.engTag;
+ $('#qlist').innerHTML=b.qs.map((o,i)=>qrow(o,i,false)).join('');
+ $('#qlistFull').innerHTML=b.qs.map((o,i)=>qrow(o,i,true)).join('');
+ $('#rivalNote').textContent=b.rivalNote;
+ $('#rivals').innerHTML=b.rivals.map(([n,s,c],i)=>`<div class="cmp"><span class="rank">${i+1}</span><span><span class="nm">${esc(n)}</span><span class="says">${esc(s)}</span></span><span class="cnt">${c}/5 answers</span></div>`).join('');
+ const m=b.mtx;
+ $('#mtx').innerHTML=`<thead><tr><th>Stated on the page</th><th class="you">You</th>${m.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>`+
+  m.rows.map(r=>`<tr><td>${esc(r[0])}</td>`+r.slice(1).map(v=>`<td class="${v?'yes':'no'}">${v?'✓':'×'}</td>`).join('')+`</tr>`).join('')+`</tbody>`;
+ renderFixes();
+ $$('.qrow').forEach(el=>el.onclick=()=>openQ(+el.dataset.q));
+}
+function renderFixes(){
+ const b=B();
+ const row=(f,i)=>`<div class="fix ${done.has(bi+':'+i)?'done':''}"><button class="box" data-f="${i}" aria-label="Mark done">${done.has(bi+':'+i)?'✓':''}</button>
+  <span><span class="t">${esc(f.t)}</span><span class="why">${f.why}</span><span class="snip">${esc(f.snip)}</span></span>
+  <button class="btn sm" data-copy="${i}">Copy</button></div>`;
+ $('#fixlist').innerHTML=b.fixes.map(row).join('');
+ $('#top3').innerHTML=b.fixes.slice(0,3).map((f,i)=>row(f,i)).join('');
+ const n=b.fixes.length, d=b.fixes.filter((_,i)=>done.has(bi+':'+i)).length;
+ $('#pbar').style.width=$('#pbar2').style.width=(d/n*100)+'%';
+ $('#ptxt').textContent=`${d} of ${n} done`; $('#ptxt2').textContent=`${d} of ${n}`;
+ $('#nFix').textContent=n-d; $('#nFix').hidden=(n-d)===0;
+ $$('[data-f]').forEach(el=>el.onclick=()=>{const k=bi+':'+el.dataset.f;done.has(k)?done.delete(k):done.add(k);renderFixes();});
+ $$('[data-copy]').forEach(el=>el.onclick=()=>{const t=b.fixes[+el.dataset.copy].snip;navigator.clipboard?.writeText(t);toast('Copied. Paste it onto your site.')});
+}
+function openQ(i){
+ const o=B().qs[i];curQ=i;
+ $('#dq').textContent='"'+o.q+'"';
+ $('#dmeta').textContent=(o.real?'Real result, 9 September 2026 · ':'Sample result · ')+B().engTag;
+ $('#dintro').textContent=o.intro;
+ $('#dpicks').innerHTML=o.picks.map(([n,d],k)=>`<div class="pick"><span class="num">${k+1}</span><span class="txt"><span class="nm">${esc(n)}</span><span class="dt">${esc(d)}</span></span></div>`).join('');
+ const you=$('#dyou');
+ you.className='youBox'+(o.named?' in':'');
+ you.textContent=o.named?B().name+' was named in this answer.':B().name+' was not mentioned in this answer.';
+ $('#dwhy').innerHTML=o.why;
+ $('#over').classList.add('on');$('#drawer').classList.add('on');
+}
+function closeAll(){$('#over').classList.remove('on');$('#drawer').classList.remove('on')}
+$('#dx').onclick=$('#over').onclick=closeAll;
+const TITLES={overview:['Overview',"How often assistants name you when customers ask."],
+ questions:['Questions','Every buying question we put to the assistants, and what came back.'],
+ fixes:['Fix list','Specific facts to publish. Each one names the rival already publishing it.'],
+ rivals:['Who wins instead','The businesses named in your place, and what their pages state.']};
+$$('.nav button').forEach(b=>b.onclick=()=>{$$('.nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ $$('main section').forEach(s=>s.hidden=true);$('#v-'+b.dataset.v).hidden=false;window.scrollTo(0,0);
+ const t=TITLES[b.dataset.v];$('#title').textContent=t[0];$('#sub').textContent=t[1]});
+function setBiz(n){bi=n;$$('.seg button').forEach(x=>x.classList.toggle('on',+x.dataset.b===n));renderAll();closeAll();if($('#demo').classList.contains('on'))drawDemo()}
+$$('.seg button').forEach(b=>b.onclick=()=>setBiz(+b.dataset.b));
+
+const STEPS=[
+ {e:'Before',h:'They are winning the only scoreboard they watch.',b:`<p><b class="bname"></b> is <span class="brank"></span> with <span class="brev"></span> Google reviews. By every measure the owner checks, they are ahead of their competitors.</p><p class="m">Ask them: how do you know customers can find you? Almost everyone answers with their Google ranking.</p>`},
+ {e:'Problem',h:'A second scoreboard appeared and nobody told them.',b:`<div class="say">In a September 2026 scan of twenty UK businesses that rank on page one of Google, fifteen were never named by an AI assistant answering the same buying question. Between them they hold over 5,000 Google reviews.</div><p>Assistants do not rank links. They write a sentence naming three or four businesses. If the facts are not written on your page, you cannot be in that sentence.</p>`},
+ {e:'Product',h:'We ask the questions, then hand over the fixes.',b:`<p>Five real buying questions for their trade and town, put to the assistants their customers use. They see who was named instead, and exactly which stated fact won it.</p><p class="m">Show it live: open Questions and click the row marked Verified. Then open the Fix list and press Copy on the first item.</p>`},
+ {e:'Result',h:'Every fix is wording, not advertising spend.',b:`<div class="num3"><div><b class="bfix"></b><small>specific changes</small></div><div><b>1 afternoon</b><small>to publish them <span class="assume">assumed</span></small></div><div><b>£0</b><small>media spend</small></div></div><p>The competitor evidence is real and dated. The time and the outcome are not promises: assistants change their answers, which is why we recheck monthly and show movement rather than a score.</p><p class="m">Price to quote: free first check, then £49 for the full report and fix list.</p>`}
+];
+let step=0;
+function drawDemo(){const s=STEPS[step];
+ $$('.demo .steps span').forEach((x,i)=>x.classList.toggle('on',i<=step));
+ $('#demoBody').innerHTML=`<div class="eyebrow">${step+1} of 4 · ${s.e}</div><h2>${s.h}</h2>${s.b}`;
+ const b=B();
+ $$('.bname').forEach(x=>x.textContent=b.name);
+ $$('.brank').forEach(x=>x.textContent=b.rank.toLowerCase());
+ $$('.brev').forEach(x=>x.textContent=b.reviews);
+ $$('.bfix').forEach(x=>x.textContent=b.fixes.length);
+ $$('.demo .seg button').forEach(x=>x.classList.toggle('on',+x.dataset.b===bi));
+ $('#dPrev').disabled=step===0;$('#dNext').textContent=step===3?'Finish':'Next →'}
+$('#btnDemo').onclick=()=>{step=0;drawDemo();$('#demo').classList.add('on')};
+$('#dExit').onclick=()=>$('#demo').classList.remove('on');
+$('#dPrev').onclick=()=>{if(step>0){step--;drawDemo()}};
+$('#dNext').onclick=()=>{if(step<3){step++;drawDemo()}else $('#demo').classList.remove('on')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAll();$('#demo').classList.remove('on')}});
+renderAll();
+</script>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prototypes</title>
+<meta name="description" content="12 product prototypes, each as a web product and a sales demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Shared light-theme design system for the web-products batch (Sep 2026).
+   Inline this block into each single-file prototype. Accent hue is overridden per product via --h. */
+:root{
+  color-scheme:light;
+  --h:245; /* accent hue: koala 245 indigo, empire 262 violet, others set per product */
+  --accent:hsl(var(--h) 72% 54%);--accent-ink:hsl(var(--h) 60% 38%);--accent-soft:hsl(var(--h) 90% 96%);
+  --accent-2:hsl(calc(var(--h) + 40) 80% 60%);
+  --bg:#F7F8FB;--surface:#FFFFFF;--surface-2:#F1F3F8;--ink:#0F1220;--ink-2:#3B4055;--muted:#6B7189;
+  --line:#E5E8F0;--line-strong:#CDD2DF;--on-accent:#FFFFFF;
+  --good:#127A55;--good-soft:#E3F5EC;--warn:#9A5B00;--warn-soft:#FFF1D6;--bad:#B4311F;--bad-soft:#FCE6E1;--info:#2452A8;--info-soft:#E4ECFB;
+  --shadow:0 1px 2px rgba(15,18,32,.04),0 10px 30px rgba(15,18,32,.06);--shadow-lg:0 2px 4px rgba(15,18,32,.05),0 24px 60px rgba(15,18,32,.12);
+  --r:12px;--r-lg:18px;--font:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}html{font-size:15px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{background:var(--surface);color:var(--ink);border-color:var(--line-strong)}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+input:-webkit-autofill,input:-webkit-autofill:focus{-webkit-text-fill-color:var(--ink);-webkit-box-shadow:0 0 0 100px var(--surface) inset}
+h1,h2,h3,h4{margin:0;letter-spacing:-.02em;font-weight:700;line-height:1.15}
+a{color:var(--accent-ink);text-decoration:none}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:10px;padding:9px 15px;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;transition:.15s}
+.btn:hover{border-color:var(--accent);color:var(--accent-ink)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.btn.pri:hover{background:var(--accent-ink);border-color:var(--accent-ink);color:#fff}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--ink-2)}.btn.ghost:hover{background:var(--surface-2);color:var(--ink)}
+.btn.lg{padding:13px 22px;font-size:16px;border-radius:12px}.btn.sm{padding:6px 11px;font-size:12.5px;border-radius:8px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.pill.a{background:var(--accent-soft);color:var(--accent-ink)}.pill.g{background:var(--good-soft);color:var(--good)}.pill.w{background:var(--warn-soft);color:var(--warn)}.pill.r{background:var(--bad-soft);color:var(--bad)}.pill.m{background:var(--surface-2);color:var(--muted)}.pill.i{background:var(--info-soft);color:var(--info)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px}
+.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;font-weight:600;color:var(--ink-2)}
+.field input,.field select,.field textarea{padding:10px 12px;border:1px solid var(--line-strong);border-radius:10px;background:var(--surface);font-size:14px}
+.field textarea{min-height:110px;resize:vertical;line-height:1.5}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 16px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:.2s;z-index:80;pointer-events:none;box-shadow:var(--shadow-lg)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.demoBar{background:var(--ink);color:#fff;font-size:12.5px;padding:7px 16px;text-align:center}.demoBar b{color:hsl(var(--h) 90% 78%)}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+body{min-height:100vh;display:grid;place-items:center;padding:40px 20px}
+main{max-width:960px;width:100%}
+h1{font-size:40px;letter-spacing:-.03em;margin-bottom:10px}
+.lede{font-size:18px;color:var(--ink-2);max-width:620px;margin:0 0 34px;line-height:1.55}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.door{display:flex;flex-direction:column;gap:12px;padding:26px;background:var(--surface);border:1px solid var(--line);
+ border-radius:var(--r-lg);box-shadow:var(--shadow);color:var(--ink);text-decoration:none;transition:.15s}
+.door:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.door .k{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink)}
+.door h2{font-size:26px}
+.door p{margin:0;color:var(--ink-2);font-size:15px;line-height:1.6}
+.door .go{margin-top:auto;font-weight:700;color:var(--accent-ink)}
+.names{display:flex;flex-wrap:wrap;gap:6px}
+.foot{margin-top:30px;font-size:13px;color:var(--muted);line-height:1.7;max-width:720px}
+@media (max-width:720px){.doors{grid-template-columns:1fr}h1{font-size:30px}}
+</style></head><body><main>
+<h1>Prototypes</h1>
+<p class="lede">12 small software products, each built twice: once as a web product a customer
+would sign up to, and once as the one-screen demo a partner shows on a sales call.</p>
+<div class="doors">
+ <a class="door" href="web/"><span class="k">12 web products</span><h2>Web products</h2>
+  <p>A marketing site and a working app in one page: pricing, FAQ, and the core workflow.</p>
+  <div class="names"><span class="pill m">Citedly</span><span class="pill m">Decaywatch</span><span class="pill m">LinkLedger</span><span class="pill m">Wren AI</span><span class="pill m">Shelf</span><span class="pill m">Winback Desk</span><span class="pill m">Follow-Up Desk</span><span class="pill m">QuotePage</span><span class="pill m">Review Kit</span><span class="pill m">Shortlist</span><span class="pill m">Chaser</span><span class="pill m">Acquirely</span></div><span class="go">Open the playbook &rarr;</span></a>
+ <a class="door" href="demos/"><span class="k">12 sales demos</span><h2>Sales demos</h2>
+  <p>One screen each, a US/UK switch, and a four-step pitch behind &ldquo;Run sales demo&rdquo;.</p>
+  <div class="names"><span class="pill m">Citedly</span><span class="pill m">Decaywatch</span><span class="pill m">LinkLedger</span><span class="pill m">Wren AI</span><span class="pill m">Shelf Visibility Desk</span><span class="pill m">Winback Desk</span><span class="pill m">Follow-Up Desk</span><span class="pill m">QuotePage Leads Desk</span><span class="pill m">Review Kit Desk</span><span class="pill m">Shortlist Visibility Desk</span><span class="pill m">Chaser for Bookkeepers</span><span class="pill m">Acquirely</span></div><span class="go">Open the playbook &rarr;</span></a>
+</div>
+</main></body></html>

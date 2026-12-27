@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuotePage Leads Desk</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{--accent:#1B7F79;--accent-ink:#0E5652;--accent-soft:#DCEFEC;--bg:#F2F6F5;--surface:#FFFFFF;--surface-2:#F7FAF9;--ink:#15201F;--muted:#5E6D6B;--line:#D9E3E0;--line-strong:#B9C8C4;--good:#1E7A46;--good-soft:#DDF3E5;--warn:#9A6400;--warn-soft:#FBEFD0;--bad:#B23A3A;--bad-soft:#F8DEDE;--info:#2F5FA8;--info-soft:#DEE8F8;--on-accent:#fff;--shadow:0 18px 50px rgba(21,32,31,.16);--r:12px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#4FB8B0;--accent-ink:#8ED9D2;--accent-soft:#163A37;--bg:#0F1716;--surface:#172221;--surface-2:#1D2A28;--ink:#E6EEEC;--muted:#98A8A5;--line:#2A3937;--line-strong:#3D504D;--good:#5BC98A;--good-soft:#173324;--warn:#E3B24C;--warn-soft:#3A2D10;--bad:#EF8B8B;--bad-soft:#3E1F1F;--info:#7FA8F0;--info-soft:#1D2C48;--on-accent:#0F1716;--shadow:0 18px 50px rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{--accent:#4FB8B0;--accent-ink:#8ED9D2;--accent-soft:#163A37;--bg:#0F1716;--surface:#172221;--surface-2:#1D2A28;--ink:#E6EEEC;--muted:#98A8A5;--line:#2A3937;--line-strong:#3D504D;--good:#5BC98A;--good-soft:#173324;--warn:#E3B24C;--warn-soft:#3A2D10;--bad:#EF8B8B;--bad-soft:#3E1F1F;--info:#7FA8F0;--info-soft:#1D2C48;--on-accent:#0F1716;--shadow:0 18px 50px rgba(0,0,0,.5)}
+*{box-sizing:border-box}html{font-size:15px;scrollbar-gutter:stable;overflow-y:scroll}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+.mono{font-family:"IBM Plex Mono","SFMono-Regular",Menlo,monospace;font-variant-numeric:tabular-nums}
+.app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+aside{background:var(--surface);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 8px 18px;font-weight:800;letter-spacing:-.01em}
+.brand i{width:28px;height:28px;border-radius:8px;background:var(--accent);display:inline-block;position:relative}
+.brand i::after{content:"";position:absolute;inset:8px 7px;border:2px solid var(--on-accent);border-radius:3px;border-top-width:5px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 10px;border:0;background:none;border-radius:8px;cursor:pointer;color:var(--muted);font-weight:500}
+.nav button:hover{background:var(--surface-2);color:var(--ink)}.nav button.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.nav button .n{margin-left:auto;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px}
+.side-foot{margin-top:auto;font-size:12px;color:var(--muted);padding:8px}
+.side-foot .biz{font-weight:600;color:var(--ink)}
+main{padding:22px 28px 60px;min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{margin:0;font-size:22px;letter-spacing:-.01em;text-wrap:balance}
+.top .sub{color:var(--muted);font-size:13px;margin-top:2px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:7px 11px;cursor:pointer;font-weight:600;font-size:13px;color:var(--muted)}
+.seg button.on{background:var(--accent);color:var(--on-accent)}
+.btn{border:1px solid var(--line-strong);background:var(--surface);border-radius:8px;padding:8px 13px;cursor:pointer;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--accent)}.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}.btn.pri:hover{background:var(--accent-ink)}
+.btn.ghost{border-color:transparent;background:none;color:var(--accent-ink)}.btn.danger{color:var(--bad)}
+.btn:focus-visible,.nav button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.stat .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.stat .v{font-size:26px;font-weight:700;margin-top:4px;letter-spacing:-.01em}
+.stat .d{font-size:12px;color:var(--muted);margin-top:2px}.stat .d b{color:var(--good);font-weight:600}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.bar{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.bar input[type=search]{flex:1;min-width:180px;padding:8px 11px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface-2)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line-strong);background:var(--surface);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;cursor:pointer;color:var(--muted)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:10px 14px;border-bottom:1px solid var(--line);font-weight:600}
+.tbl td{padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr.row{cursor:pointer}.tbl tr.row:hover td{background:var(--surface-2)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .who{font-weight:600}.tbl .who small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.new{background:var(--info-soft);color:var(--info)}.pill.contacted{background:var(--warn-soft);color:var(--warn)}.pill.booked{background:var(--good-soft);color:var(--good)}.pill.lost{background:var(--bad-soft);color:var(--bad)}
+.price{font-weight:700}
+.scroll{overflow-x:auto}
+.empty{padding:48px 20px;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+.over{position:fixed;inset:0;background:rgba(10,20,19,.45);display:none;z-index:40}.over.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--surface);box-shadow:var(--shadow);transform:translateX(100%);transition:transform .22s ease;z-index:50;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+@media (prefers-reduced-motion:reduce){.drawer{transition:none}}
+.dh{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dh h2{margin:0;font-size:18px}.dh .sub{color:var(--muted);font-size:13px}
+.x{border:0;background:none;font-size:22px;cursor:pointer;color:var(--muted);line-height:1}
+.db{padding:18px 22px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:18px}
+.sec h4{margin:0 0 8px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.kv{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:14px}.kv span:nth-child(odd){color:var(--muted)}.kv span:nth-child(even){text-align:right;font-weight:500}
+.kv .tot{border-top:1px solid var(--line);padding-top:8px;margin-top:4px;font-weight:700}
+.df{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+.note{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--muted)}
+.tl{list-style:none;margin:0;padding:0;font-size:13px}.tl li{display:flex;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}.tl li:last-child{border:0}.tl time{color:var(--muted);min-width:96px}
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:60;padding:20px}
+.modal.on{display:flex}
+.mbox{background:var(--surface);border-radius:14px;box-shadow:var(--shadow);width:min(460px,100%);padding:22px}
+.mbox h3{margin:0 0 4px;font-size:17px}.mbox p{margin:0 0 14px;color:var(--muted);font-size:13px}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}.field label{font-size:12px;color:var(--muted);font-weight:600}
+.field input,.field select,.field textarea{padding:9px 11px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface-2)}
+.field textarea{min-height:96px;resize:vertical}
+.mact{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:.2s;z-index:80;pointer-events:none;box-shadow:var(--shadow)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.two{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.card h3{margin:0 0 10px;font-size:15px}
+.svc{display:grid;grid-template-columns:1fr 110px 36px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.svc:last-child{border:0}.svc input{padding:7px 9px;border:1px solid var(--line-strong);border-radius:7px;background:var(--surface-2);width:100%}
+.svc .del{border:0;background:none;color:var(--muted);cursor:pointer;font-size:18px}
+.preview{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface-2)}
+.preview .ph{padding:12px 14px;background:var(--accent);color:var(--on-accent);font-weight:700}
+.preview .pb{padding:14px}.preview .opt{display:flex;justify-content:space-between;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);margin-bottom:6px;font-size:13px}
+.preview .opt.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.preview .ptot{font-size:26px;font-weight:800;margin-top:8px}
+.code{background:var(--ink);color:var(--bg);border-radius:8px;padding:12px 14px;font-size:12px;overflow:auto;white-space:pre}
+.hint{font-size:12px;color:var(--muted);margin-top:6px}
+.assume{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--warn-soft);color:var(--warn);border-radius:4px;padding:2px 6px;vertical-align:middle}
+.demo{position:fixed;inset:0;background:var(--bg);z-index:90;display:none;overflow:auto}.demo.on{display:block}
+.demo .in{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.demo .steps{display:flex;gap:6px;margin-bottom:26px}.demo .dhead{display:flex;align-items:center;gap:16px;margin-bottom:26px}.demo .dhead .steps{flex:1;margin:0}.demo .steps span{flex:1;height:5px;border-radius:3px;background:var(--line)}.demo .steps span.on{background:var(--accent)}
+.demo .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-ink);font-weight:700}
+.demo h2{font-size:30px;margin:6px 0 12px;letter-spacing:-.01em;text-wrap:balance}
+.demo p{font-size:16px;max-width:62ch;color:var(--ink)}.demo p.m{color:var(--muted)}
+.demo .num{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.demo .num div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+.demo .num b{display:block;font-size:24px}.demo .num small{color:var(--muted);font-size:12px}
+.demo .act{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap}
+.demo .say{border-left:3px solid var(--accent);padding:6px 14px;margin:14px 0;color:var(--muted);font-style:italic;max-width:62ch}
+@media (max-width:860px){
+ .app{grid-template-columns:1fr;grid-template-rows:auto 1fr}aside{position:static;height:auto;flex-direction:row;align-items:center;gap:10px;padding:10px 12px;overflow-x:auto}
+ .brand{padding:0 8px 0 0;white-space:nowrap}.nav{flex-direction:row}.nav button{white-space:nowrap;font-weight:600}.side-foot{display:none}
+ main{padding:16px 14px 60px}.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.demo .num{grid-template-columns:1fr}
+ .tbl .hide-m{display:none}
+}
+
+@media (max-width:560px){
+ .tbl,.tbl tbody{display:block}
+ .tbl thead{display:none}
+ .tbl tr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+ .tbl tr:last-child{border-bottom:0}
+ .tbl td{display:block;border:0;padding:0}
+ .tbl td:first-child{flex:1 1 100%}
+ .tbl td:last-child{margin-left:auto;text-align:right}
+ .tbl .who small{white-space:nowrap}
+ .prog{flex:1;min-width:120px}
+ .btn.sm{white-space:nowrap}
+ .btn:disabled{opacity:.45;cursor:not-allowed}
+}
+</style>
+
+<div class="app">
+ <aside>
+  <div class="brand"><i></i>QuotePage</div>
+  <nav class="nav">
+   <button class="on" data-view="leads">Leads <span class="n" id="nNew">3</span></button>
+   <button data-view="builder">Quote page</button>
+   <button data-view="settings">Settings</button>
+  </nav>
+  <div class="side-foot"><div class="biz" id="bizName">Desert Sky Cleaning</div><div id="bizCity">Phoenix, AZ</div><div>Plan: Standard · <span id="planPrice">$15/mo</span></div></div>
+ </aside>
+ <main>
+  <div class="top">
+   <div><h1 id="title">Leads</h1><div class="sub" id="subtitle">Everything a customer priced on your quote page, newest first.</div></div>
+   <div class="tools">
+    <div class="seg" role="group" aria-label="Market"><button class="on" data-loc="US">US</button><button data-loc="UK">UK</button></div>
+    <button class="btn" id="btnDemo">▶ Run sales demo</button>
+   </div>
+  </div>
+
+  <section id="view-leads">
+   <div class="stats">
+    <div class="stat"><div class="k">Leads this week</div><div class="v" id="sLeads">0</div><div class="d">from your quote page</div></div>
+    <div class="stat"><div class="k">Quoted value</div><div class="v" id="sQuoted">0</div><div class="d">sum of prices customers saw</div></div>
+    <div class="stat"><div class="k">Booked</div><div class="v" id="sBooked">0</div><div class="d"><b id="sBookedN">0 jobs</b> confirmed</div></div>
+    <div class="stat"><div class="k">Came in after hours</div><div class="v" id="sAfter">0</div><div class="d">leads you'd have missed by phone</div></div>
+   </div>
+   <div class="panel">
+    <div class="bar">
+     <input type="search" id="q" placeholder="Search name, street or service…" aria-label="Search leads">
+     <div class="chips" id="chips">
+      <button class="chip on" data-f="all">All</button><button class="chip" data-f="new">New</button><button class="chip" data-f="contacted">Contacted</button><button class="chip" data-f="booked">Booked</button><button class="chip" data-f="lost">Lost</button>
+     </div>
+    </div>
+    <div class="scroll"><table class="tbl" id="tbl">
+     <thead><tr><th>Customer</th><th>What they priced</th><th class="hide-m">Received</th><th>Price</th><th>Status</th></tr></thead>
+     <tbody id="rows"></tbody>
+    </table></div>
+    <div class="empty" id="empty" hidden><b>No leads match</b>Clear the search or pick another status.</div>
+   </div>
+  </section>
+
+  <section id="view-builder" hidden>
+   <div class="two">
+    <div class="card">
+     <h3>Services and prices</h3>
+     <div class="hint">Change a number and the preview updates. This is what customers see.</div>
+     <div id="svcList" style="margin-top:8px"></div>
+     <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="addSvc">+ Add service</button><button class="btn pri" id="saveSvc">Save changes</button></div>
+    </div>
+    <div class="card">
+     <h3>Live preview</h3>
+     <div class="preview">
+      <div class="ph" id="pvName">Desert Sky Cleaning · Instant quote</div>
+      <div class="pb">
+       <div class="hint" style="margin:0 0 8px">Sample selection: 3 bed, 2 bath, deep clean</div>
+       <div id="pvOpts"></div>
+       <div class="ptot" id="pvTot"></div>
+       <div class="hint">Customer sees this and books or requests a text.</div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section>
+
+  <section id="view-settings" hidden>
+   <div class="two">
+    <div class="card">
+     <h3>Business</h3>
+     <div class="field"><label>Business name</label><input id="setName" value="Desert Sky Cleaning"></div>
+     <div class="field"><label>Lead notifications go to</label><input id="setPhone" value="(602) 555-0142"></div>
+     <div class="field"><label>Also email</label><input value="hello@desertskyclean.com"></div>
+     <div class="field"><label>Minimum charge</label><input id="setMin" value="129" class="mono"></div>
+     <div class="field"><label>Deposit to book</label><select id="setDep"><option>None</option><option selected>Fixed amount</option><option>Percentage</option></select></div>
+     <button class="btn pri" id="saveSet">Save settings</button>
+    </div>
+    <div class="card">
+     <h3>Put it on your website</h3>
+     <div class="hint">Paste this once. Works on WordPress, Wix, Squarespace and plain HTML.</div>
+     <div class="code" style="margin-top:8px">&lt;script src="https://quotepage.app/embed.js"
+  data-page="desert-sky-cleaning"&gt;&lt;/script&gt;</div>
+     <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" id="copyEmbed">Copy embed code</button><button class="btn ghost" id="openLink">Open hosted page ↗</button></div>
+     <h3 style="margin-top:22px">Hosted page</h3>
+     <div class="mono" style="font-size:13px">quotepage.app/desert-sky-cleaning</div>
+     <div class="hint">Share this link in texts, Google Business Profile, and social bios.</div>
+    </div>
+   </div>
+  </section>
+ </main>
+</div>
+
+<div class="over" id="over"></div>
+<aside class="drawer" id="drawer" aria-label="Lead detail">
+ <div class="dh"><div><h2 id="dName"></h2><div class="sub" id="dMeta"></div></div><button class="x" id="dClose" aria-label="Close">×</button></div>
+ <div class="db">
+  <div class="sec"><h4>What they picked</h4><div class="kv" id="dPicks"></div></div>
+  <div class="sec"><h4>Contact</h4><div class="kv" id="dContact"></div></div>
+  <div class="sec"><h4>Activity</h4><ul class="tl" id="dLog"></ul></div>
+  <div class="note">Price shown was locked when they submitted. If you change your rates later, this lead keeps this price.</div>
+ </div>
+ <div class="df">
+  <button class="btn pri" id="aBook">Book the job</button>
+  <button class="btn" id="aText">Send quote by text</button>
+  <button class="btn" id="aContact">Mark contacted</button>
+  <button class="btn ghost danger" id="aLost">Lost</button>
+ </div>
+</aside>
+
+<div class="modal" id="mBook"><div class="mbox">
+ <h3>Book the job</h3><p id="mBookSub"></p>
+ <div class="field"><label>Date</label><input type="date" id="bDate"></div>
+ <div class="field"><label>Arrival window</label><select id="bWin"><option>8:00–10:00</option><option>10:00–12:00</option><option>13:00–15:00</option></select></div>
+ <div class="field"><label>Deposit</label><input id="bDep" class="mono"></div>
+ <div class="mact"><button class="btn" data-close>Cancel</button><button class="btn pri" id="bGo">Confirm booking</button></div>
+</div></div>
+
+<div class="modal" id="mText"><div class="mbox">
+ <h3>Send quote by text</h3><p>Goes to the customer's mobile with the price they saw and a booking link.</p>
+ <div class="field"><label>Message</label><textarea id="tMsg"></textarea></div>
+ <div class="mact"><button class="btn" data-close>Cancel</button><button class="btn pri" id="tGo">Send</button></div>
+</div></div>
+
+<div class="modal" id="mSvc"><div class="mbox">
+ <h3>Add a service</h3><p>Customers pick from these on your quote page.</p>
+ <div class="field"><label>Name</label><input id="nsName" placeholder="Inside oven"></div>
+ <div class="field"><label>Price</label><input id="nsPrice" class="mono" placeholder="30"></div>
+ <div class="mact"><button class="btn" data-close>Cancel</button><button class="btn pri" id="nsGo">Add</button></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<div class="demo" id="demo"><div class="in">
+ <div class="dhead"><div class="steps"><span></span><span></span><span></span><span></span></div><div class="seg" role="group" aria-label="Market"><button class="on" data-loc="US">US</button><button data-loc="UK">UK</button></div></div>
+ <div id="demoBody"></div>
+ <div class="act"><button class="btn" id="dPrev">← Back</button><button class="btn pri" id="dNext">Next →</button><button class="btn ghost" id="dExit">Exit demo</button></div>
+</div></div>
+
+<script>
+const LOC={
+ US:{cur:'$',city:'Phoenix, AZ',biz:'Desert Sky Cleaning',plan:'$15/mo',phone:'(602) 555-0142',tax:'sales tax',date:d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric'}),time:d=>d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}),
+  names:[['Maria Delgado','1187 W Roosevelt St'],['Tom Whitaker','4402 E Indian School Rd'],['Priya Natarajan','2210 N 24th St'],['Derek Holloway','7815 S 48th St, Tempe'],['Aisha Bell','610 E Camelback Rd'],['Ken Osei','9021 N 91st Ave, Peoria'],['Lauren Pike','311 W Baseline Rd, Mesa'],['Sam Ruiz','1502 E McDowell Rd']],
+  mobile:'(602) 555-01'},
+ UK:{cur:'£',city:'Manchester',biz:'Northern Sparkle Cleaning',plan:'£12/mo',phone:'0161 496 0142',tax:'VAT',date:d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}),time:d=>d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),
+  names:[['Maria Delgado','14 Burton Road, Didsbury'],['Tom Whitaker','88 Wilmslow Road'],['Priya Natarajan','3 Beech Road, Chorlton'],['Derek Holloway','42 Stockport Road'],['Aisha Bell','61 Deansgate'],['Ken Osei','9 Bury New Road, Prestwich'],['Lauren Pike','31 Palatine Road'],['Sam Ruiz','150 Oxford Road']],
+  mobile:'07700 9001'}
+};
+let loc='US';
+const SERVICES=[['Standard clean (base)',85],['Per bedroom',30],['Per bathroom',22],['Deep clean uplift',60,'%'],['Move-out uplift',85,'%'],['Inside fridge',30],['Inside oven',30],['Interior windows',40],['Laundry (1 load)',20]];
+let services=SERVICES.map(s=>({name:s[0],price:s[1],pct:s[2]==='%'}));
+const now=new Date();
+function ago(h){return new Date(now.getTime()-h*3600e3)}
+const LEADS=[
+ {id:1,n:0,picks:[['3 bed · 2 bath','179'],['Deep clean','+60%'],['Inside oven','30']],price:316,at:ago(1.2),status:'new',svc:'Deep clean · 3 bed 2 bath',after:true},
+ {id:2,n:1,picks:[['2 bed · 1 bath','167'],['Every 2 weeks','−15%']],price:142,at:ago(3),status:'new',svc:'Recurring standard · 2 bed 1 bath',after:false},
+ {id:3,n:2,picks:[['4 bed · 3 bath','271'],['Move-out','+85%'],['Inside fridge','30'],['Inside oven','30']],price:561,at:ago(5.5),status:'new',svc:'Move-out · 4 bed 3 bath',after:true},
+ {id:4,n:3,picks:[['3 bed · 2 bath','179'],['One-time','']],price:179,at:ago(26),status:'contacted',svc:'Standard · 3 bed 2 bath',after:false},
+ {id:5,n:4,picks:[['1 bed · 1 bath','137'],['Weekly','−20%']],price:129,at:ago(31),status:'booked',svc:'Recurring standard · 1 bed 1 bath',after:true},
+ {id:6,n:5,picks:[['5 bed · 3 bath','301'],['Deep clean','+60%'],['Interior windows','40']],price:522,at:ago(50),status:'booked',svc:'Deep clean · 5 bed 3 bath',after:false},
+ {id:7,n:6,picks:[['2 bed · 2 bath','189'],['Deep clean','+60%']],price:302,at:ago(74),status:'lost',svc:'Deep clean · 2 bed 2 bath',after:true},
+ {id:8,n:7,picks:[['3 bed · 2 bath','179'],['Monthly','−10%'],['Laundry','20']],price:181,at:ago(96),status:'booked',svc:'Recurring standard · 3 bed 2 bath',after:false}
+];
+LEADS.forEach(l=>l.log=[['Priced on your quote page',l.at]]);
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const money=n=>LOC[loc].cur+Math.round(n).toLocaleString();
+let filter='all',query='',current=null;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)}
+function renderStats(){
+ const L=LOC[loc];const wk=LEADS.filter(l=>l.at>ago(168));
+ $('#sLeads').textContent=wk.length;$('#sQuoted').textContent=money(wk.reduce((a,l)=>a+l.price,0));
+ const b=LEADS.filter(l=>l.status==='booked');$('#sBooked').textContent=money(b.reduce((a,l)=>a+l.price,0));$('#sBookedN').textContent=b.length+' jobs';
+ $('#sAfter').textContent=LEADS.filter(l=>l.after).length;
+ $('#nNew').textContent=LEADS.filter(l=>l.status==='new').length;
+ $('#bizName').textContent=L.biz;$('#bizCity').textContent=L.city;$('#planPrice').textContent=L.plan;$('#pvName').textContent=L.biz+' · Instant quote';$('#setName').value=L.biz;$('#setPhone').value=L.phone;
+}
+function renderRows(){
+ const L=LOC[loc];const tb=$('#rows');tb.innerHTML='';
+ const rows=LEADS.filter(l=>(filter==='all'||l.status===filter)).filter(l=>{const [n,a]=L.names[l.n];return (n+a+l.svc).toLowerCase().includes(query)});
+ $('#empty').hidden=rows.length>0;$('#tbl').style.display=rows.length?'':'none';
+ rows.forEach(l=>{const [n,a]=L.names[l.n];const tr=document.createElement('tr');tr.className='row';tr.innerHTML=`<td class="who">${n}<small>${a}</small></td><td>${l.svc}</td><td class="hide-m" style="color:var(--muted)">${L.date(l.at)}, ${L.time(l.at)}${l.after?' <span class="pill" style="background:var(--surface-2);color:var(--muted)">after hours</span>':''}</td><td class="price mono">${money(l.price)}</td><td><span class="pill ${l.status}">${l.status[0].toUpperCase()+l.status.slice(1)}</span></td>`;tr.onclick=()=>openLead(l);tb.appendChild(tr)});
+}
+function openLead(l){
+ current=l;const L=LOC[loc];const [n,a]=L.names[l.n];
+ $('#dName').textContent=n;$('#dMeta').textContent=`${l.svc} · received ${L.date(l.at)}, ${L.time(l.at)}`;
+ $('#dPicks').innerHTML=l.picks.map(([k,v])=>`<span>${k}</span><span class="mono">${/^\d/.test(v)?money(+v):v}</span>`).join('')+`<span class="tot">Price they saw</span><span class="tot mono">${money(l.price)}</span>`;
+ $('#dContact').innerHTML=`<span>Mobile</span><span class="mono">${L.mobile}${(10+l.id)}</span><span>Address</span><span>${a}</span><span>Preferred day</span><span>${L.date(new Date(now.getTime()+ (l.id+2)*864e5))}</span>`;
+ $('#dLog').innerHTML=l.log.slice().reverse().map(([m,d])=>`<li><time>${L.date(d)} ${L.time(d)}</time><span>${m}</span></li>`).join('');
+ $('#aBook').style.display=l.status==='booked'?'none':'';$('#aContact').style.display=l.status==='new'?'':'none';
+ $('#over').classList.add('on');$('#drawer').classList.add('on');
+}
+function closeAll(){$('#over').classList.remove('on');$('#drawer').classList.remove('on');$$('.modal').forEach(m=>m.classList.remove('on'))}
+function setStatus(s,msg){current.status=s;current.log.push([msg,new Date()]);renderStats();renderRows();openLead(current);toast(msg)}
+$('#dClose').onclick=$('#over').onclick=closeAll;
+$$('[data-close]').forEach(b=>b.onclick=()=>b.closest('.modal').classList.remove('on'));
+$('#aContact').onclick=()=>setStatus('contacted','Marked contacted');
+$('#aLost').onclick=()=>setStatus('lost','Marked lost');
+$('#aBook').onclick=()=>{const L=LOC[loc];$('#mBookSub').textContent=`${L.names[current.n][0]} · ${money(current.price)}`;$('#bDate').value=new Date(now.getTime()+(current.id+2)*864e5).toISOString().slice(0,10);$('#bDep').value=money(50);$('#mBook').classList.add('on')};
+$('#bGo').onclick=()=>{$('#mBook').classList.remove('on');setStatus('booked',`Booked for ${LOC[loc].date(new Date($('#bDate').value))}, ${$('#bWin').value}`)};
+$('#aText').onclick=()=>{const L=LOC[loc];$('#tMsg').value=`Hi ${L.names[current.n][0].split(' ')[0]}, it's ${L.biz}. Your price for ${current.svc.toLowerCase()} is ${money(current.price)}. Book here: quotepage.app/b/${current.id}9k2 — reply here with any questions.`;$('#mText').classList.add('on')};
+$('#tGo').onclick=()=>{$('#mText').classList.remove('on');current.log.push(['Quote sent by text',new Date()]);if(current.status==='new')current.status='contacted';renderStats();renderRows();openLead(current);toast('Text sent')};
+$('#q').oninput=e=>{query=e.target.value.toLowerCase();renderRows()};
+$$('#chips .chip').forEach(c=>c.onclick=()=>{$$('#chips .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');filter=c.dataset.f;renderRows()});
+$$('.nav button').forEach(b=>b.onclick=()=>{$$('.nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$$('main section').forEach(s=>s.hidden=true);$('#view-'+b.dataset.view).hidden=false;window.scrollTo(0,0);
+ const t={leads:['Leads','Everything a customer priced on your quote page, newest first.'],builder:['Quote page','Your services, prices and rules. Customers see the result instantly.'],settings:['Settings','Where leads go, and how to put the page on your site.']}[b.dataset.view];$('#title').textContent=t[0];$('#subtitle').textContent=t[1]});
+function setMarket(m){loc=m;$$('.seg button').forEach(x=>x.classList.toggle('on',x.dataset.loc===m));renderStats();renderRows();renderSvc();if(current)openLead(current);if($('#demo').classList.contains('on'))renderDemo()}
+$$('.seg button').forEach(b=>b.onclick=()=>setMarket(b.dataset.loc));
+function renderSvc(){
+ const el=$('#svcList');el.innerHTML='';
+ services.forEach((s,i)=>{const d=document.createElement('div');d.className='svc';d.innerHTML=`<input value="${s.name}" aria-label="Service name"><input class="mono" value="${s.pct?'+'+s.price+'%':s.price}" aria-label="Price"><button class="del" aria-label="Remove">×</button>`;
+  d.children[0].oninput=e=>s.name=e.target.value;d.children[1].oninput=e=>{const v=parseFloat(e.target.value.replace(/[^\d.]/g,''));if(!isNaN(v))s.price=v;preview()};d.children[2].onclick=()=>{services.splice(i,1);renderSvc()};el.appendChild(d)});
+ preview();
+}
+function preview(){
+ const base=services[0]?.price||0,bed=services[1]?.price||0,bath=services[2]?.price||0,deep=services[3]?.price||0;
+ const sub=base+3*bed+2*bath;const tot=Math.max(+($('#setMin').value||0),sub*(1+deep/100));
+ $('#pvOpts').innerHTML=`<div class="opt"><span>3 bedrooms × ${money(bed)}</span><span class="mono">${money(3*bed)}</span></div><div class="opt"><span>2 bathrooms × ${money(bath)}</span><span class="mono">${money(2*bath)}</span></div><div class="opt on"><span>Deep clean</span><span class="mono">+${deep}%</span></div>`;
+ $('#pvTot').textContent=money(tot)+' per visit';
+}
+$('#addSvc').onclick=()=>$('#mSvc').classList.add('on');
+$('#nsGo').onclick=()=>{const n=$('#nsName').value.trim(),p=parseFloat($('#nsPrice').value);if(!n||isNaN(p)){toast('Give the service a name and a price');return}services.push({name:n,price:p});$('#mSvc').classList.remove('on');$('#nsName').value='';$('#nsPrice').value='';renderSvc();toast('Service added')};
+$('#saveSvc').onclick=()=>toast('Prices saved. Your quote page is updated.');
+$('#saveSet').onclick=()=>{LOC[loc].biz=$('#setName').value;renderStats();preview();toast('Settings saved')};
+$('#copyEmbed').onclick=()=>{navigator.clipboard?.writeText('<script src="https://quotepage.app/embed.js" data-page="desert-sky-cleaning"><\/script>');toast('Embed code copied')};
+$('#openLink').onclick=()=>toast('Opens your hosted quote page');
+const STEPS=[
+ {e:'Before',h:"Every quote is a phone call, and half of them come in while you're on a job.",b:`<p>A cleaner in <span class="loc-city"></span> gets an enquiry. They call back when they can, ask twenty questions, price it, and send a text. If the caller has already rung two other companies, the first one to reply usually wins.</p><p class="m">Ask the owner: how many enquiries did you get last week, and how many turned into a booked job?</p>`},
+ {e:'Problem',h:'The customer wants a number, not a callback.',b:`<p>Businesses that publish prices already run instant quote pages. Businesses that don't lose the after-hours enquiries and spend evenings pricing jobs by hand.</p><div class="say">"We go to their houses to do quotes. It's no longer sustainable for us to run around the city just to do quotes." — cleaning company owner, public forum post, April 2026</div><p class="m">This is the only observed quote in the demo. Everything numeric on the next screens is illustrative.</p>`},
+ {e:'Product',h:'A quote page with their real prices, live on their site in two days.',b:`<p>The customer picks bedrooms, bathrooms, type of clean, frequency and add-ons, sees the price, and books or asks for a text. The owner gets it in this inbox and on their phone, with the price locked.</p><p class="m">Show it live: switch to Leads, open the top lead, press "Book the job". Then open Quote page and change a price to show the preview move.</p>`},
+ {e:'Result',h:'Illustrative month for a two-person cleaning company.',b:`<div class="num"><div><b>27</b><small>enquiries priced online <span class="assume">assumed</span></small></div><div><b>11</b><small>came in after hours <span class="assume">assumed</span></small></div><div><b class="loc-money" data-v="2340"></b><small>booked from those 11 <span class="assume">assumed</span></small></div></div><p>These are planning numbers, not results from a customer. The point to make: one after-hours booking pays for the page for a year.</p><p class="m">Price to quote: the standard page at <span class="loc-plan"></span>, or set up with their real price list for a one-off fee plus hosting.</p>`}
+];
+let step=0;
+function renderDemo(){const s=STEPS[step];$$('.demo .steps span').forEach((x,i)=>x.classList.toggle('on',i<=step));$('#demoBody').innerHTML=`<div class="eyebrow">${step+1} of 4 · ${s.e}</div><h2>${s.h}</h2>${s.b}`;
+ $$('.loc-city').forEach(x=>x.textContent=LOC[loc].city);$$('.loc-plan').forEach(x=>x.textContent=LOC[loc].plan);$$('.loc-money').forEach(x=>x.textContent=money(+x.dataset.v));
+ $('#dPrev').disabled=step===0;$('#dNext').textContent=step===3?'Finish':'Next →'}
+$('#btnDemo').onclick=()=>{step=0;renderDemo();$('#demo').classList.add('on')};
+$('#dExit').onclick=()=>$('#demo').classList.remove('on');
+$('#dPrev').onclick=()=>{if(step>0){step--;renderDemo()}};
+$('#dNext').onclick=()=>{if(step<3){step++;renderDemo()}else $('#demo').classList.remove('on')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAll();$('#demo').classList.remove('on')}});
+renderStats();renderRows();renderSvc();
+</script>

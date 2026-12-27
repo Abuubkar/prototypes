@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wren AI</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{--accent:#2E2782;--accent-ink:#1E195D;--accent-soft:#E5E4F6;--bg:#F3F3F7;--surface:#FFFFFF;--surface-2:#F9F9FB;--ink:#171622;--muted:#5D5B71;--line:#DCDBE6;--line-strong:#B4B3C7;--on-accent:#FFFFFF;--good:#146B4F;--good-soft:#DCEEE7;--warn:#8A5A00;--warn-soft:#FAEED2;--bad:#A6412C;--bad-soft:#F5E3DE;--info:#2B5390;--info-soft:#E0E8F5;--bar-accent:#827ADC;--shadow:0 1px 2px rgba(18,20,24,.05),0 14px 40px rgba(18,20,24,.08);--r:12px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--accent:#827ADC;--accent-ink:#B3ADEB;--accent-soft:#252244;--bg:#0E0D16;--surface:#171622;--surface-2:#1E1D2B;--ink:#E8E7EE;--muted:#9A98AE;--line:#2B2A3C;--line-strong:#45425C;--on-accent:#0E0D16;--good:#5FC9A6;--good-soft:#0E2E25;--warn:#E3B24C;--warn-soft:#33280D;--bad:#EE9481;--bad-soft:#33170F;--info:#8AA6F0;--info-soft:#18233A;--bar-accent:#2E2782;--shadow:0 1px 2px rgba(0,0,0,.5),0 14px 40px rgba(0,0,0,.5);--r:12px}}
+:root[data-theme="dark"]{--accent:#827ADC;--accent-ink:#B3ADEB;--accent-soft:#252244;--bg:#0E0D16;--surface:#171622;--surface-2:#1E1D2B;--ink:#E8E7EE;--muted:#9A98AE;--line:#2B2A3C;--line-strong:#45425C;--on-accent:#0E0D16;--good:#5FC9A6;--good-soft:#0E2E25;--warn:#E3B24C;--warn-soft:#33280D;--bad:#EE9481;--bad-soft:#33170F;--info:#8AA6F0;--info-soft:#18233A;--bar-accent:#2E2782;--shadow:0 1px 2px rgba(0,0,0,.5),0 14px 40px rgba(0,0,0,.5);--r:12px}
+
+*{box-sizing:border-box}html{font-size:15px;scrollbar-gutter:stable;overflow-y:scroll}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,sans-serif;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;letter-spacing:-.015em;margin:0}
+.mono{font-family:"IBM Plex Mono",Menlo,monospace;font-variant-numeric:tabular-nums}
+.demoBar{background:var(--ink);color:var(--bg);font-size:12.5px;padding:7px 16px;text-align:center}
+.demoBar b{color:var(--bar-accent)}
+.app{display:grid;grid-template-columns:238px 1fr;min-height:100vh}
+aside{background:var(--surface);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:9px;padding:6px 8px 18px;font-family:"Fraunces",Georgia,serif;font-size:20px;font-weight:700;letter-spacing:-.02em}
+.brand i{width:11px;height:11px;border-radius:50%;background:var(--accent);flex:none}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 10px;border:0;background:none;border-radius:8px;cursor:pointer;color:var(--muted);font-weight:500}
+.nav button:hover{background:var(--surface-2);color:var(--ink)}
+.nav button.on{background:var(--accent-soft);color:var(--accent-ink);font-weight:600}
+.nav button .n{margin-left:auto;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:700;border-radius:999px;padding:1px 7px}
+.sideFoot{margin-top:auto;font-size:12px;color:var(--muted);padding:8px;border-top:1px solid var(--line)}
+.sideFoot b{display:block;color:var(--ink);font-size:13px}
+main{padding:22px 28px 64px;min-width:0}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{font-size:23px}.top .sub{color:var(--muted);font-size:13px;margin-top:3px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--surface);padding:7px 12px;cursor:pointer;font-weight:600;font-size:13px;color:var(--muted)}
+.seg button.on{background:var(--accent);color:var(--on-accent)}
+.btn{border:1px solid var(--line-strong);background:var(--surface);border-radius:8px;padding:8px 13px;cursor:pointer;font-weight:600;font-size:13px;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.sm{padding:5px 10px;font-size:12px;white-space:nowrap}
+.btn.ghost{border-color:transparent;background:none;color:var(--accent-ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.nav button:focus-visible,.seg button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hero{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 24px;margin-bottom:16px;box-shadow:var(--shadow)}
+.big{font-family:"Fraunces",Georgia,serif;font-size:58px;font-weight:700;line-height:.9;letter-spacing:-.03em;white-space:nowrap}
+.big.up{color:var(--good)}.big.down{color:var(--bad)}
+.big small{display:block;font-family:"IBM Plex Sans",sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.verdict{font-size:17px;color:var(--ink2);max-width:60ch}.verdict b{color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.stat .k{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:600}
+.stat .v{font-size:25px;font-weight:700;margin-top:4px;letter-spacing:-.01em}
+.stat .d{font-size:12px;color:var(--muted);margin-top:2px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.panelHead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.panelHead h3{font-family:"IBM Plex Sans",sans-serif;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.panelHead .hint{font-size:12.5px;color:var(--muted);font-weight:400}
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:13px 16px;border-bottom:1px solid var(--line);width:100%;text-align:left;background:none;border-left:0;border-right:0;border-top:0}
+.row:last-child{border-bottom:0}
+button.row{cursor:pointer}button.row:hover{background:var(--surface-2)}
+.row .mark{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;flex:none;background:var(--accent-soft);color:var(--accent-ink)}
+.row .mark.g{background:var(--good-soft);color:var(--good)}
+.row .mark.r{background:var(--bad-soft);color:var(--bad)}
+.row .t{display:block;font-weight:600;font-size:14.5px;line-height:1.35}
+.row .s{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.row .amt{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14px;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+.pill.a{background:var(--accent-soft);color:var(--accent-ink)}
+.pill.g{background:var(--good-soft);color:var(--good)}
+.pill.w{background:var(--warn-soft);color:var(--warn)}
+.pill.r{background:var(--bad-soft);color:var(--bad)}
+.pill.m{background:var(--surface-2);color:var(--muted)}
+.scroll{overflow-x:auto}
+.mtx{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
+.mtx th,.mtx td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:center}
+.mtx th:first-child,.mtx td:first-child{text-align:left;font-weight:600}
+.mtx thead th{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700}
+.mtx thead th.you{color:var(--bad)}
+.mtx tbody tr:last-child td{border-bottom:0}
+.yes{color:var(--good);font-weight:700}.no{color:var(--bad);font-weight:700}
+.note{background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:11px 13px;font-size:13px;color:var(--muted)}
+.note b{color:var(--ink)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.card h3{font-size:16px;margin-bottom:8px}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.field label{font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.field input,.field select,.field textarea{padding:10px 12px;border:1px solid var(--line-strong);border-radius:9px;background:var(--surface-2);font-size:14.5px}
+.field textarea{min-height:120px;resize:vertical;line-height:1.5}
+.code{background:var(--ink);color:var(--bg);border-radius:9px;padding:12px 14px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;overflow:auto;white-space:pre}
+.msg{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:14px;line-height:1.6;white-space:pre-wrap}
+.msg .sub{font-weight:600;color:var(--ink);display:block;margin-bottom:8px}
+.prog{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted)}
+.prog .t{width:120px;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.prog .t i{display:block;height:100%;background:var(--accent)}
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;font-size:14px}
+.bar .lab{display:block;font-weight:600}
+.bar .track{display:block;height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:5px}
+.bar .track i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.bar .val{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);white-space:nowrap}
+.over{position:fixed;inset:0;background:rgba(12,14,12,.45);display:none;z-index:40}.over.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100%);background:var(--surface);box-shadow:var(--shadow);transform:translateX(100%);transition:transform .22s ease;z-index:50;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+@media (prefers-reduced-motion:reduce){.drawer{transition:none}*{animation-duration:.001ms!important}}
+.dh{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dh h2{font-size:18px;line-height:1.3}.dh .sub{color:var(--muted);font-size:12.5px;margin-top:4px}
+.x{border:0;background:none;font-size:22px;cursor:pointer;color:var(--muted);line-height:1;padding:0}
+.db{padding:18px 22px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:16px}
+.sec h4{font-family:"IBM Plex Sans",sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 9px;font-weight:700}
+.kv{display:grid;grid-template-columns:1fr auto;gap:7px 14px;font-size:14px}
+.kv span:nth-child(odd){color:var(--muted)}.kv span:nth-child(even){text-align:right;font-weight:500}
+.kv .tot{border-top:1px solid var(--line);padding-top:9px;margin-top:4px;font-weight:700}
+.tl{list-style:none;margin:0;padding:0;font-size:13.5px}
+.tl li{display:flex;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.tl li:last-child{border:0}.tl time{color:var(--muted);min-width:92px}
+.df{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:10px;font-weight:600;font-size:14px;opacity:0;transition:.2s;z-index:80;pointer-events:none;box-shadow:var(--shadow)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.demo{position:fixed;inset:0;background:var(--bg);z-index:90;display:none;overflow:auto}.demo.on{display:block}
+.demo .in{max-width:760px;margin:0 auto;padding:40px 24px 80px}
+.dhead{display:flex;align-items:center;gap:16px;margin-bottom:26px}
+.steps{display:flex;gap:6px;flex:1}.steps span{flex:1;height:5px;border-radius:3px;background:var(--line)}.steps span.on{background:var(--accent)}
+.demo .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--accent-ink);font-weight:700}
+.demo h2{font-size:31px;margin:7px 0 13px;text-wrap:balance}
+.demo p{font-size:16px;max-width:62ch}.demo p.m{color:var(--muted)}
+.demo .say{border-left:3px solid var(--accent);padding:6px 14px;margin:14px 0;color:var(--muted);font-style:italic;max-width:62ch}
+.demo .num3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.demo .num3 div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+.demo .num3 b{display:block;font-size:23px;font-family:"Fraunces",serif}
+.demo .num3 small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.demo .act{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap}
+.assume{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--warn-soft);color:var(--warn);border-radius:4px;padding:2px 6px}
+@media(max-width:960px){.two{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;gap:14px}}
+@media(max-width:860px){.app{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+ aside{position:static;height:auto;flex-direction:row;align-items:center;gap:10px;padding:10px 12px;overflow-x:auto}
+ .brand{padding:0 8px 0 0;white-space:nowrap}.nav{flex-direction:row}.nav button{white-space:nowrap;font-weight:600}.sideFoot{display:none}
+ main{padding:16px 14px 60px}.demo .num3{grid-template-columns:1fr}}
+@media(max-width:640px){aside{flex-direction:column;align-items:stretch;overflow-x:visible;gap:8px;padding:10px 12px 12px}
+ .brand{padding:2px 2px 0;font-size:18px}
+ .nav{flex-wrap:wrap;gap:6px}
+ .nav button{width:auto;flex:0 0 auto;padding:7px 11px;font-size:13.5px;background:var(--surface-2)}
+ .nav button .n{margin-left:2px}
+ .top h1{font-size:21px}}
+
+
+.empty{padding:30px 20px;text-align:center;color:var(--muted);font-size:13.5px;line-height:1.6}
+.empty b{display:block;color:var(--ink);font-size:14.5px;margin-bottom:4px}
+.vol{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:13.5px;white-space:nowrap}
+.vol small{display:block;font-family:"IBM Plex Sans",sans-serif;font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.rt{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.out{list-style:none;margin:0;padding:0;counter-reset:o}
+.out li{counter-increment:o;display:flex;gap:11px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.8px;line-height:1.45}
+.out li:last-child{border-bottom:0}
+.out li:before{content:counter(o);color:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:12px;min-width:16px;padding-top:1px}
+.art{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:26px 30px}
+.art .kick{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+.art h2{font-size:26px;line-height:1.22;text-wrap:balance}
+.art .meta{font-size:13px;color:var(--muted);border-left:3px solid var(--line-strong);padding:7px 13px;margin:14px 0 20px;line-height:1.55}
+.art h3{font-size:18px;margin:4px 0 8px}
+.art p{font-size:15.5px;line-height:1.72;margin:0 0 13px;max-width:66ch}
+.art .more{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.art .more .lab{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+.lnk{display:grid;gap:3px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.lnk:last-child{border-bottom:0}
+.lnk .a{font-weight:600;font-size:13.5px}
+.lnk .to{color:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:12px;word-break:break-all}
+.pubbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;margin-top:14px}
+.pubbar.ok{border-color:var(--good);background:var(--good-soft)}
+.pubbar .st{font-size:13.5px;line-height:1.5}
+.pubbar .st b{display:block;font-size:14.5px}
+.price{text-align:left}
+.price .big{font-size:50px;margin:10px 0 2px}
+.price p{color:var(--muted);font-size:13.5px;margin:0 0 14px;line-height:1.6}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:13.8px}
+.ticks li{display:flex;gap:9px;align-items:flex-start;line-height:1.45}
+.ticks li:before{content:"\2713";color:var(--good);font-weight:700;flex:none}
+.ev{display:grid;gap:9px;font-size:13.5px;line-height:1.55}
+.ev div{display:grid;grid-template-columns:auto 1fr;gap:10px}
+.ev b{font-family:"IBM Plex Mono",monospace;font-size:13px;min-width:68px;color:var(--ink)}
+
+</style>
+<div class="app">
+ <aside>
+  <div class="brand"><i></i>Wren AI</div>
+  <nav class="nav"><button class="on" data-v="overview">Overview</button><button data-v="topics">Topics<span class="n" id="nTopics"></span></button><button data-v="article">Article</button><button data-v="pricing">Pricing</button></nav>
+  <div class="sideFoot"><b id="sfName"></b><span id="sfMeta"></span></div>
+ </aside>
+ <main>
+  <div class="top">
+   <div><h1 id="title"></h1><div class="sub" id="sub"></div></div>
+   <div class="tools"><div class="seg" role="group" aria-label="Example"><button class="on" data-m="0">Trailbound Outdoors</button><button data-m="1">Hartley Home Interiors</button></div>
+    <button class="btn" id="btnDemo">&#9654; Run sales demo</button></div>
+  </div>
+
+  <section id="v-overview">
+   <div class="hero"><div class="big up" id="bigNum"></div><div class="verdict" id="verdict"></div></div>
+   <div class="stats" id="stats"></div>
+   <div class="two">
+    <div class="panel">
+     <div class="panelHead"><h3>Topics your site should cover next</h3><span class="hint" id="topHint"></span></div>
+     <div id="topTop"></div>
+    </div>
+    <div class="panel">
+     <div class="panelHead"><h3>Site Memory</h3><span class="hint">Imported once</span></div>
+     <div style="padding:15px 16px"><div class="kv" id="memory"></div>
+      <div class="note" style="margin-top:13px">Every article is written against this. Change it once and every future draft changes with it.</div></div>
+    </div>
+   </div>
+  </section>
+  <section id="v-topics" hidden>
+   <div class="panel">
+    <div class="panelHead"><h3>Not written yet</h3><span class="hint">Click a row to see the outline Wren would write</span></div>
+    <div id="tOpen"></div>
+   </div>
+   <div class="panel" style="margin-top:16px">
+    <div class="panelHead"><h3>Queued to write</h3><span class="hint" id="qHint"></span></div>
+    <div id="tQueued"></div>
+   </div>
+   <div class="note" style="margin-top:14px">Difficulty is Wren’s own estimate, not a third-party score.</div>
+  </section>
+  <section id="v-article" hidden>
+   <div class="two">
+    <div>
+     <div class="art" id="art"></div>
+     <div class="pubbar" id="pubbar"></div>
+    </div>
+    <div>
+     <div class="panel">
+      <div class="panelHead"><h3>Internal links placed</h3><span class="hint" id="lnkN"></span></div>
+      <div style="padding:6px 16px 14px" id="links"></div>
+     </div>
+     <div class="note" style="margin-top:12px">Links are chosen from the pages already in Site Memory. Wren will not invent a URL that does not exist on the site.</div>
+    </div>
+   </div>
+  </section>
+  <section id="v-pricing" hidden>
+   <div class="two">
+    <div class="panel">
+     <div class="panelHead"><h3>The stack this replaces</h3><span class="hint">10 Sep 2026</span></div>
+     <div class="scroll"><table class="mtx">
+      <thead><tr><th>Tool</th><th>What it is for</th><th class="you">Per month</th></tr></thead>
+      <tbody>
+       <tr><td>Ahrefs</td><td>Keyword and gap research</td><td class="mono">$129</td></tr>
+       <tr><td>Surfer SEO</td><td>On-page optimisation</td><td class="mono">$89</td></tr>
+       <tr><td>InLinks</td><td>Internal linking</td><td class="mono">$79</td></tr>
+       <tr><td>Jasper</td><td>Drafting</td><td class="mono">$59</td></tr>
+       <tr><td>ChatGPT Plus + Claude Pro</td><td>Editing and rewriting</td><td class="mono">$40</td></tr>
+       <tr><td>Midjourney</td><td>Article images</td><td class="mono">$30</td></tr>
+       <tr><td><b>Total</b></td><td>Six subscriptions, six logins</td><td class="mono"><b>$426</b></td></tr>
+      </tbody></table></div>
+     <div style="padding:13px 16px;border-top:1px solid var(--line)">
+      <div class="note"><b>As of 10 Sep 2026.</b> This is the comparison the category leader publishes on its own site to justify its pricing. We have not re-priced each tool ourselves; we are quoting their table and dating it. <span id="stackLocal"></span></div>
+     </div>
+    </div>
+    <div>
+     <div class="card price">
+      <span class="pill a">Our price</span>
+      <div class="big" id="ourPrice"></div>
+      <p id="priceSub"></p>
+      <ul class="ticks">
+       <li>One price a month. No credits, no word-count multipliers, no premium-model surcharge.</li>
+       <li>Site Memory imported once, then every article is grounded in it.</li>
+       <li>Internal links placed into pages you already own.</li>
+       <li>Publishes straight to WordPress as a draft or live post.</li>
+       <li>Cancel in the account, in one click, without an email.</li>
+      </ul>
+     </div>
+    </div>
+   </div>
+   <div class="two" style="margin-top:16px">
+    <div class="card"><h3>What the category leader charges</h3>
+     <div class="ev">
+      <div><b>$9</b><span>Entry tier, monthly</span></div>
+      <div><b>$49</b><span>Middle tier, monthly</span></div>
+      <div><b>$99</b><span>Top tier, monthly</span></div>
+      <div><b>20,000+</b><span>Paid creators claimed</span></div>
+      <div><b>4M+</b><span>Articles written, claimed</span></div>
+      <div><b>25M+</b><span>Internal links placed, claimed</span></div>
+     </div>
+     <div class="note" style="margin-top:12px">From koala.sh, 10 Sep 2026. The volume figures are the vendor’s own claims, repeated here as claims.</div>
+    </div>
+    <div class="card"><h3>What its buyers complain about</h3>
+     <div class="ev">
+      <div><b>4.5</b><span>Capterra, from 70 reviews</span></div>
+      <div><b>3.2</b><span>Trustpilot, from 22 reviews</span></div>
+      <div><b>41%</b><span>Of those Trustpilot reviews are one-star</span></div>
+     </div>
+     <p style="font-size:13.8px;line-height:1.6;color:var(--ink2);margin:13px 0 0">Three complaints repeat: credit cost on premium models, described as “5x the word count”; friction around billing and cancellation; and quality drifting when volume goes up — “the more you have it write, the more robotic”.</p>
+     <div class="note" style="margin-top:12px">As of 10 Sep 2026. Quoted phrases are from public reviews. The third one is the wedge: plain per-article pricing, and no credit maths to do before you write.</div>
+    </div>
+   </div>
+  </section>
+ </main>
+</div>
+<div class="over" id="over"></div>
+<aside class="drawer" id="drawer" aria-label="Detail">
+ <div class="dh"><div><h2 id="dTitle"></h2><div class="sub" id="dSub"></div></div><button class="x" id="dX" aria-label="Close">&times;</button></div>
+ <div class="db" id="dBody"></div>
+ <div class="df" id="dFoot"></div>
+</aside>
+<div class="toast" id="toast"></div>
+<div class="demo" id="demo"><div class="in">
+ <div class="dhead"><div class="steps"><span></span><span></span><span></span><span></span></div>
+  <div class="seg" role="group" aria-label="Example"><button class="on" data-m="0">Trailbound Outdoors</button><button data-m="1">Hartley Home Interiors</button></div></div>
+ <div id="demoBody"></div>
+ <div class="act"><button class="btn" id="dPrev">&larr; Back</button><button class="btn pri" id="dNext">Next &rarr;</button><button class="btn ghost" id="dExit">Exit demo</button></div>
+</div></div>
+<script>
+const DATA=[{"site": "Trailbound Outdoors", "kind": "Affiliate gear reviews, Colorado", "domain": "trailbound.co", "cur": "$", "published": 18, "articlesTotal": "212", "topicsFound": "34", "linksPlaced": "284", "stackCost": "$426", "ourPrice": "$49", "perArt": "about $2.70 an article", "today": "Sep 10, 2026", "stackLocal": "Listed in US dollars, as they were on 10 Sep 2026.", "resA": "18", "resL": "284", "resP": "$49", "verdict": "<b>Trailbound Outdoors</b> has <b>212 published articles</b> and <b>34 topics</b> its own reviews keep pointing at but never answer. The tools that would research, write, illustrate and link that work cost <b>$426 a month</b> as separate subscriptions.", "memory": [["What the site sells", "Affiliate gear reviews, 4 programmes"], ["Voice", "First person, tested on trail, no hype"], ["Audience", "US thru-hikers and weekend backpackers"], ["Pages imported", "212 posts, 11 category pages"], ["Never say", "\u201cgame-changer\u201d, \u201cin today\u2019s world\u201d"], ["Last import", "Sep 10, 2026"]], "topics": [["trail runners vs hiking boots", "12,100", "High", "Packwise Outdoors", "The highest-volume question in your niche. You review both categories and rank for neither, so every reader asking it lands on somebody else and buys through their links.", ["The short answer", "What changes when your pack goes over 35 lb", "Ankle support is mostly a myth, with one exception", "Wet feet: drying time beats waterproofing", "Sizing either one without guessing", "What we would buy for a first thru-hike"], "open"], ["best ultralight tents under 3 lb", "8,100", "Medium", "Summit Review Co", "You have already reviewed four tents that make this weight. The comparison page that ranks them against each other has never been written.", ["What \u201cunder 3 lb\u201d includes, and what the spec sheet leaves off", "The seven tents that make the weight, side by side", "Single wall or double wall in Colorado weather", "What you give up: width, vestibule, door count", "Our pick for solo, our pick for two", "What we would skip, and why"], "open"], ["best water filters for backpacking 2026", "5,400", "Medium", "Summit Review Co", "Your filter affiliate links sit inside a general gear list. Nothing on the site is built to rank for the question people actually type.", ["Squeeze, pump or gravity: pick by group size", "Flow rate after 100 litres, measured", "What clogs a filter and how to bring one back", "Cold weather: the failure nobody warns you about", "Our pick for solo, for pairs, for groups of four"], "open"], ["how to layer for shoulder season hiking", "3,600", "Low", "Northline Journal", "Every merino base-layer review on the site assumes the reader already knows this. Nothing explains it.", ["The three layers, and the one most people get wrong", "Merino or synthetic when you sweat hard", "Why the shell matters less than the mid layer", "A worked example: 28\u00b0F morning, 62\u00b0F afternoon", "What lives in the pack and what stays on the body"], "open"], ["how to choose a sleeping bag temperature rating", "2,900", "Low", "Basecamp Notes", "Explains the number that every one of your eleven sleeping bag reviews quotes without ever defining.", ["Comfort, limit and extreme: what the three numbers mean", "Why the rating assumes a pad you may not own", "Sleeping cold or sleeping warm: adjusting for you", "Fill power, and how it moves the rating", "A simple rule for picking a bag by season"], "open"], ["lightweight backpacking cook systems", "1,900", "Low", "Northline Journal", "Ten of your trip reports mention a stove. Not one of them links to a page about stoves, because there is not one.", ["Canister, alcohol or no cook: the honest trade", "Boil times we measured at 10,000 ft", "Pot size by group and by meal type", "Fuel maths for a five-day carry", "Three complete setups, by weight"], "open"]], "article": {"topic": "trail runners vs hiking boots", "title": "Trail Runners vs Hiking Boots: What 400 Miles on the Colorado Trail Taught Us", "meta": "We hiked 400 miles in both this season. Here is when trail runners beat boots, the one load where they do not, and how to size either without guessing.", "h": "The short answer", "p1": "For most people carrying under 30 lb on maintained trail, trail runners win. They dry in an afternoon, they save about a pound on the foot, and a pound on the foot costs you roughly five in the pack. We walked 400 miles in both this season and the runners came out ahead on every measure but one.", "p2": "That one is load. Past about 35 lb the soft midsole that felt so good at mile twenty starts to feel like standing on a mattress, and your arch does the work the shoe stopped doing. Boots hold their shape under weight, and that shape is what your foot is actually resting on. Carrying a bear canister and five days of food, the boot earns its extra pound back.", "rest": ["What changes when your pack goes over 35 lb", "Ankle support is mostly a myth, with one exception", "Wet feet: drying time beats waterproofing", "Sizing either one without guessing", "What we would buy for a first thru-hike"], "words": "1,940 words", "read": "8 min read", "links": [["our ultralight tent picks for 2026", "/gear/ultralight-tents", "Ranked category page, 4 affiliate programmes"], ["how we test footwear", "/about/testing", "Trust page, linked from every review"], ["the Fellrunner 4 review", "/reviews/fellrunner-4", "Single product review, no inbound links until now"], ["sleeping bag temperature ratings explained", "/guides/temperature-ratings", "Queued gap, will link both ways once live"], ["our Colorado Trail packing list", "/trips/colorado-trail-list", "Highest-traffic post on the site"]]}, "pubState": "draft"}, {"site": "Hartley Home Interiors", "kind": "Interiors and fit-out, Leeds", "domain": "hartleyhome.co.uk", "cur": "\u00a3", "published": 11, "articlesTotal": "96", "topicsFound": "26", "linksPlaced": "162", "stackCost": "$426", "ourPrice": "\u00a339", "perArt": "about \u00a33.50 an article", "today": "10 Sep 2026", "stackLocal": "Listed in US dollars, as they were on 10 Sep 2026. At today\u2019s rate that is roughly \u00a3330 a month, which is a conversion, not an observation.", "resA": "11", "resL": "162", "resP": "\u00a339", "verdict": "<b>Hartley Home Interiors</b> has <b>96 published articles</b> and <b>26 topics</b> its own service pages raise and never answer, most of them local questions with buying intent. The tools to do that writing cost <b>$426 a month</b> as separate subscriptions.", "memory": [["What the business does", "Interiors design plus local fit-out, Leeds"], ["Voice", "Plain, practical, prices given openly"], ["Audience", "Homeowners across West Yorkshire"], ["Pages imported", "96 posts, 8 service pages"], ["Never say", "\u201cbespoke luxury\u201d, \u201celevate your space\u201d"], ["Last import", "10 Sep 2026"]], "topics": [["best paint colours for a north-facing room", "9,900", "Medium", "Colour & Co", "The biggest search in your subject area and the question every client asks in the first meeting. Your site answers it in a photo caption.", ["Why north light turns cool colours grey", "Six colours that hold up without direct daylight", "Finish matters more than colour here", "Testing on the wall: the two hours that save a repaint", "What we use on ceilings in north-facing rooms"], "open"], ["built-in wardrobe ideas for a small bedroom", "6,600", "High", "The Home Edit Co", "You have fitted forty of these and photographed nine. There is no page that turns the photographs into an answer.", ["Measure the room before you choose anything", "Sliding or hinged when the bed is close", "Depth: the 60 cm rule, and when to break it", "Interior layouts for hanging, shelving and shoes", "What a built-in costs against freestanding"], "open"], ["shaker vs handleless kitchen doors", "2,400", "Medium", "The Home Edit Co", "Both are on your price list. Neither has a page explaining which one suits which house, so the comparison happens on somebody else\u2019s site.", ["What each style costs, per unit", "How they wear over five years", "Cleaning: the honest difference", "Which suits a period house and which does not", "What we fit most often, and why"], "open"], ["underfloor heating vs radiators in a Victorian terrace", "1,600", "Low", "Fitwell Journal", "A local question with real buying intent. Half your fit-outs are terraces and this decision comes up in every one.", ["Floor build-up: the number that decides it", "Running costs on a suspended timber floor", "What insulation you must do first", "Where radiators still win in a terrace", "Cost per room, fitted"], "open"], ["how much does a kitchen fit-out cost in Leeds", "1,300", "Low", "Northern Interiors Guide", "Low volume, highest intent on the whole list. Nobody local is answering it with real numbers.", ["The three price bands, plainly", "What moves the price: units, worktop, or the walls", "The three costs most quotes leave out", "A worked example: a 1930s semi in Chapel Allerton", "When new doors beat a new kitchen", "How to read a fit-out quote line by line"], "open"], ["how long does a bathroom refit take", "880", "Low", "Northern Interiors Guide", "The question that stalls your quotes. Answering it in public saves the call where you answer it anyway.", ["A day-by-day timeline for a standard refit", "What delays a bathroom: tiles, boilers, one supplier", "Living without a bathroom: what to plan for", "When plaster has to dry, and why nobody skips it", "Our own timeline across the last six refits"], "open"]], "article": {"topic": "how much does a kitchen fit-out cost in Leeds", "title": "What a Kitchen Fit-Out Actually Costs in Leeds in 2026", "meta": "Real ranges for a small, a mid-sized and a large kitchen in Leeds, what moves the price most, and the three costs that most quotes leave out.", "h": "The three price bands, plainly", "p1": "A small galley kitchen in a Leeds terrace, keeping the plumbing where it already is, runs \u00a36,500 to \u00a39,000 fitted. A mid-sized kitchen in a semi, with a new worktop and one wall opened up, sits between \u00a312,000 and \u00a318,000. A large open-plan kitchen with an island and a rewire starts around \u00a324,000 and goes as far as you let it.", "p2": "The bands move for two reasons, and neither of them is the units. Worktop choice alone can swing a job by \u00a33,000. And anything that touches the walls \u2014 moving a sink, taking out a chimney breast, chasing in new sockets \u2014 brings a second trade and a second week. We quote cabinetry and building work on separate lines so you can see which half of the number is which.", "rest": ["What moves the price: units, worktop, or the walls", "The three costs most quotes leave out", "A worked example: a 1930s semi in Chapel Allerton", "When new doors beat a new kitchen", "How to read a fit-out quote line by line"], "words": "1,610 words", "read": "7 min read", "links": [["our shaker and handleless comparison", "/guides/shaker-vs-handleless", "Queued gap, will link both ways once live"], ["how we quote a fit-out", "/services/how-we-quote", "Service page, the one that converts"], ["bathroom refit timelines", "/guides/bathroom-refit-time", "Existing post, no inbound links until now"], ["colours for a north-facing kitchen", "/guides/north-facing-colours", "Queued gap, highest volume on the list"], ["the Headingley terrace project", "/projects/headingley-terrace", "Case study with before and after photos"]]}, "pubState": "draft"}], TITLES={"overview": ["Overview", "What Wren published this month, and the topics your own pages keep pointing at."], "topics": ["Topics", "Every gap Wren found, with the search volume and whoever is ranking for it now."], "article": ["Article", "A finished draft, grounded in Site Memory, linked into pages you already own."], "pricing": ["Pricing", "The stack this replaces, dated, against one plain price."]}, STEPS=[{"e": "Before", "h": "The site is already telling you what to write next.", "b": "<p><span data-m=\"site\"></span> has <span data-m=\"articlesTotal\"></span> published articles and <span data-m=\"topicsFound\"></span> topics it has never covered \u2014 questions its own pages raise and then leave to somebody else\u2019s site.</p><p class=\"m\">Ask the owner: what did you publish last month, and what did the tools to do it cost you?</p>"}, {"e": "Problem", "h": "The tools exist. Buyers say they end up rationing them.", "b": "<div class=\"say\">Observed 10 Sep 2026 \u2014 public reviews of the category leader: Capterra 4.5 from 70 reviews, Trustpilot 3.2 from 22 with 41% of those at one star. The recurring complaints are the credit cost of premium models, described as \u201c5x the word count\u201d, friction around billing and cancellation, and quality drifting as volume rises: \u201cthe more you have it write, the more robotic\u201d.</div><p>So the writing gets rationed against a credit balance, and the articles that do get written read like they were produced by the cheapest setting.</p><p class=\"m\">That last complaint is the opening. Nobody wants to do arithmetic before they write an article.</p>"}, {"e": "Product", "h": "Import the business once. Every article is grounded in it after that.", "b": "<p>Wren imports the site into Site Memory: what you sell, who reads you, how you write, and every page you already have. From then on it finds the gaps, writes the article against that memory, links it into pages you already own, and publishes it to WordPress.</p><p class=\"m\">Show it live: open <b>Topics</b> and click the top row.</p>"}, {"e": "Result", "h": "An illustrative month for this site.", "b": "<div class=\"num3\"><div><b data-m=\"resA\"></b><small>articles published <span class=\"assume\">illustrative</span></small></div><div><b data-m=\"resL\"></b><small>internal links placed <span class=\"assume\">illustrative</span></small></div><div><b data-m=\"resP\"></b><small>a month, against a $426 observed stack <span class=\"assume\">illustrative</span></small></div></div><p>The $426 is observed and dated. The three figures above are planning numbers for a demo account, not a customer result, and the price is an assumption anchored to those comparables.</p><p class=\"m\">Price to quote: one flat monthly price, no credits, cancel in the account.</p>"}];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let mi=0; const M=()=>DATA[mi];
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)}
+function closeDrawer(){$('#over').classList.remove('on');$('#drawer').classList.remove('on')}
+function openDrawer(title,sub,body,foot){$('#dTitle').textContent=title;$('#dSub').textContent=sub;$('#dBody').innerHTML=body;$('#dFoot').innerHTML=foot||'';$('#over').classList.add('on');$('#drawer').classList.add('on')}
+$('#dX').onclick=$('#over').onclick=closeDrawer;
+$$('.nav button').forEach(b=>b.onclick=()=>{$$('.nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ $$('main section').forEach(s=>s.hidden=true);$('#v-'+b.dataset.v).hidden=false;window.scrollTo(0,0);
+ const t=TITLES[b.dataset.v];$('#title').textContent=t[0];$('#sub').textContent=t[1]});
+function setMode(n){mi=n;$$('.seg button').forEach(x=>x.classList.toggle('on',+x.dataset.m===n));render();closeDrawer();if($('#demo').classList.contains('on'))drawDemo()}
+$$('.seg button').forEach(b=>b.onclick=()=>setMode(+b.dataset.m));
+let step=0;
+function drawDemo(){const s=STEPS[step];$$('.demo .steps span').forEach((x,i)=>x.classList.toggle('on',i<=step));
+ $('#demoBody').innerHTML='<div class="eyebrow">'+(step+1)+' of 4 &middot; '+s.e+'</div><h2>'+s.h+'</h2>'+s.b;
+ $$('#demoBody [data-m]').forEach(e=>{const v=M()[e.dataset.m];e.textContent=(v===undefined?'':v)});
+ $$('.demo .seg button').forEach(x=>x.classList.toggle('on',+x.dataset.m===mi));
+ $('#dPrev').disabled=step===0;$('#dNext').textContent=step===3?'Finish':'Next →'}
+$('#btnDemo').onclick=()=>{step=0;drawDemo();$('#demo').classList.add('on')};
+$('#dExit').onclick=()=>$('#demo').classList.remove('on');
+$('#dPrev').onclick=()=>{if(step>0){step--;drawDemo()}};
+$('#dNext').onclick=()=>{if(step<3){step++;drawDemo()}else $('#demo').classList.remove('on')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();$('#demo').classList.remove('on')}});
+(function(){const b=$('.nav button.on')||$('.nav button');if(!b)return;const t=TITLES[b.dataset.v];if(t){$('#title').textContent=t[0];$('#sub').textContent=t[1]}})();
+
+const DIFF={High:"r",Medium:"w",Low:"g"};
+function render(){const m=M();
+ $("#sfName").textContent=m.site;$("#sfMeta").textContent=m.kind+" \u00b7 "+m.domain;
+ $("#bigNum").innerHTML=m.published+"<small>articles published this month</small>";
+ $("#verdict").innerHTML=m.verdict;
+ $("#stats").innerHTML=[["Topics found",m.topicsFound,"gaps your own pages point at"],
+   ["Articles published",String(m.published),"this month, grounded in Site Memory"],
+   ["Internal links placed",m.linksPlaced,"this month, across the site"],
+   ["Stack cost replaced",m.stackCost,"listed prices, 10 Sep 2026"]]
+   .map(function(r){return '<div class="stat"><div class="k">'+esc(r[0])+'</div><div class="v">'+esc(r[1])+'</div><div class="d">'+esc(r[2])+'</div></div>'}).join("");
+ $("#memory").innerHTML=m.memory.map(function(r){return "<span>"+esc(r[0])+"</span><span>"+esc(r[1])+"</span>"}).join("");
+ const open=[],queued=[];
+ m.topics.forEach(function(t,i){(t[6]==="open"?open:queued).push(i)});
+ $("#nTopics").textContent=open.length;
+ $("#topHint").textContent=open.length+" of "+m.topicsFound+" gaps, ranked by opportunity";
+ $("#qHint").textContent=queued.length+" queued";
+ $("#topTop").innerHTML=open.length?open.slice(0,4).map(function(i){return gapRow(m.topics[i],i,true)}).join("")
+   :'<div class="empty"><b>Every gap is queued.</b>Wren re-scans the site and the pages ranking above it every Monday morning.</div>';
+ $("#tOpen").innerHTML=open.length?open.map(function(i){return gapRow(m.topics[i],i,false)}).join("")
+   :'<div class="empty"><b>Nothing left to write.</b>All '+m.topicsFound+' gaps are queued or published. The next scan runs Monday.</div>';
+ $("#tQueued").innerHTML=queued.length?queued.map(function(i){return queuedRow(m.topics[i],i)}).join("")
+   :'<div class="empty"><b>Nothing queued yet.</b>Open a row above and choose \u201cWrite this article\u201d.</div>';
+ const a=m.article;
+ $("#art").innerHTML='<div class="kick">Draft \u00b7 '+esc(a.words)+' \u00b7 '+esc(a.read)+' \u00b7 written for \u201c'+esc(a.topic)+'\u201d</div>'+
+  "<h2>"+esc(a.title)+"</h2>"+
+  '<div class="meta"><b>Meta description</b><br>'+esc(a.meta)+"</div>"+
+  "<h3>"+esc(a.h)+"</h3><p>"+esc(a.p1)+"</p><p>"+esc(a.p2)+"</p>"+
+  '<div class="more"><div class="lab">Rest of the article</div><ol class="out">'+
+   a.rest.map(function(h){return "<li>"+esc(h)+"</li>"}).join("")+"</ol></div>";
+ $("#lnkN").textContent=a.links.length+" links";
+ $("#links").innerHTML=a.links.map(function(l){return '<div class="lnk"><span class="a">'+esc(l[0])+'</span><span class="to">'+esc(m.domain)+esc(l[1])+'</span><span class="to" style="font-family:inherit;font-size:12.5px">'+esc(l[2])+"</span></div>"}).join("");
+ drawPub();
+ $("#ourPrice").textContent=m.ourPrice;
+ $("#priceSub").textContent="Flat, every month, whatever you publish. At this month\u2019s volume that is "+m.perArt+".";
+ $("#stackLocal").textContent=m.stackLocal;
+ bind();
+}
+function gapRow(t,i,withBtn){
+ const d=DIFF[t[2]]||"m";
+ const meta=t[1]+" searches a month \u00b7 ranking now: "+t[3];
+ const right='<span class="rt"><span class="pill '+d+'">'+esc(t[2])+'</span>'+(withBtn?'<button class="btn sm pri" data-w="'+i+'">Write</button>':"")+"</span>";
+ const inner='<span class="mark">'+(i+1)+'</span><span><span class="t">'+esc(t[0])+'</span><span class="s">'+esc(meta)+"</span><span class=\"s\">"+esc(t[4])+"</span></span>"+
+   '<span class="rt" style="flex-direction:column;align-items:flex-end;gap:6px"><span class="vol">'+esc(t[1])+"<small>searches</small></span>"+right+"</span>";
+ return withBtn?'<div class="row">'+inner+"</div>":'<button class="row" data-t="'+i+'">'+inner+"</button>";
+}
+function queuedRow(t,i){
+ return '<div class="row"><span class="mark g">\u2713</span><span><span class="t">'+esc(t[0])+'</span><span class="s">Queued \u00b7 '+esc(t[1])+" searches a month \u00b7 outline locked, "+t[5].length+' sections</span></span><span class="rt"><span class="pill g">Queued</span><button class="btn sm" data-v2="'+i+'">View draft</button></span></div>';
+}
+function openTopic(i){const m=M(),t=m.topics[i];
+ const body='<div class="sec"><h4>The gap</h4><div class="kv">'+
+   "<span>Monthly searches</span><span>"+esc(t[1])+"</span>"+
+   "<span>Difficulty (Wren\u2019s estimate)</span><span>"+esc(t[2])+"</span>"+
+   "<span>Ranking now</span><span>"+esc(t[3])+"</span>"+
+   "<span>Your site ranks</span><span>Not in the top 100</span>"+
+   "</div></div>"+
+  '<div class="sec"><h4>Why Wren picked it</h4><p style="margin:0;font-size:14px;line-height:1.6">'+esc(t[4])+"</p></div>"+
+  '<div class="sec"><h4>The outline Wren would write</h4><ol class="out">'+t[5].map(function(h){return "<li>"+esc(h)+"</li>"}).join("")+"</ol></div>"+
+  '<div class="note">Written against Site Memory for '+esc(m.site)+": your voice, your products, your existing pages. Internal links are chosen from the "+esc(m.articlesTotal)+" pages already imported.</div>";
+ const foot=t[6]==="open"
+   ?'<button class="btn pri" id="write">Write this article</button><button class="btn" id="skip">Not for us</button>'
+   :'<button class="btn pri" id="goArt">View the draft</button>';
+ openDrawer(t[0], t[1]+" searches a month \u00b7 "+t[2]+" difficulty", body, foot);
+ const w=$("#write"),s=$("#skip"),g=$("#goArt");
+ if(w)w.onclick=function(){t[6]="queued";m.published=m.published+1;render();closeDrawer();toast("Queued. Wren is writing it now \u2014 first draft in about four minutes.")};
+ if(s)s.onclick=function(){toast("Hidden from this list. It will not come back in the next scan.")};
+ if(g)g.onclick=function(){closeDrawer();gotoArticle()};
+}
+function gotoArticle(){const b=document.querySelector('.nav button[data-v="article"]');if(b)b.click()}
+function drawPub(){const m=M(),bar=$("#pubbar");
+ if(m.pubState==="live"){bar.className="pubbar ok";
+  bar.innerHTML='<span class="st"><b>\u2713 Published to WordPress</b>'+esc(m.domain)+"/"+"blog"+" \u00b7 "+esc(m.today)+" \u00b7 "+M().article.links.length+' internal links went live with it</span><button class="btn" id="viewPost">View the post</button>';
+  $("#viewPost").onclick=function(){toast("Opens the live post on "+m.domain)};
+ } else {bar.className="pubbar";
+  bar.innerHTML='<span class="st"><b>Draft ready</b>Nothing goes to '+esc(m.domain)+' until you press publish.</span><span class="rt"><button class="btn" id="editPost">Edit first</button><button class="btn pri" id="pubPost">Publish to WordPress</button></span>';
+  $("#editPost").onclick=function(){toast("Opens the draft in the editor with Site Memory alongside it")};
+  $("#pubPost").onclick=function(){m.pubState="live";render();toast("Published to "+m.domain+". Internal links went live with it.")};
+ }
+}
+function bind(){
+ $$("[data-t]").forEach(function(b){b.onclick=function(){openTopic(+b.dataset.t)}});
+ $$("[data-w]").forEach(function(b){b.onclick=function(){openTopic(+b.dataset.w)}});
+ $$("[data-v2]").forEach(function(b){b.onclick=function(){gotoArticle()}});
+}
+
+render();
+</script>
